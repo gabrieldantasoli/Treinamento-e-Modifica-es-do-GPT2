@@ -11,3 +11,6 @@ artigo/*.log
 artigo/*.out
 artigo/*.bbl
 artigo/*.blg
+
+# pacote gerado para subir no Overleaf
+artigo_overleaf.zip
