@@ -12,6 +12,13 @@
 
 \sloppy
 
+% O \cite padrão põe cada rótulo ("Loshchilov and Hutter 2019") numa caixa inquebrável, e um trecho com várias
+% citações longas seguidas sai com linhas esticadas. Assim a linha pode quebrar dentro do rótulo; o sbc.bst usa
+% "et~al.", que continua junto.
+\makeatletter
+\let\@cite@ofmt\@firstofone
+\makeatother
+
 \title{O que um \textit{Mixture of Experts} ganha sobre o modelo denso\\na escala de 10M parâmetros? Um estudo com GPT-2\\treinado do zero em português}
 
 \author{Gabriel Dantas de Oliveira\inst{1}}
@@ -36,12 +43,12 @@ small loss cost (one seed).
 \end{abstract}
 
 \begin{resumo}
-Investigamos o que um \textit{Mixture of Experts} (MoE) ganha sobre o modelo denso com o mesmo orçamento de tokens
-na escala de 10M parâmetros, treinando um GPT-2 do zero, numa GPU de notebook, com 27M tokens de textos acadêmicos
-em português. Com o mesmo custo por token, o MoE reduz a loss de validação em 0,107 $\pm$ 0,014 nat (três
-sementes); com o mesmo total de parâmetros, aumenta-a em 0,082. Os especialistas se dividem por tipo de token, e não
-por área, e o roteamento colapsa em parte sem a loss de balanceamento. Trocar o embedding posicional aprendido por
-RoPE reduz a loss em 0,364; com inicialização pequena, o embedding aprendido recupera 0,140 dessa redução (uma semente). GQA e MQA reduzem o cache de K/V à metade e a um quarto, com loss pouco maior (uma semente).
+Investigamos o que um \textit{Mixture of Experts} (MoE) ganha sobre o modelo denso com o mesmo orçamento de tokens,
+treinando do zero, numa GPU de notebook, um GPT-2 de 10M parâmetros com 27M tokens de textos acadêmicos em português.
+Com o mesmo custo por token, o MoE reduz a loss em 0,107 $\pm$ 0,014 nat (três sementes); com o mesmo total de
+parâmetros, aumenta-a em 0,082. Os especialistas se dividem por tipo de token, não por área, e o roteamento
+colapsa em parte sem a loss de balanceamento. O RoPE reduz a loss em 0,364. Com uma semente, o embedding aprendido
+bem inicializado recupera 0,140 disso, e GQA e MQA reduzem o cache de K/V à metade e a um quarto com pouca perda.
 \end{resumo}
 
 %% =====================================================================
@@ -234,14 +241,14 @@ só a inicialização elimina cerca de 38\% da diferença para o RoPE; os 0,226 
 um embedding absoluto bem inicializado.
 
 \textbf{GQA e MQA.} Compartilhar chaves e valores custa pouco: o GQA fica 0,025 acima do vanilla e o MQA, 0,036
-(Tabela~\ref{tab:principal}), com as curvas acima da do vanilla em toda a segunda metade do treino. Com uma semente,
+(Tabela~\ref{tab:principal}), com as curvas acima da do vanilla em toda a segunda metade. Com uma semente,
 essas diferenças (1,8 e 2,6 desvios do vanilla entre sementes) são sugestivas, mas não conclusivas pelo nosso
 critério, e parte delas pode vir dos parâmetros a menos. O \textit{throughput} de treino não muda, pois a atenção
-custa pouco diante do FFN e da camada de saída. O ganho está na geração: o cache de K/V por sequência de 256 tokens em fp16 cai de 1~MiB para 512~KiB (GQA) e 256~KiB (MQA).
+custa pouco perto do FFN e da camada de saída. O ganho está na geração: o cache de K/V por sequência de 256 tokens em fp16 cai de 1~MiB para 512~KiB (GQA) e 256~KiB (MQA).
 
-\textbf{Amostras.} Para os três prompts fixos, cada modelo gera 60 tokens por decodificação gulosa e por amostragem
+\textbf{Amostras.} Para três prompts fixos, cada modelo gera 60 tokens por decodificação gulosa e por amostragem
 (temperatura 0,8, top-$k$ 50 \cite{fan2018hierarchical}, top-$p$ 0,95 \cite{holtzman2020curious}). Na gulosa, todos
-acabam repetindo trechos, mas o RoPE chega a formar uma frase completa antes: ``Este trabalho tem como objetivo geral
+acabam repetindo trechos, mas o RoPE forma uma frase completa antes: ``Este trabalho tem como objetivo geral
 analisar o tema, a partir da análise dos dados coletados, a fim de contribuir para a compreensão do tema''. As
 amostras imitam a estrutura das introduções, com fluência local e sem coerência global.
 

@@ -195,10 +195,12 @@ def _figuras_artigo(plt, saida, runs, run_lift):
         a1.plot(ent.index, ent.values, **kw)
         a2.plot(fmax.index, fmax.values, **kw)
     a1.set_title("(a) entropia normalizada (média)"); a1.set_ylim(top=1.01)
-    a2.axhline(1 / 8, color="k", ls=":", lw=0.7); a2.text(1650, 1 / 8, "uniforme (1/8)", fontsize=6, va="bottom", ha="right")
+    a2.axhline(1 / 8, color="k", ls=":", lw=0.7); a2.text(1650, 1 / 8 - 0.008, "uniforme (1/8)", fontsize=6, va="top", ha="right")
+    a2.set_ylim(bottom=0.06)   # rótulo abaixo da linha, longe das curvas que correm logo acima dela
     a2.set_title("(b) fração do mais usado (máx.)")
     for a in (a1, a2):
         a.set_xlabel("passo"); a.grid(alpha=0.3)
+        a.set_xticks([0, 500, 1000, 1500])   # sem o rótulo 1750, que era cortado na borda direita
     a1.legend(handlelength=2.2, borderpad=0.3, labelspacing=0.25, loc="lower right")
     fig.tight_layout(pad=0.3, w_pad=0.8); fig.savefig(os.path.join(saida, "fig_utilizacao.png"), dpi=300); plt.close(fig)
 
