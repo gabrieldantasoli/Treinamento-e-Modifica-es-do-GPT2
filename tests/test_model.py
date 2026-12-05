@@ -14,7 +14,7 @@ import torch
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(ROOT, "src"))
-from model import GPTModel, count_params  # noqa: E402
+from model import GPTModel, count_params, kv_cache_bytes  # noqa: E402
 from rope import apply_rope, compute_rope_params  # noqa: E402
 from train import fator_lr  # noqa: E402
 
@@ -25,6 +25,9 @@ VARIANTES = {
     "sdpa": {"attn_impl": "sdpa"},
     "rope": {"attn_impl": "sdpa", "pos_emb": "rope"},
     "moe": {"attn_impl": "sdpa", "ffn": "moe", "moe_experts": 4, "moe_top_k": 2, "moe_hidden": 32},
+    "gqa": {"attn_impl": "sdpa", "n_kv_heads": 2},
+    "gqa_manual": {"attn_impl": "manual", "n_kv_heads": 2},
+    "mqa_rope": {"attn_impl": "sdpa", "n_kv_heads": 1, "pos_emb": "rope"},
 }
 BASE = {"vocab_size": 16000, "context_length": 256, "emb_dim": 256, "n_heads": 4, "n_layers": 4,
         "drop_rate": 0.1, "qkv_bias": False}
@@ -65,6 +68,49 @@ def test_parametros_vanilla_base():
     p = count_params(GPTModel(BASE))
     assert p["total"] == 11_414_016            # mesmo valor do notebook inicial da disciplina
     assert p["active"] == p["total"]
+
+
+def test_gqa_sdpa_igual_manual():
+    m1, m2 = modelo("gqa_manual"), modelo("gqa")
+    m2.load_state_dict(m1.state_dict())
+    x = torch.randint(0, 100, (3, 16))
+    assert torch.allclose(m1(x), m2(x), atol=1e-5)
+
+
+def test_gqa_com_kv_igual_a_q_reproduz_o_livro():
+    """n_kv_heads = n_heads é a atenção multi-head do livro: mesmos pesos, mesma saída."""
+    m1, m2 = modelo("sdpa"), modelo("sdpa", n_kv_heads=4)
+    assert m1.state_dict().keys() == m2.state_dict().keys()
+    m2.load_state_dict(m1.state_dict())
+    x = torch.randint(0, 100, (2, 16))
+    assert torch.allclose(m1(x), m2(x), atol=1e-6)
+
+
+def test_gqa_equivale_a_mha_com_kv_repetidos():
+    """GQA com 2 cabeças de K/V = atenção multi-head cujas cabeças de K/V 0 e 1 são cópias da cabeça 0 do GQA
+    (e 2 e 3, da cabeça 1). Isso confere que a cabeça de consulta i usa a cabeça de K/V i // grupo."""
+    gqa, mha = modelo("gqa"), modelo("sdpa")
+    sd = gqa.state_dict()
+    hd = 32 // 4
+    for k, v in sd.items():
+        if k.endswith(("W_key.weight", "W_value.weight")):        # (2 * hd, d) -> (4 * hd, d)
+            sd[k] = v.view(2, hd, -1).repeat_interleave(2, dim=0).reshape(4 * hd, -1)
+    mha.load_state_dict(sd)
+    x = torch.randint(0, 100, (2, 16))
+    assert torch.allclose(gqa(x), mha(x), atol=1e-5)
+
+
+def test_parametros_e_cache_gqa():
+    d, L = 256, 4
+    van = count_params(GPTModel(BASE))["total"]
+    for n_kv in (2, 1):
+        g = count_params(GPTModel({**BASE, "n_kv_heads": n_kv}))["total"]
+        assert g == van - L * 2 * (d * d - d * n_kv * (d // 4))        # W_key e W_value menores
+    assert count_params(GPTModel({**BASE, "n_kv_heads": 2}))["total"] == 11_151_872
+    # Cache de K/V em fp16 para 256 tokens: 2 x 4 camadas x 4 cabeças x 64 x 256 x 2 bytes = 1 MiB
+    assert kv_cache_bytes(BASE, 256) == 2 * 4 * 4 * 64 * 256 * 2 == 1_048_576
+    assert kv_cache_bytes({**BASE, "n_kv_heads": 2}, 256) == 524_288
+    assert kv_cache_bytes({**BASE, "n_kv_heads": 1}, 256) == 262_144
 
 
 def ffn(d, h):                                    # Linear(d,h) + Linear(h,d), com vieses

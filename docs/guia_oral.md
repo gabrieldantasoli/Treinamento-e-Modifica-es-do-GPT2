@@ -1,0 +1,212 @@
+# Guia de estudo para a avaliação oral
+
+A oral é individual, sem IA, com o repositório aberto. O professor escolhe trechos do código e números do
+artigo, pede para explicar "o que faz e por que foi escrito assim" e pode pedir uma pequena alteração ao vivo.
+Este guia segue o código arquivo por arquivo e termina com as perguntas típicas e exercícios de alteração.
+**Estude com o código aberto ao lado.**
+
+---
+
+## 1. Mapa do repositório (o que cada arquivo faz, em uma frase)
+
+| Arquivo | Em uma frase |
+|---|---|
+| `src/data.py` | Tokeniza o corpus uma vez (BPE 16k), salva em `.npy` e corta em janelas de 256 tokens (entrada, alvo deslocado de 1). |
+| `src/model.py` | O GPT do livro: embeddings → 4 blocos (LN → atenção → atalho; LN → FFN → atalho) → LN final → cabeça de saída. |
+| `src/moe.py` | Troca o FFN por 8 FFNs menores ("especialistas") e um roteador que escolhe 2 por token. |
+| `src/rope.py` | Gira Q e K por um ângulo que depende da posição, para a atenção enxergar distâncias relativas. |
+| `src/train.py` | Loop do Apêndice D (warmup + cosseno + clipping + AdamW) com fp16, checkpoint e logs. |
+| `src/evaluation.py` | Loss, perplexidade e bits por byte (BPB) na validação. |
+| `src/generate.py` | Geração gulosa e amostrada (temperatura, top-k, top-p). |
+| `evaluate.py` | BPB de um checkpoint num arquivo de texto (usado no teste final). |
+| `src/benchmark.py` | Mede tokens/s e memória ligando uma otimização por vez. |
+
+## 2. Dados (`src/data.py`)
+
+- **Tokenizador:** BPE em nível de byte com 16.000 tokens, treinado só no `train.txt`. "Nível de byte" = o
+  alfabeto inicial são os 256 bytes, então qualquer texto é representável (nunca há token desconhecido).
+  `<|endoftext|>` tem id 0 e separa documentos. Fertilidade ≈ 1,37 token por palavra.
+- **Por que `uint16`:** os ids vão de 0 a 15.999 < 65.536, cabem em 2 bytes (metade de `int32`).
+- **Janelas:** `GPTDatasetTokens.__getitem__` devolve `ids[i:i+256]` e `ids[i+1:i+257]`. O alvo é a entrada
+  deslocada de 1: em cada posição o modelo prevê o próximo token. Com `stride = 256` as janelas não se
+  sobrepõem, e cada token é visto uma vez por época (= orçamento da atividade).
+- **Semente no DataLoader:** o embaralhamento usa `torch.Generator().manual_seed(seed)`, então a ordem dos
+  lotes é sempre a mesma. É isso que permite **retomar**: recria o loader e pula os lotes já vistos (`islice`).
+- **Contas:** 27.451.491 tokens de treino → 107.232 janelas → 1.675 lotes de 64 (sobra descartada:
+  `drop_last=True`). 1.675 × 64 × 256 = 27.443.200 tokens por época.
+
+## 3. O modelo (`src/model.py`)
+
+Formas: entrada `(b, T)` de ids → embeddings `(b, T, 256)` → blocos mantêm `(b, T, 256)` → logits `(b, T, 16000)`.
+
+### 3.1 Atenção multi-head (`MultiHeadAttention`)
+1. Projeções `W_query`, `W_key`, `W_value`: `(b, T, 256) → (b, T, 256)`.
+2. `.view(b, T, 4, 64).transpose(1, 2)` → `(b, 4, T, 64)`: 4 cabeças de dimensão 64.
+3. Escores `Q Kᵀ` → `(b, 4, T, T)`; divide por `√64 = 8` para os escores não crescerem com a dimensão
+   (variância do produto escalar ∝ d; sem a escala o softmax satura e o gradiente some).
+4. **Máscara causal**: `torch.triu(ones, diagonal=1)` marca as posições **acima da diagonal** = tokens futuros;
+   `masked_fill(-inf)` faz o softmax dar peso 0 a eles. É **triangular** porque o token na posição i pode olhar
+   as posições 0..i (linha i da matriz tem i+1 entradas liberadas): previsão autoregressiva, sem "colar" do futuro.
+5. Softmax por linha, dropout nos pesos, `pesos @ V` → `(b, 4, T, 64)`, junta as cabeças → `(b, T, 256)`, `out_proj`.
+- **`attn_impl="sdpa"`** faz exatamente a mesma conta com `F.scaled_dot_product_attention(..., is_causal=True)`.
+  O teste `test_sdpa_igual_atencao_do_livro` confere que as saídas são iguais.
+
+### 3.2 LayerNorm, GELU, FeedForward, bloco
+- `LayerNorm`: `(x − média) / √(var + ε)` em cada vetor, depois `scale * x + shift` (parâmetros aprendidos).
+  `unbiased=False` = divide por n (como o PyTorch). ε = 1e-5 evita divisão por zero.
+- `GELU` (aproximação tanh do GPT-2): parecida com a ReLU, mas suave e com pequena parte negativa.
+- `FeedForward`: 256 → 1024 → 256 (expande 4×).
+- `TransformerBlock` é **Pre-LN**: `x = x + Drop(Atenção(LN1(x)))`, depois `x = x + Drop(FFN(LN2(x)))`.
+  O "atalho" (conexão residual) deixa o gradiente passar direto pelas somas e estabiliza o treino.
+- `nn.ModuleList` em vez de `nn.Sequential` (livro): cada bloco devolve `(x, aux)` por causa do MoE.
+
+### 3.3 Contagem de parâmetros (saiba fazer de cabeça)
+| Parte | Conta | Parâmetros |
+|---|---|---|
+| `tok_emb` | 16.000 × 256 | 4.096.000 |
+| `pos_emb` | 256 × 256 | 65.536 |
+| atenção (por bloco) | 3 × 256² (Q,K,V sem viés) + 256² + 256 (out_proj) | 262.400 |
+| FFN (por bloco) | 256×1024 + 1024 + 1024×256 + 256 | 525.568 |
+| 2 LayerNorms (por bloco) | 2 × (256 + 256) | 1.024 |
+| bloco | soma das 3 linhas acima | 788.992 |
+| 4 blocos | | 3.155.968 |
+| LN final | 512 | 512 |
+| `out_head` | 256 × 16.000 (sem viés) | 4.096.000 |
+| **total** | | **11.414.016** |
+
+- **Weight tying** (não usado aqui; pergunta típica): fazer `out_head.weight = tok_emb.weight` reaproveita a
+  mesma matriz 16.000 × 256 na entrada e na saída → **−4.096.000** parâmetros (11,4M → 7,3M). A computação
+  não muda; só o número de parâmetros (e a memória de pesos/otimizador).
+- RoPE: sem `pos_emb` → 11.414.016 − 65.536 = **11.348.480**.
+
+## 4. MoE (`src/moe.py`)
+
+1. `router`: Linear 256 → 8, sem viés. `softmax` (em fp32) dá a probabilidade de cada especialista.
+2. `topk(2)`: cada token escolhe os 2 especialistas mais prováveis; os 2 pesos são **renormalizados** para somar 1.
+3. Laço sobre os 8 especialistas: `torch.where(topk_idx == e)` acha os tokens (e o slot) que escolheram `e`;
+   o especialista processa só esses tokens; `index_add_` soma `peso × saída` na posição de cada token.
+   Cada token recebe a soma ponderada dos seus 2 especialistas. Não há descarte de tokens (dropless).
+4. **Loss de balanceamento (Switch Transformer):** `L_aux = E · Σ_e f_e · P_e`
+   - `f_e` = fração das atribuições que foram para `e` (contagem; **sem gradiente**, vem de um `topk`);
+   - `P_e` = probabilidade média que o roteador dá a `e` (**diferenciável**);
+   - o gradiente empurra para baixo a probabilidade dos especialistas que estão recebendo muitos tokens.
+   - Mínimo = 1 quando a carga é uniforme (f = P = 1/8). Entra na loss total com coeficiente 0,01.
+- **Sem a loss de balanceamento** (pergunta típica): o roteador tende ao **colapso** — os especialistas
+  que começam um pouco melhores recebem mais tokens, aprendem mais, ficam ainda melhores e recebem ainda mais
+  (realimentação positiva). Outros ficam ociosos: capacidade desperdiçada.
+- **Duas comparações, duas perguntas diferentes:**
+  - *Mesmos parâmetros ativos* (treino 2, especialistas com oculta 512): mesmo **custo por token** (FLOPs)
+    que o vanilla, mas 4× mais parâmetros no FFN (17,7M totais). Pergunta: "com a mesma computação,
+    mais capacidade ajuda?"
+  - *Mesmos parâmetros totais* (treino 3, oculta 128): mesmo **tamanho/memória** que o vanilla, mas só
+    1/4 do FFN usado por token (9,8M ativos). Pergunta: "com o mesmo tamanho, o MoE economiza computação
+    sem perder qualidade?"
+  - Contas: especialista 512 → 256·512+512+512·256+256 = 262.912; 2 ativos = 525.824 ≈ FFN denso (525.568).
+    Especialista 128 → 65.920; 8 = 527.360 ≈ FFN denso. Roteador: 256 × 8 = 2.048 por camada.
+
+## 5. RoPE (`src/rope.py`)
+
+- Cada par de coordenadas (i, i+32) de Q e K é girado pelo ângulo `m · θ_i`, com `θ_i = 10000^(−2i/64)`:
+  coordenadas iniciais giram rápido (posição fina), finais giram devagar (posição grossa).
+- Rotação preserva a norma; e como girar q por `m·θ` e k por `n·θ` dá um produto escalar que só depende de
+  `(m − n)·θ`, **a atenção passa a depender da distância relativa** (teste `test_rope_depende_so_da_distancia`).
+- **Por que em Q e K, mas não em V?** A posição só precisa influenciar **quanto** um token presta atenção no outro,
+  e isso é decidido por `q · k`. V é o **conteúdo** que será misturado; girá-lo misturaria uma informação de posição
+  absoluta ao conteúdo de saída e quebraria a propriedade relativa (o resultado dependeria da posição do token-fonte).
+- Sem `pos_emb`, nada no modelo limita o comprimento: dá para avaliar com 512 e 1024 tokens (o vanilla não pode,
+  porque `pos_emb` só tem 256 linhas → `IndexError`).
+
+## 5b. GQA e MQA (extensão; `MultiHeadAttention` em `src/model.py`)
+
+- **Ideia:** as 4 cabeças de consulta (Q) continuam, mas chaves e valores (K, V) têm menos cabeças:
+  `n_kv_heads = 2` (GQA, grupos de 2 consultas por cabeça de K/V) ou `1` (MQA, uma única cabeça de K/V).
+- **No código:** `W_key` e `W_value` saem de `d → n_kv · head_dim` (256 → 128 no GQA, 256 → 64 no MQA).
+  Depois do `view` em cabeças, `repeat_interleave(group_size, dim=1)` repete cada cabeça de K/V para as
+  consultas do seu grupo: `[k0, k1] → [k0, k0, k1, k1]`, então a consulta `i` usa a cabeça de K/V `i // group_size`
+  (teste `test_gqa_equivale_a_mha_com_kv_repetidos`). Com `n_kv_heads = n_heads` é exatamente a atenção do livro
+  (`test_gqa_com_kv_igual_a_q_reproduz_o_livro`). O RoPE, quando ligado, é aplicado em K **antes** de repetir.
+- **Parâmetros:** cada camada perde `2 · (256·256 − 256·n_kv·64)`: GQA −32.768·2 = −65.536 por camada,
+  −262.144 no total (11.151.872); MQA −393.216 (11.020.800).
+- **Para que serve:** na **geração** com KV cache, guarda-se K e V de todos os tokens anteriores. Tamanho por
+  sequência = `2 (K e V) × camadas × n_kv × head_dim × tokens × bytes`. Com 256 tokens em fp16:
+  vanilla 2·4·4·64·256·2 = **1 MiB**; GQA **512 KiB**; MQA **256 KiB** (`kv_cache_bytes` em `model.py`).
+  Menos cache = mais sequências/contexto cabendo na GPU e menos leitura de memória por token gerado.
+- **Por que quase não muda o treino?** No treino não há cache; a atenção é pequena perto do FFN e da camada de saída
+  (16.000 × 256), e o `repeat_interleave` recria K/V do tamanho cheio antes do SDPA. O custo cai pouco.
+- **Pergunta típica:** "MQA e GQA, qual a diferença?" MQA é o extremo (1 cabeça de K/V); GQA é o meio-termo
+  entre MQA (cache mínimo, mais perda) e MHA (cache máximo). Llama 2 70B, Llama 3 e Mistral usam GQA.
+
+## 6. Treino (`src/train.py`)
+
+- **Learning rate (Apêndice D):** warmup linear de 1e-4 a 1e-3 nos primeiros 20% dos passos (335), depois
+  cosseno até 1e-5. Warmup evita passos grandes enquanto as estimativas do Adam (momentos) ainda são ruins.
+- **AdamW com weight decay só em matrizes** (`p.dim() >= 2`): vieses e scale/shift da LayerNorm não sofrem
+  decay (encolher um ganho/viés para 0 não regulariza nada útil e pode atrapalhar a normalização).
+- **Gradient clipping** (norma global ≤ 1,0) só depois do warmup, como no Apêndice D.
+- **Precisão mista fp16:** `torch.autocast` roda matmuls em fp16 (tensor cores); o **GradScaler** multiplica a loss
+  por um fator grande antes do `backward` para gradientes pequenos não virarem 0 em fp16 (underflow).
+  Ordem: `scaler.scale(loss).backward()` → `scaler.unscale_(opt)` (**antes** do clipping, senão a norma
+  estaria multiplicada pela escala) → `clip_grad_norm_` → `scaler.step(opt)` (pula o passo se houver inf/NaN)
+  → `scaler.update()` (ajusta a escala).
+- **Acumulação de gradientes:** o lote de 64 sequências é dividido em 2 micro-lotes de 32 (memória da GPU de 4 GB);
+  cada loss é dividida por 2 antes do `backward`, então o gradiente final é o mesmo de um lote de 64.
+- **Checkpoint e retomada:** a cada 250 passos salva modelo, otimizador (momentos do Adam), scheduler, GradScaler,
+  estados aleatórios e o passo atual (escrita atômica: grava `.tmp` e renomeia). Rodar o mesmo comando retoma:
+  o loader é recriado com a mesma semente e os lotes já vistos são pulados. Teste `test_retomada_reproduz_treino_continuo`.
+
+## 7. Otimizações (benchmark, `results/bench.csv`)
+
+| Etapa | tokens/s | memória | Por que |
+|---|---|---|---|
+| fp32 (livro) | 8.045 | 3,56 GB | referência |
+| + fp16/GradScaler | 29.755 (3,7×) | 3,06 GB | matmuls em tensor cores; ativações com metade dos bytes |
+| + SDPA | 38.454 (4,8×) | 2,84 GB | kernel fundido (FlashAttention na RTX 2050, sm_86): não materializa a matriz T×T na memória |
+| + AdamW fused | 39.514 (4,9×) | 2,84 GB | um kernel atualiza todos os parâmetros; ganho pequeno porque com 11M parâmetros o passo do otimizador já é barato |
+| + torch.compile | 76.020 (9,5×) | 2,53 GB | funde as várias operações elementares (GELU, LayerNorm, somas) em poucos kernels Triton; nesta escala o modelo é limitado por overhead/memória, não por FLOPs, então fundir ajuda muito |
+
+- **Por que o compile ajudou tanto aqui?** Com d = 256, cada operação é pequena: o tempo é dominado por lançar
+  muitos kernels e ler/escrever memória entre eles. Fundir operações elimina idas e voltas à memória.
+  Custo: ~30 s de compilação na primeira vez (amortizados em ~6 min de treino). No Windows exigiu `triton-windows`.
+
+## 8. Avaliação
+
+- **Perplexidade** = `exp(loss média)`: "número efetivo de escolhas" por token. Depende do tokenizador.
+- **Bits por byte** = soma das losses (nats) / (ln 2 × bytes do texto avaliado): normaliza pelo tamanho do texto
+  em bytes, então permite comparar modelos com tokenizadores diferentes. ln 2 converte nats em bits.
+
+## 9. Perguntas típicas (treine responder em voz alta)
+
+1. Por que a máscara causal é triangular? (seção 3.1)
+2. O que muda na contagem de parâmetros com weight tying? (−4.096.000; seção 3.3)
+3. Por que top-p gera textos diferentes de top-k para o mesmo prompt? Top-k corta sempre os k mais prováveis;
+   top-p corta pela massa acumulada, então o número de candidatos varia: distribuição concentrada → poucos
+   candidatos; espalhada → muitos.
+4. Por que o RoPE é aplicado em Q e K, mas não em V? (seção 5)
+5. O que acontece com o MoE sem a loss de balanceamento? (seção 4 + resultado da extensão, seção de resultados)
+6. Por que o torch.compile ajudou (ou não) nessa escala? (seção 7)
+7. Diferença entre comparar o MoE por parâmetros ativos e por totais? (seção 4)
+8. Por que `unscale_` antes do clipping? Por que dividir a loss pelo nº de micro-lotes?
+9. Como o tokenizador segmenta uma palavra escolhida na hora? → rode:
+   `python -c "import sys; sys.path.insert(0,'src'); from data import *; t=TokenizadorUFCG(); ids=t.encode(' dá-lo'); print([t.decode([i]) for i in ids])"`
+10. O que é salvo no checkpoint e como a retomada sabe de onde continuar?
+11. O que o GQA economiza e por que isso não aparece no tokens/s do treino? (seção 5b)
+12. Por que rodar três sementes? O que significa "a diferença tem o mesmo sinal nas três sementes"?
+    (Mesma semente = mesma ordem dos dados para todos os modelos → comparação pareada; se a diferença
+    MoE − vanilla tiver o mesmo sinal nas três e for maior que o desvio entre sementes, não é ruído do treino.)
+
+## 10. Exercícios de alteração ao vivo (pratique cada um)
+
+| Pedido | Onde e como |
+|---|---|
+| Ativar weight tying | `GPTModel.__init__`, depois de criar `out_head`: `self.out_head.weight = self.tok_emb.weight` |
+| Usar top-1 (Switch) no MoE | config: `"moe_top_k": 1` |
+| Mudar nº de especialistas | config: `"moe_experts": 4` (e ajustar `moe_hidden` para manter ativos/totais) |
+| Desligar a loss de balanceamento | config: `"moe_aux_coef": 0.0` |
+| Trocar LayerNorm por RMSNorm | nova classe: `x / sqrt(mean(x²) + eps) * scale`, sem subtrair a média e sem `shift` |
+| Mudar a base do RoPE | config: `"rope_base": 500000` |
+| GQA com outro nº de cabeças de K/V | config: `"n_kv_heads": 2` (precisa dividir `n_heads`; 1 = MQA) |
+| Tamanho do KV cache | `python -c "import sys; sys.path.insert(0,'src'); from model import kv_cache_bytes; print(kv_cache_bytes({'emb_dim':256,'n_heads':4,'n_layers':4,'n_kv_heads':2}, 256))"` |
+| Mudar o warmup | config: `"warmup_frac": 0.1` |
+| Rodar só 100 passos para testar | `python src/train.py --config configs/vanilla.json --max-steps 100 --run-name teste --fresh` |
+| BPB de um texto | `python evaluate.py --checkpoint checkpoints/vanilla/final_model.pt --texto corpus/val.txt` |
+| Ver a máscara causal | `python -c "import torch; print(torch.triu(torch.ones(5,5), diagonal=1))"` |

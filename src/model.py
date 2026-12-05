@@ -6,6 +6,8 @@ Configuração (dicionário cfg), chaves do livro:
 
 Chaves acrescentadas neste trabalho (todas opcionais; o padrão reproduz o livro):
     attn_impl     "manual" (livro, cap. 3) | "sdpa" (F.scaled_dot_product_attention / FlashAttention)
+    n_kv_heads    cabeças de K/V (Grouped-Query Attention, Ainslie et al., 2023). Padrão = n_heads
+                  (atenção multi-head do livro); 1 = Multi-Query Attention.
     pos_emb       "learned" (livro: nn.Embedding de posições) | "rope" (Su et al., 2021)
     rope_base     base θ das frequências do RoPE (padrão 10000)
     ffn           "dense" (livro: FeedForward com GELU) | "moe" (Mixture of Experts)
@@ -25,20 +27,27 @@ from rope import compute_rope_params, apply_rope
 
 
 class MultiHeadAttention(nn.Module):
-    """Atenção multi-head causal do cap. 3 (listing 3.5), com duas opções extras:
+    """Atenção multi-head causal do cap. 3 (listing 3.5), com três opções extras:
     attn_impl="sdpa" troca o cálculo explícito por F.scaled_dot_product_attention,
-    e use_rope=True aplica o RoPE em Q e K antes do produto escalar."""
+    use_rope=True aplica o RoPE em Q e K antes do produto escalar, e
+    num_kv_heads < num_heads faz Grouped-Query Attention: cada grupo de num_heads/num_kv_heads cabeças
+    de consulta compartilha uma mesma cabeça de chave e valor."""
 
     def __init__(self, d_in, d_out, context_length, dropout, num_heads, qkv_bias=False,
-                 attn_impl="manual", use_rope=False, rope_base=10_000):
+                 attn_impl="manual", use_rope=False, rope_base=10_000, num_kv_heads=None):
         super().__init__()
         assert d_out % num_heads == 0, "d_out precisa ser divisível por num_heads"
+        num_kv_heads = num_kv_heads or num_heads
+        assert num_heads % num_kv_heads == 0, "num_heads precisa ser múltiplo de num_kv_heads"
         self.d_out = d_out
         self.num_heads = num_heads
         self.head_dim = d_out // num_heads
+        self.num_kv_heads = num_kv_heads
+        self.group_size = num_heads // num_kv_heads      # cabeças de consulta por cabeça de K/V
+        kv_dim = num_kv_heads * self.head_dim             # = d_out na atenção do livro
         self.W_query = nn.Linear(d_in, d_out, bias=qkv_bias)
-        self.W_key = nn.Linear(d_in, d_out, bias=qkv_bias)
-        self.W_value = nn.Linear(d_in, d_out, bias=qkv_bias)
+        self.W_key = nn.Linear(d_in, kv_dim, bias=qkv_bias)
+        self.W_value = nn.Linear(d_in, kv_dim, bias=qkv_bias)
         self.out_proj = nn.Linear(d_out, d_out)
         self.dropout = nn.Dropout(dropout)
         self.dropout_p = dropout
@@ -55,19 +64,25 @@ class MultiHeadAttention(nn.Module):
 
     def forward(self, x):
         b, num_tokens, d_in = x.shape
-        keys = self.W_key(x)          # (b, T, d_out)
-        queries = self.W_query(x)
+        keys = self.W_key(x)          # (b, T, kv_heads * head_dim); = (b, T, d_out) sem GQA
+        queries = self.W_query(x)     # (b, T, d_out)
         values = self.W_value(x)
 
-        # Divide d_out em num_heads cabeças: (b, T, d_out) -> (b, T, h, head_dim) -> (b, h, T, head_dim)
-        keys = keys.view(b, num_tokens, self.num_heads, self.head_dim).transpose(1, 2)
+        # Divide em cabeças: (b, T, h * head_dim) -> (b, T, h, head_dim) -> (b, h, T, head_dim)
+        keys = keys.view(b, num_tokens, self.num_kv_heads, self.head_dim).transpose(1, 2)
         queries = queries.view(b, num_tokens, self.num_heads, self.head_dim).transpose(1, 2)
-        values = values.view(b, num_tokens, self.num_heads, self.head_dim).transpose(1, 2)
+        values = values.view(b, num_tokens, self.num_kv_heads, self.head_dim).transpose(1, 2)
 
         if self.use_rope:
             # RoPE gira Q e K conforme a posição; V não é girado (ver docs/guia_oral.md).
             queries = apply_rope(queries, self.rope_cos, self.rope_sin)
             keys = apply_rope(keys, self.rope_cos, self.rope_sin)
+
+        if self.group_size > 1:
+            # GQA: repete cada cabeça de K/V para as group_size cabeças de consulta do seu grupo
+            # ([k0, k1] -> [k0, k0, k1, k1]). Num cache de inferência guardaríamos só as num_kv_heads cabeças.
+            keys = keys.repeat_interleave(self.group_size, dim=1)
+            values = values.repeat_interleave(self.group_size, dim=1)
 
         if self.attn_impl == "sdpa":
             # Mesma conta do ramo "manual", num kernel fundido (FlashAttention quando a GPU suporta).
@@ -138,7 +153,7 @@ class TransformerBlock(nn.Module):
             d_in=cfg["emb_dim"], d_out=cfg["emb_dim"], context_length=cfg["context_length"],
             num_heads=cfg["n_heads"], dropout=cfg["drop_rate"], qkv_bias=cfg["qkv_bias"],
             attn_impl=cfg.get("attn_impl", "manual"), use_rope=cfg.get("pos_emb", "learned") == "rope",
-            rope_base=cfg.get("rope_base", 10_000))
+            rope_base=cfg.get("rope_base", 10_000), num_kv_heads=cfg.get("n_kv_heads"))
         self.is_moe = cfg.get("ffn", "dense") == "moe"
         if self.is_moe:
             self.ff = MoEFeedForward(cfg["emb_dim"], cfg["moe_hidden"], cfg["moe_experts"], cfg["moe_top_k"],
@@ -228,3 +243,11 @@ def count_params(model):
     head = model.out_head.weight.numel()
     return {"total": total, "active": active,
             "total_sem_embeddings": total - emb - head, "active_sem_embeddings": active - emb - head}
+
+
+def kv_cache_bytes(cfg, num_tokens, bytes_per_value=2):
+    """Tamanho analítico do cache de K e V na geração (não usado no treino):
+    2 (K e V) x camadas x cabeças de K/V x head_dim x tokens x bytes por valor (2 em fp16), por sequência."""
+    head_dim = cfg["emb_dim"] // cfg["n_heads"]
+    n_kv = cfg.get("n_kv_heads") or cfg["n_heads"]
+    return 2 * cfg["n_layers"] * n_kv * head_dim * num_tokens * bytes_per_value

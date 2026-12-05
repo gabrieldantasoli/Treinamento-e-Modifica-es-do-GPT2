@@ -1,0 +1,223 @@
+================ vanilla (05/12 10:25:47)
+[vanilla] params total 11,414,016 | ativos 11,414,016 | passos 1675 (warmup 335) | lote 64x256 = 16,384 tokens/passo | micro-lote 32 x 2 | amp fp16 | compile True | attn sdpa
+  [val] passo     0 | loss 9.8571 | ppl 19093.63 | bpb 2.8425
+passo   100/1675 | loss 7.1888 | lr 3.66e-04 | 75,558 tok/s | mem 2,528 MB
+  [val] passo   168 | loss 6.6678 | ppl 786.67 | bpb 1.9228
+passo   200/1675 | loss 6.5378 | lr 6.35e-04 | 75,750 tok/s | mem 2,528 MB
+passo   300/1675 | loss 6.0995 | lr 9.03e-04 | 74,821 tok/s | mem 2,528 MB
+  [val] passo   335 | loss 5.9045 | ppl 366.69 | bpb 1.7027
+passo   400/1675 | loss 5.8012 | lr 9.94e-04 | 75,369 tok/s | mem 2,528 MB
+passo   500/1675 | loss 5.5474 | lr 9.64e-04 | 76,356 tok/s | mem 2,528 MB
+  [val] passo   502 | loss 5.4641 | ppl 236.07 | bpb 1.5757
+passo   600/1675 | loss 5.3645 | lr 9.08e-04 | 76,006 tok/s | mem 2,528 MB
+  [val] passo   670 | loss 5.1592 | ppl 174.03 | bpb 1.4878
+passo   700/1675 | loss 5.2250 | lr 8.30e-04 | 75,164 tok/s | mem 2,528 MB
+passo   800/1675 | loss 5.0649 | lr 7.35e-04 | 76,269 tok/s | mem 2,528 MB
+  [val] passo   838 | loss 4.9438 | ppl 140.30 | bpb 1.4257
+passo   900/1675 | loss 4.9530 | lr 6.27e-04 | 76,177 tok/s | mem 2,528 MB
+passo  1000/1675 | loss 4.9010 | lr 5.12e-04 | 76,428 tok/s | mem 2,528 MB
+  [val] passo  1005 | loss 4.8058 | ppl 122.22 | bpb 1.3859
+passo  1100/1675 | loss 4.8736 | lr 3.97e-04 | 76,078 tok/s | mem 2,528 MB
+  [val] passo  1172 | loss 4.7135 | ppl 111.44 | bpb 1.3593
+passo  1200/1675 | loss 4.7964 | lr 2.88e-04 | 76,697 tok/s | mem 2,528 MB
+passo  1300/1675 | loss 4.7645 | lr 1.90e-04 | 76,692 tok/s | mem 2,528 MB
+  [val] passo  1340 | loss 4.6556 | ppl 105.17 | bpb 1.3425
+passo  1400/1675 | loss 4.7483 | lr 1.10e-04 | 76,463 tok/s | mem 2,528 MB
+passo  1500/1675 | loss 4.7572 | lr 5.15e-05 | 76,109 tok/s | mem 2,528 MB
+  [val] passo  1508 | loss 4.6300 | ppl 102.52 | bpb 1.3352
+passo  1600/1675 | loss 4.7290 | lr 1.78e-05 | 76,713 tok/s | mem 2,528 MB
+passo  1675/1675 | loss 4.7527 | lr 1.00e-05 | 76,614 tok/s | mem 2,528 MB
+  [val] passo  1675 | loss 4.6209 | ppl 101.59 | bpb 1.3325
+
+>>> Nos últimos anos,
+[gulosa] Nos últimos anos, o que se refere à sua importância, a partir de uma pesquisa bibliográfica, a partir de uma pesquisa bibliográfica, que se refere à pesquisa, a pesquisa, a partir da pesquisa, a pesquisa, a pesquisa bibliográfica, a partir da pesquisa, a pesquisa, a pesquisa, a pesquisa bibliográfica, a pesquisa
+[amostrada] Nos últimos anos, a capacidade de se tornar mais importante.
+
+Na tentativa de contribuir para a tomada de decisão, a gestão de estratégias e da gestão da energia solar é realizada por meio da gestão urbana, a fim de minimizar os processos de qualidade, e, a redução da tecnologia.
+
+A água tem a
+
+>>> Este trabalho tem como objetivo
+[gulosa] Este trabalho tem como objetivo geral analisar a importância da pesquisa, a partir da pesquisa, a pesquisa bibliográfica, a pesquisa, a partir da pesquisa, a pesquisa bibliográfica, a pesquisa bibliográfica, a partir da pesquisa bibliográfica, a pesquisa bibliográfica, a pesquisa bibliográfica, a pesquisa bibliográfica e a pesquisa, a pesquisa, a pesquisa, a
+[amostrada] Este trabalho tem como objetivo a compreensão sobre o desenvolvimento do assunto.
+
+Na quarta seção, os impactos ambientais e a pesquisa são:
+
+• Identificar o tema do trabalho realizado em três capítulos.
+
+No Capítulo 3 são apresentadas as considerações finais, e as considerações finais.
+
+No capítulo 5 apresenta-se a
+
+>>> No contexto brasileiro,
+[gulosa] No contexto brasileiro, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a pesquisa bibliográfica, a pesquisa bibliográfica, a partir da pesquisa, a partir da pesquisa, a pesquisa, a partir da pesquisa, a pesquisa, a pesquisa bibliográfica, a pesquisa
+[amostrada] No contexto brasileiro, a gestão e a sociedade, e que no processo de gestão, se refere a qualidade de pessoas, mas também de forma adequada (ANDRADE et al., 2021).
+
+A gestão urbana brasileira vem sendo considerada como uma doença importante, pois as demandas, a necessidade de proporcionar o consumo de água, a
+
+Resumo salvo em C:\Users\danta\llm\trabalho_LLM\logs\vanilla\summary.json
+================ moe_ativos (05/12 10:34:31)
+[moe_ativos] params total 17,733,120 | ativos 11,423,232 | passos 1675 (warmup 335) | lote 64x256 = 16,384 tokens/passo | micro-lote 32 x 2 | amp fp16 | compile True | attn sdpa
+  [val] passo     0 | loss 9.8449 | ppl 18861.68 | bpb 2.8390
+passo   100/1675 | loss 7.1503 | lr 3.66e-04 | 60,085 tok/s | mem 2,576 MB
+  [val] passo   168 | loss 6.6414 | ppl 766.14 | bpb 1.9152
+passo   200/1675 | loss 6.5156 | lr 6.35e-04 | 60,596 tok/s | mem 2,576 MB
+passo   300/1675 | loss 6.0504 | lr 9.03e-04 | 60,519 tok/s | mem 2,576 MB
+  [val] passo   335 | loss 5.8491 | ppl 346.92 | bpb 1.6867
+passo   400/1675 | loss 5.7428 | lr 9.94e-04 | 60,368 tok/s | mem 2,576 MB
+passo   500/1675 | loss 5.4694 | lr 9.64e-04 | 60,434 tok/s | mem 2,576 MB
+  [val] passo   502 | loss 5.3774 | ppl 216.47 | bpb 1.5507
+passo   600/1675 | loss 5.2784 | lr 9.08e-04 | 60,263 tok/s | mem 2,576 MB
+  [val] passo   670 | loss 5.0638 | ppl 158.19 | bpb 1.4603
+passo   700/1675 | loss 5.1288 | lr 8.30e-04 | 60,363 tok/s | mem 2,576 MB
+passo   800/1675 | loss 4.9683 | lr 7.35e-04 | 59,670 tok/s | mem 2,576 MB
+  [val] passo   838 | loss 4.8518 | ppl 127.97 | bpb 1.3991
+passo   900/1675 | loss 4.8547 | lr 6.27e-04 | 60,085 tok/s | mem 2,576 MB
+passo  1000/1675 | loss 4.7986 | lr 5.12e-04 | 60,811 tok/s | mem 2,576 MB
+  [val] passo  1005 | loss 4.7098 | ppl 111.03 | bpb 1.3582
+passo  1100/1675 | loss 4.7707 | lr 3.97e-04 | 59,835 tok/s | mem 2,576 MB
+  [val] passo  1172 | loss 4.6169 | ppl 101.18 | bpb 1.3314
+passo  1200/1675 | loss 4.6885 | lr 2.88e-04 | 60,535 tok/s | mem 2,576 MB
+passo  1300/1675 | loss 4.6605 | lr 1.90e-04 | 56,801 tok/s | mem 2,576 MB
+  [val] passo  1340 | loss 4.5525 | ppl 94.87 | bpb 1.3128
+passo  1400/1675 | loss 4.6409 | lr 1.10e-04 | 55,189 tok/s | mem 2,576 MB
+passo  1500/1675 | loss 4.6467 | lr 5.15e-05 | 59,887 tok/s | mem 2,576 MB
+  [val] passo  1508 | loss 4.5277 | ppl 92.55 | bpb 1.3057
+passo  1600/1675 | loss 4.6214 | lr 1.78e-05 | 60,479 tok/s | mem 2,576 MB
+passo  1675/1675 | loss 4.6442 | lr 1.00e-05 | 60,453 tok/s | mem 2,576 MB
+  [val] passo  1675 | loss 4.5189 | ppl 91.73 | bpb 1.3031
+
+>>> Nos últimos anos,
+[gulosa] Nos últimos anos, o que se refere à saúde da saúde, a saúde e a saúde, a saúde e a saúde, a saúde e a saúde, a saúde, a saúde e a saúde, a saúde e a saúde, a saúde e a saúde, a saúde, a saúde e a saúde, a saúde,
+[amostrada] Nos últimos anos, a busca de realizar a qualidade e a qualidade ambiental.
+
+As comunidades de saúde e a qualidade das atividades farmacológicas, principalmente na prevenção da doença, por sua vez, por exemplo, a exemplo da família, por exemplo, com relação a necessidade de novas doenças cardiovasculares.
+
+A água tem sido
+
+>>> Este trabalho tem como objetivo
+[gulosa] Este trabalho tem como objetivo geral analisar a temática da pesquisa, a partir da pesquisa, a pesquisa bibliográfica, a pesquisa, a pesquisa bibliográfica, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa bibliográfica, a partir da pesquisa, a partir da pesquisa bibliográfica, a partir da pesquisa,
+[amostrada] Este trabalho tem como objetivo a compreensão sobre o tema, e que o leitor está organizado em questão, pois segundo momento, de modo a leitura e compreensão da sala de aula, por fim, em particular, a formação acadêmica na escola, por fim, com o debate, a leitura, a partir de uma discussão teórica, a
+
+>>> No contexto brasileiro,
+[gulosa] No contexto brasileiro, a partir da análise dos dados coletados, a partir da análise dos dados coletados.
+
+No segundo capítulo, apresentamos a análise dos dados coletados, a análise dos dados coletados, a partir da análise dos dados, a partir da análise dos dados coletados.
+
+No capítulo, apresentamos as considerações finais,
+[amostrada] No contexto brasileiro, a presente pesquisa se propõe à questão dos objetivos propostos.
+
+E um estudo comparativo de estudo de campo:
+
+ Identificar o tema do trabalho em campo e discussão deste estudo.
+
+ No capítulo 2 é apresentada a análise da análise, a partir do estudo de uma pesquisa bibliográfica, análise
+
+Resumo salvo em C:\Users\danta\llm\trabalho_LLM\logs\moe_ativos\summary.json
+================ moe_totais (05/12 10:45:41)
+[moe_totais] params total 11,429,376 | ativos 9,847,296 | passos 1675 (warmup 335) | lote 64x256 = 16,384 tokens/passo | micro-lote 32 x 2 | amp fp16 | compile True | attn sdpa
+  [val] passo     0 | loss 9.8320 | ppl 18620.86 | bpb 2.8353
+passo   100/1675 | loss 7.2224 | lr 3.66e-04 | 66,644 tok/s | mem 2,419 MB
+  [val] passo   168 | loss 6.7410 | ppl 846.45 | bpb 1.9439
+passo   200/1675 | loss 6.6096 | lr 6.35e-04 | 66,502 tok/s | mem 2,419 MB
+passo   300/1675 | loss 6.1760 | lr 9.03e-04 | 66,284 tok/s | mem 2,419 MB
+  [val] passo   335 | loss 5.9771 | ppl 394.29 | bpb 1.7236
+passo   400/1675 | loss 5.8651 | lr 9.94e-04 | 66,321 tok/s | mem 2,419 MB
+passo   500/1675 | loss 5.6001 | lr 9.64e-04 | 66,323 tok/s | mem 2,419 MB
+  [val] passo   502 | loss 5.5161 | ppl 248.66 | bpb 1.5907
+passo   600/1675 | loss 5.4246 | lr 9.08e-04 | 66,781 tok/s | mem 2,419 MB
+  [val] passo   670 | loss 5.2282 | ppl 186.46 | bpb 1.5077
+passo   700/1675 | loss 5.2900 | lr 8.30e-04 | 66,264 tok/s | mem 2,419 MB
+passo   800/1675 | loss 5.1312 | lr 7.35e-04 | 66,419 tok/s | mem 2,419 MB
+  [val] passo   838 | loss 5.0100 | ppl 149.91 | bpb 1.4448
+passo   900/1675 | loss 5.0144 | lr 6.27e-04 | 66,495 tok/s | mem 2,419 MB
+passo  1000/1675 | loss 4.9565 | lr 5.12e-04 | 66,624 tok/s | mem 2,419 MB
+  [val] passo  1005 | loss 4.8659 | ppl 129.79 | bpb 1.4032
+passo  1100/1675 | loss 4.9317 | lr 3.97e-04 | 66,527 tok/s | mem 2,419 MB
+  [val] passo  1172 | loss 4.7760 | ppl 118.62 | bpb 1.3773
+passo  1200/1675 | loss 4.8564 | lr 2.88e-04 | 66,439 tok/s | mem 2,419 MB
+passo  1300/1675 | loss 4.8285 | lr 1.90e-04 | 66,012 tok/s | mem 2,419 MB
+  [val] passo  1340 | loss 4.7218 | ppl 112.37 | bpb 1.3616
+passo  1400/1675 | loss 4.8113 | lr 1.10e-04 | 66,174 tok/s | mem 2,419 MB
+passo  1500/1675 | loss 4.8225 | lr 5.15e-05 | 66,233 tok/s | mem 2,419 MB
+  [val] passo  1508 | loss 4.6991 | ppl 109.85 | bpb 1.3551
+passo  1600/1675 | loss 4.7927 | lr 1.78e-05 | 66,382 tok/s | mem 2,419 MB
+passo  1675/1675 | loss 4.8160 | lr 1.00e-05 | 66,935 tok/s | mem 2,419 MB
+  [val] passo  1675 | loss 4.6907 | ppl 108.93 | bpb 1.3527
+
+>>> Nos últimos anos,
+[gulosa] Nos últimos anos, o que se refere à sua vida, a partir de uma sociedade, a partir de uma sociedade, a partir de uma reflexão sobre a sociedade, a partir da história, a partir da história, a partir da história, a partir da história, a partir da história da história, a partir da história
+[amostrada] Nos últimos anos, a sua origem e a partir da criação da escrita.
+
+E os conceitos de escrita da pesquisa, o que se trata da pesquisa da análise, por fim, em particular, intitulado “Para responder as concepções de ensino-aprendizagem, as práticas pedagógicas e experiências do contexto educacional” (2007, p
+
+>>> Este trabalho tem como objetivo
+[gulosa] Este trabalho tem como objetivo geral analisar a importância da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa bibliográfica, a partir da pesquisa, a partir da pesquisa, a pesquisa, a partir da pesquisa, a partir da pesquisa
+[amostrada] Este trabalho tem como objetivo verificar a fundamentação teórica e o assunto dos alunos com a aprendizagem, que vem tendo em vista a pesquisa, como objeto de pesquisa, o que é necessário para o ensino de aprendizagem.
+
+Para responder as concepções de ensino-aprendizagem, utilizamos, a leitura, com as concepções de aulas, assim,
+
+>>> No contexto brasileiro,
+[gulosa] No contexto brasileiro, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a pesquisa bibliográfica, a partir da pesquisa, a pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da
+[amostrada] No contexto brasileiro, a educação básica e a qualidade do setor, por exemplo, com o objetivo de atender a segurança de ações e de vida.
+
+A maioria das empresas em todo o consumo de ações, a saúde mental, por exemplo, com relação a necessidade de novas demandas do serviço de saúde (SEDES
+
+Resumo salvo em C:\Users\danta\llm\trabalho_LLM\logs\moe_totais\summary.json
+================ rope (05/12 10:55:13)
+[rope] params total 11,348,480 | ativos 11,348,480 | passos 1675 (warmup 335) | lote 64x256 = 16,384 tokens/passo | micro-lote 32 x 2 | amp fp16 | compile True | attn sdpa
+  [val] passo     0 | loss 9.8431 | ppl 18827.97 | bpb 2.8385
+passo   100/1675 | loss 7.0236 | lr 3.66e-04 | 74,937 tok/s | mem 2,534 MB
+  [val] passo   168 | loss 6.2810 | ppl 534.34 | bpb 1.8113
+passo   200/1675 | loss 6.1526 | lr 6.35e-04 | 75,270 tok/s | mem 2,534 MB
+passo   300/1675 | loss 5.6510 | lr 9.03e-04 | 75,331 tok/s | mem 2,534 MB
+  [val] passo   335 | loss 5.4419 | ppl 230.88 | bpb 1.5693
+passo   400/1675 | loss 5.3415 | lr 9.94e-04 | 74,852 tok/s | mem 2,534 MB
+passo   500/1675 | loss 5.0526 | lr 9.64e-04 | 75,093 tok/s | mem 2,534 MB
+  [val] passo   502 | loss 4.9572 | ppl 142.20 | bpb 1.4295
+passo   600/1675 | loss 4.8720 | lr 9.08e-04 | 75,127 tok/s | mem 2,534 MB
+  [val] passo   670 | loss 4.6744 | ppl 107.17 | bpb 1.3480
+passo   700/1675 | loss 4.7579 | lr 8.30e-04 | 75,886 tok/s | mem 2,534 MB
+passo   800/1675 | loss 4.6207 | lr 7.35e-04 | 75,880 tok/s | mem 2,534 MB
+  [val] passo   838 | loss 4.5103 | ppl 90.95 | bpb 1.3006
+passo   900/1675 | loss 4.5240 | lr 6.27e-04 | 75,222 tok/s | mem 2,534 MB
+passo  1000/1675 | loss 4.4940 | lr 5.12e-04 | 75,639 tok/s | mem 2,534 MB
+  [val] passo  1005 | loss 4.4060 | ppl 81.94 | bpb 1.2706
+passo  1100/1675 | loss 4.4757 | lr 3.97e-04 | 74,222 tok/s | mem 2,534 MB
+  [val] passo  1172 | loss 4.3310 | ppl 76.02 | bpb 1.2489
+passo  1200/1675 | loss 4.3974 | lr 2.88e-04 | 73,832 tok/s | mem 2,534 MB
+passo  1300/1675 | loss 4.3845 | lr 1.90e-04 | 75,639 tok/s | mem 2,534 MB
+  [val] passo  1340 | loss 4.2846 | ppl 72.57 | bpb 1.2356
+passo  1400/1675 | loss 4.3707 | lr 1.10e-04 | 75,631 tok/s | mem 2,534 MB
+passo  1500/1675 | loss 4.3771 | lr 5.15e-05 | 75,867 tok/s | mem 2,534 MB
+  [val] passo  1508 | loss 4.2623 | ppl 70.97 | bpb 1.2291
+passo  1600/1675 | loss 4.3546 | lr 1.78e-05 | 75,885 tok/s | mem 2,534 MB
+passo  1675/1675 | loss 4.3790 | lr 1.00e-05 | 75,629 tok/s | mem 2,534 MB
+  [val] passo  1675 | loss 4.2543 | ppl 70.41 | bpb 1.2268
+
+>>> Nos últimos anos,
+[gulosa] Nos últimos anos, o que se torna mais importante para o desenvolvimento de novas tecnologias, pois a utilização de tecnologias de software é um dos métodos que se torna mais eficiente, pois, a utilização de ferramentas de software é um dos métodos que se torna mais eficiente, pois, a utilização de software é um dos métodos que se
+[amostrada] Nos últimos anos, a capacidade de realizar a qualidade do serviço no serviço de manutenção, que vem aumentando consideravelmente a segurança de ações e empresas, e conseqüentemente o seu desenvolvimento, por sua vez, está sendo discutida a necessidade de minimizar a escassez de recursos, pois as empresas podem ser mais adequadas.
+
+A água tem uma
+
+>>> Este trabalho tem como objetivo
+[gulosa] Este trabalho tem como objetivo geral analisar o tema, a partir da análise dos dados coletados, a fim de contribuir para a compreensão do tema.
+
+1.2 Objetivos
+
+O objetivo geral deste trabalho é analisar a importância da pesquisa e a justificativa do trabalho, a partir da análise dos dados coletados, a fim de contribuir
+[amostrada] Este trabalho tem como objetivo a apresentação e a percepção dos direitos dos cidadãos com a comunidade escolar.
+
+1.2 Objetivos
+
+• Identificar os aspectos metodológicos da presente pesquisa, em seguida, a fundamentação teórica, a justificativa do presente estudo, bem como, as considerações finais e os temas abordados.
+
+>>> No contexto brasileiro,
+[gulosa] No contexto brasileiro, a partir da década de 1980, a cidade de Campina Grande, a cidade de Campina Grande, a cidade de Campina Grande, a cidade de Campina Grande, a cidade de Campina Grande, a cidade de Campina Grande, a cidade de Campina Grande, que foi de grande importância para a cidade de Campina Grande
+[amostrada] No contexto brasileiro, a Paraíba está localizada na cidade e que no Estado do Rio Paraíba.
+
+O segundo capítulo, intitulado: “Programa da União da Paraíba”, “O terceiro capítulo está dividido em cinco capítulos. No capítulo 2, trata­se da análise histórica e da relação entre o tema e o modelo de
+
+Resumo salvo em C:\Users\danta\llm\trabalho_LLM\logs\rope\summary.json
+================ fim (05/12 11:04:13)

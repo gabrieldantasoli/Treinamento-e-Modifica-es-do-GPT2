@@ -1,0 +1,92 @@
+{
+  "run": "moe_ativos",
+  "tokens_analisados": 1575936,
+  "camadas": {
+    "0": {
+      "MI_norm_especialista_categoria": 0.1098,
+      "MI_norm_especialista_centro": 0.0004,
+      "MI_norm_especialista_token": 0.9088,
+      "utilizacao_top1": {
+        "0": 0.1454,
+        "1": 0.0925,
+        "2": 0.1331,
+        "3": 0.1329,
+        "4": 0.1127,
+        "5": 0.1106,
+        "6": 0.1709,
+        "7": 0.102
+      }
+    },
+    "1": {
+      "MI_norm_especialista_categoria": 0.2,
+      "MI_norm_especialista_centro": 0.0008,
+      "MI_norm_especialista_token": 0.9404,
+      "utilizacao_top1": {
+        "0": 0.1566,
+        "1": 0.1116,
+        "2": 0.0976,
+        "3": 0.1436,
+        "4": 0.1269,
+        "5": 0.1415,
+        "6": 0.1314,
+        "7": 0.0909
+      }
+    },
+    "2": {
+      "MI_norm_especialista_categoria": 0.3637,
+      "MI_norm_especialista_centro": 0.0011,
+      "MI_norm_especialista_token": 0.9337,
+      "utilizacao_top1": {
+        "0": 0.1483,
+        "1": 0.1605,
+        "2": 0.1252,
+        "3": 0.1209,
+        "4": 0.1108,
+        "5": 0.098,
+        "6": 0.0914,
+        "7": 0.1449
+      }
+    },
+    "3": {
+      "MI_norm_especialista_categoria": 0.4127,
+      "MI_norm_especialista_centro": 0.0021,
+      "MI_norm_especialista_token": 0.9216,
+      "utilizacao_top1": {
+        "0": 0.1529,
+        "1": 0.1622,
+        "2": 0.123,
+        "3": 0.1227,
+        "4": 0.0958,
+        "5": 0.1138,
+        "6": 0.0815,
+        "7": 0.1482
+      }
+    }
+  },
+  "colapso_fim_do_treino": [
+    {
+      "camada": 0,
+      "entropia_norm": 0.9986130037094476,
+      "fracao_max": 0.14133,
+      "fracao_min": 0.11327
+    },
+    {
+      "camada": 1,
+      "entropia_norm": 0.9989091439993579,
+      "fracao_max": 0.1382,
+      "fracao_min": 0.10858
+    },
+    {
+      "camada": 2,
+      "entropia_norm": 0.9991955991375648,
+      "fracao_max": 0.13724,
+      "fracao_min": 0.11764
+    },
+    {
+      "camada": 3,
+      "entropia_norm": 0.9930023828326227,
+      "fracao_max": 0.17568,
+      "fracao_min": 0.10571
+    }
+  ]
+}

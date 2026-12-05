@@ -1,0 +1,77 @@
+{
+  "run": "vanilla",
+  "config": {
+    "run_name": "vanilla",
+    "descricao": "Treino 1: GPT-2 do livro (config base reduzida) com o pipeline otimizado: fp16+GradScaler, SDPA, AdamW fused, torch.compile.",
+    "model": {
+      "vocab_size": 16000,
+      "context_length": 256,
+      "emb_dim": 256,
+      "n_heads": 4,
+      "n_layers": 4,
+      "drop_rate": 0.1,
+      "qkv_bias": false,
+      "attn_impl": "sdpa",
+      "pos_emb": "learned",
+      "ffn": "dense"
+    },
+    "train": {
+      "batch_size": 64,
+      "micro_batch_size": 32,
+      "seed": 123,
+      "initial_lr": 0.0001,
+      "peak_lr": 0.001,
+      "min_lr": 1e-05,
+      "warmup_frac": 0.2,
+      "weight_decay": 0.1,
+      "grad_clip": 1.0,
+      "amp": "fp16",
+      "fused_adamw": true,
+      "compile": true,
+      "moe_aux_coef": 0.0,
+      "log_every": 10,
+      "ckpt_every": 250
+    }
+  },
+  "params": {
+    "total": 11414016,
+    "active": 11414016,
+    "total_sem_embeddings": 3156480,
+    "active_sem_embeddings": 3156480
+  },
+  "passos": 1675,
+  "tokens_treino": 27443200,
+  "tempo_treino_s": 362.1,
+  "tempo_parede_s": 516.2,
+  "retomadas": 0,
+  "mem_pico_mb": 2527.6,
+  "gpu": "NVIDIA GeForce RTX 2050",
+  "torch": "2.14.1+cu126",
+  "tokens_por_s_medio": 76052.5,
+  "val_final": {
+    "passo": "1675",
+    "tokens": "27443200",
+    "val_loss": "4.62093",
+    "val_ppl": "101.588",
+    "val_bpb": "1.33255"
+  },
+  "final_model": "C:\\Users\\danta\\llm\\trabalho_LLM\\checkpoints\\vanilla\\final_model.pt",
+  "final_model_sha256": "4b481d13cd8e5e67ad34ae3e784bbff33273f63a16377056e03e9c3148bd3c50",
+  "amostras": [
+    {
+      "prompt": "Nos últimos anos,",
+      "gulosa": "Nos últimos anos, o que se refere à sua importância, a partir de uma pesquisa bibliográfica, a partir de uma pesquisa bibliográfica, que se refere à pesquisa, a pesquisa, a partir da pesquisa, a pesquisa, a pesquisa bibliográfica, a partir da pesquisa, a pesquisa, a pesquisa, a pesquisa bibliográfica, a pesquisa",
+      "amostrada_T0.8_k50_p0.95": "Nos últimos anos, a capacidade de se tornar mais importante.\n\nNa tentativa de contribuir para a tomada de decisão, a gestão de estratégias e da gestão da energia solar é realizada por meio da gestão urbana, a fim de minimizar os processos de qualidade, e, a redução da tecnologia.\n\nA água tem a"
+    },
+    {
+      "prompt": "Este trabalho tem como objetivo",
+      "gulosa": "Este trabalho tem como objetivo geral analisar a importância da pesquisa, a partir da pesquisa, a pesquisa bibliográfica, a pesquisa, a partir da pesquisa, a pesquisa bibliográfica, a pesquisa bibliográfica, a partir da pesquisa bibliográfica, a pesquisa bibliográfica, a pesquisa bibliográfica, a pesquisa bibliográfica e a pesquisa, a pesquisa, a pesquisa, a",
+      "amostrada_T0.8_k50_p0.95": "Este trabalho tem como objetivo a compreensão sobre o desenvolvimento do assunto.\n\nNa quarta seção, os impactos ambientais e a pesquisa são:\n\n• Identificar o tema do trabalho realizado em três capítulos.\n\nNo Capítulo 3 são apresentadas as considerações finais, e as considerações finais.\n\nNo capítulo 5 apresenta-se a"
+    },
+    {
+      "prompt": "No contexto brasileiro,",
+      "gulosa": "No contexto brasileiro, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a pesquisa bibliográfica, a pesquisa bibliográfica, a partir da pesquisa, a partir da pesquisa, a pesquisa, a partir da pesquisa, a pesquisa, a pesquisa bibliográfica, a pesquisa",
+      "amostrada_T0.8_k50_p0.95": "No contexto brasileiro, a gestão e a sociedade, e que no processo de gestão, se refere a qualidade de pessoas, mas também de forma adequada (ANDRADE et al., 2021).\n\nA gestão urbana brasileira vem sendo considerada como uma doença importante, pois as demandas, a necessidade de proporcionar o consumo de água, a"
+    }
+  ]
+}

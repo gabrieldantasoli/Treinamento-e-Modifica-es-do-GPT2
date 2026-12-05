@@ -1,0 +1,80 @@
+{
+  "run": "moe_totais",
+  "config": {
+    "run_name": "moe_totais",
+    "descricao": "Treino 3: MoE (8 especialistas, top-2) com os MESMOS parâmetros totais que o vanilla: cada especialista tem hidden 128 (8 x 128 = 1024 = 4d do FFN denso).",
+    "model": {
+      "vocab_size": 16000,
+      "context_length": 256,
+      "emb_dim": 256,
+      "n_heads": 4,
+      "n_layers": 4,
+      "drop_rate": 0.1,
+      "qkv_bias": false,
+      "attn_impl": "sdpa",
+      "pos_emb": "learned",
+      "ffn": "moe",
+      "moe_experts": 8,
+      "moe_top_k": 2,
+      "moe_hidden": 128
+    },
+    "train": {
+      "batch_size": 64,
+      "micro_batch_size": 32,
+      "seed": 123,
+      "initial_lr": 0.0001,
+      "peak_lr": 0.001,
+      "min_lr": 1e-05,
+      "warmup_frac": 0.2,
+      "weight_decay": 0.1,
+      "grad_clip": 1.0,
+      "amp": "fp16",
+      "fused_adamw": true,
+      "compile": true,
+      "moe_aux_coef": 0.01,
+      "log_every": 10,
+      "ckpt_every": 250
+    }
+  },
+  "params": {
+    "total": 11429376,
+    "active": 9847296,
+    "total_sem_embeddings": 3171840,
+    "active_sem_embeddings": 1589760
+  },
+  "passos": 1675,
+  "tokens_treino": 27443200,
+  "tempo_treino_s": 418.6,
+  "tempo_parede_s": 561.1,
+  "retomadas": 0,
+  "mem_pico_mb": 2418.5,
+  "gpu": "NVIDIA GeForce RTX 2050",
+  "torch": "2.14.1+cu126",
+  "tokens_por_s_medio": 66367.4,
+  "val_final": {
+    "passo": "1675",
+    "tokens": "27443200",
+    "val_loss": "4.69068",
+    "val_ppl": "108.927",
+    "val_bpb": "1.35266"
+  },
+  "final_model": "C:\\Users\\danta\\llm\\trabalho_LLM\\checkpoints\\moe_totais\\final_model.pt",
+  "final_model_sha256": "ac300f666b2f08f26ef1b6c248f5a27a53795f59094d415c22dca3fe5e0d026e",
+  "amostras": [
+    {
+      "prompt": "Nos últimos anos,",
+      "gulosa": "Nos últimos anos, o que se refere à sua vida, a partir de uma sociedade, a partir de uma sociedade, a partir de uma reflexão sobre a sociedade, a partir da história, a partir da história, a partir da história, a partir da história, a partir da história da história, a partir da história",
+      "amostrada_T0.8_k50_p0.95": "Nos últimos anos, a sua origem e a partir da criação da escrita.\n\nE os conceitos de escrita da pesquisa, o que se trata da pesquisa da análise, por fim, em particular, intitulado “Para responder as concepções de ensino-aprendizagem, as práticas pedagógicas e experiências do contexto educacional” (2007, p"
+    },
+    {
+      "prompt": "Este trabalho tem como objetivo",
+      "gulosa": "Este trabalho tem como objetivo geral analisar a importância da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa bibliográfica, a partir da pesquisa, a partir da pesquisa, a pesquisa, a partir da pesquisa, a partir da pesquisa",
+      "amostrada_T0.8_k50_p0.95": "Este trabalho tem como objetivo verificar a fundamentação teórica e o assunto dos alunos com a aprendizagem, que vem tendo em vista a pesquisa, como objeto de pesquisa, o que é necessário para o ensino de aprendizagem.\n\nPara responder as concepções de ensino-aprendizagem, utilizamos, a leitura, com as concepções de aulas, assim,"
+    },
+    {
+      "prompt": "No contexto brasileiro,",
+      "gulosa": "No contexto brasileiro, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a pesquisa bibliográfica, a partir da pesquisa, a pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da",
+      "amostrada_T0.8_k50_p0.95": "No contexto brasileiro, a educação básica e a qualidade do setor, por exemplo, com o objetivo de atender a segurança de ações e de vida.\n\nA maioria das empresas em todo o consumo de ações, a saúde mental, por exemplo, com relação a necessidade de novas demandas do serviço de saúde (SEDES"
+    }
+  ]
+}

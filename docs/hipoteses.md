@@ -46,5 +46,16 @@ e o ganho real é o cache de K/V na geração: 2× menor no GQA e 4× menor no M
 **Sementes.** As diferenças entre modelos só serão chamadas de reais se tiverem o mesmo sinal nas três sementes
 (123, 124, 125) e forem maiores que o desvio entre sementes do mesmo modelo.
 
+## Análise post hoc (05/12/2026, ~11h20, depois dos 4 treinos principais)
+
+**Não é hipótese pré-registrada**: surgiu depois de ver o resultado do RoPE (loss 0,37 menor que a do vanilla,
+muito mais que o "ligeiramente" da H5). No vanilla treinado, as linhas do embedding posicional ainda têm norma
+média ≈ 12,9 (a inicialização N(0, 1) do `nn.Embedding`, usada no livro, dá ≈ 16) e posições vizinhas têm cosseno
+≈ 0,01: o embedding posicional continua parecido com ruído aleatório do mesmo tamanho do embedding de token.
+**Pergunta:** quanto da vantagem do RoPE vem dessa inicialização? **Teste:** vanilla com o embedding posicional
+inicializado com desvio 0,01 (como no GPT-2 original), todo o resto igual (`configs/vanilla_pos_init.json`).
+Se a loss cair para perto da do RoPE, a vantagem vem principalmente da inicialização; se ficar perto da do
+vanilla, vem da codificação relativa.
+
 Cautela já assumida: cada configuração roda uma vez, com a mesma semente. Diferenças de loss menores
 que a variação entre sementes não serão tratadas como conclusivas.

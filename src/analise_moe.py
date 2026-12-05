@@ -1,6 +1,6 @@
 """Análise dos especialistas do MoE: utilização ao longo do treino e que tokens cada especialista recebe.
 
-Uso:  python src/analise_moe.py --runs moe_ativos moe_totais
+Uso:  python src/analise_moe.py --runs moe_ativos moe_totais moe_sem_balanceamento
 
 Saídas em results/moe/:
   utilizacao_<run>.png         fração de tokens por especialista e camada ao longo do treino (logs/<run>/experts.csv)
@@ -9,6 +9,8 @@ Saídas em results/moe/:
   centros_<run>.csv/.png       idem por centro acadêmico (coluna sigla_centro), para checar especialização por área
   top_tokens_<run>.csv         tokens mais sobrerrepresentados em cada especialista (top-1), por camada
   resumo_<run>.json            informação mútua especialista×categoria e especialista×centro, por camada
+  fig_utilizacao.png           (artigo) entropia da utilização e fração do especialista mais usado, todas as rodadas
+  fig_lift.png                 (artigo) lift por categoria e por centro na camada de maior MI com a categoria
 
 Categorias de token (heurísticas, sobre o token decodificado):
   pontuacao, numero, citacao (dentro de "(AUTOR, ano)"), funcional (stopwords do português),
@@ -151,9 +153,54 @@ def utilizacao(run, saida):
     return pd.DataFrame(linhas)
 
 
+NOMES = {"moe_ativos": "MoE-ativos", "moe_totais": "MoE-totais", "moe_sem_balanceamento": "MoE-ativos sem loss aux."}
+
+
+def figuras_artigo(saida, runs, run_lift="moe_ativos"):
+    """Duas figuras compactas para o artigo, a partir dos CSVs/JSONs gerados acima."""
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(9, 3.0))
+    for run in runs:
+        col = pd.read_csv(os.path.join(saida, f"colapso_{run}.csv"))
+        g = col.groupby("passo")
+        ent = g.entropia_norm.mean().rolling(5, min_periods=1).mean()
+        fmax = g.fracao_max.max().rolling(5, min_periods=1).mean()
+        a1.plot(ent.index, ent.values, lw=1.2, label=NOMES.get(run, run))
+        a2.plot(fmax.index, fmax.values, lw=1.2, label=NOMES.get(run, run))
+    a1.set_ylabel("entropia normalizada (média das camadas)"); a1.set_ylim(top=1.005)
+    a2.axhline(1 / 8, color="k", ls="--", lw=0.7); a2.text(5, 1 / 8, "uniforme (1/8)", fontsize=7, va="bottom")
+    a2.set_ylabel("fração do especialista mais usado")
+    for a in (a1, a2):
+        a.set_xlabel("passo"); a.grid(alpha=0.3); a.legend(fontsize=7)
+    fig.tight_layout(); fig.savefig(os.path.join(saida, "fig_utilizacao.png"), dpi=160); plt.close(fig)
+
+    if run_lift not in runs:
+        return
+    resumo = json.load(open(os.path.join(saida, f"resumo_{run_lift}.json"), encoding="utf-8"))
+    c = max(resumo["camadas"], key=lambda k: resumo["camadas"][k]["MI_norm_especialista_categoria"])
+    cat = pd.read_csv(os.path.join(saida, f"categorias_{run_lift}.csv"), index_col=0)
+    cen = pd.read_csv(os.path.join(saida, f"centros_{run_lift}.csv"), index_col=0)
+    cat = cat[cat.camada == int(c)].drop(columns="camada")
+    cen = cen[cen.camada == int(c)].drop(columns="camada")
+    cat = cat.reindex([k for k in CATEGORIAS if k in cat.index])
+    fig, axs = plt.subplots(1, 2, figsize=(10, 3.9), gridspec_kw={"width_ratios": [1, 1]})
+    for ax, df, tit in [(axs[0], cat, "categoria de token"), (axs[1], cen, "centro acadêmico")]:
+        im = ax.imshow(np.log2(df.values.clip(1e-3)), cmap="RdBu_r", vmin=-1.5, vmax=1.5, aspect="auto")
+        ax.set_xticks(range(df.shape[1]), [f"E{k}" for k in df.columns])
+        ax.set_yticks(range(df.shape[0]), df.index, fontsize=8)
+        for i in range(df.shape[0]):
+            for j in range(df.shape[1]):
+                ax.text(j, i, f"{df.values[i, j]:.2f}", ha="center", va="center", fontsize=6.5)
+        ax.set_title(f"{NOMES.get(run_lift, run_lift)}, camada {c}: lift por {tit}", fontsize=9)
+    fig.colorbar(im, ax=axs, label="log2(lift)", shrink=0.9)
+    fig.savefig(os.path.join(saida, "fig_lift.png"), dpi=160, bbox_inches="tight"); plt.close(fig)
+
+
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--runs", nargs="+", default=["moe_ativos", "moe_totais"])
+    ap.add_argument("--runs", nargs="+", default=["moe_ativos", "moe_totais", "moe_sem_balanceamento"])
     args = ap.parse_args()
     saida = os.path.join(ROOT, "results", "moe")
     os.makedirs(saida, exist_ok=True)
@@ -208,6 +255,7 @@ def main():
         resumo["colapso_fim_do_treino"] = ult[["camada", "entropia_norm", "fracao_max", "fracao_min"]].to_dict("records")
         json.dump(resumo, open(os.path.join(saida, f"resumo_{run}.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=2)
         print(json.dumps(resumo, ensure_ascii=False, indent=1)[:2000])
+    figuras_artigo(saida, [r for r in args.runs if os.path.exists(os.path.join(saida, f"colapso_{r}.csv"))])
 
 
 if __name__ == "__main__":

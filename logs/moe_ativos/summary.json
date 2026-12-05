@@ -1,0 +1,80 @@
+{
+  "run": "moe_ativos",
+  "config": {
+    "run_name": "moe_ativos",
+    "descricao": "Treino 2: MoE (8 especialistas, top-2) com os MESMOS parâmetros ativos por token que o vanilla: cada especialista tem hidden 512 (2 x 512 = 1024 = 4d do FFN denso).",
+    "model": {
+      "vocab_size": 16000,
+      "context_length": 256,
+      "emb_dim": 256,
+      "n_heads": 4,
+      "n_layers": 4,
+      "drop_rate": 0.1,
+      "qkv_bias": false,
+      "attn_impl": "sdpa",
+      "pos_emb": "learned",
+      "ffn": "moe",
+      "moe_experts": 8,
+      "moe_top_k": 2,
+      "moe_hidden": 512
+    },
+    "train": {
+      "batch_size": 64,
+      "micro_batch_size": 32,
+      "seed": 123,
+      "initial_lr": 0.0001,
+      "peak_lr": 0.001,
+      "min_lr": 1e-05,
+      "warmup_frac": 0.2,
+      "weight_decay": 0.1,
+      "grad_clip": 1.0,
+      "amp": "fp16",
+      "fused_adamw": true,
+      "compile": true,
+      "moe_aux_coef": 0.01,
+      "log_every": 10,
+      "ckpt_every": 250
+    }
+  },
+  "params": {
+    "total": 17733120,
+    "active": 11423232,
+    "total_sem_embeddings": 9475584,
+    "active_sem_embeddings": 3165696
+  },
+  "passos": 1675,
+  "tokens_treino": 27443200,
+  "tempo_treino_s": 465.8,
+  "tempo_parede_s": 657.9,
+  "retomadas": 0,
+  "mem_pico_mb": 2576.0,
+  "gpu": "NVIDIA GeForce RTX 2050",
+  "torch": "2.14.1+cu126",
+  "tokens_por_s_medio": 59669.5,
+  "val_final": {
+    "passo": "1675",
+    "tokens": "27443200",
+    "val_loss": "4.51887",
+    "val_ppl": "91.732",
+    "val_bpb": "1.30312"
+  },
+  "final_model": "C:\\Users\\danta\\llm\\trabalho_LLM\\checkpoints\\moe_ativos\\final_model.pt",
+  "final_model_sha256": "6d4c10f62095ef1cee3a583cd06148ed7e46114801056fb8e6e5e22702450fd3",
+  "amostras": [
+    {
+      "prompt": "Nos últimos anos,",
+      "gulosa": "Nos últimos anos, o que se refere à saúde da saúde, a saúde e a saúde, a saúde e a saúde, a saúde e a saúde, a saúde, a saúde e a saúde, a saúde e a saúde, a saúde e a saúde, a saúde, a saúde e a saúde, a saúde,",
+      "amostrada_T0.8_k50_p0.95": "Nos últimos anos, a busca de realizar a qualidade e a qualidade ambiental.\n\nAs comunidades de saúde e a qualidade das atividades farmacológicas, principalmente na prevenção da doença, por sua vez, por exemplo, a exemplo da família, por exemplo, com relação a necessidade de novas doenças cardiovasculares.\n\nA água tem sido"
+    },
+    {
+      "prompt": "Este trabalho tem como objetivo",
+      "gulosa": "Este trabalho tem como objetivo geral analisar a temática da pesquisa, a partir da pesquisa, a pesquisa bibliográfica, a pesquisa, a pesquisa bibliográfica, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa bibliográfica, a partir da pesquisa, a partir da pesquisa bibliográfica, a partir da pesquisa,",
+      "amostrada_T0.8_k50_p0.95": "Este trabalho tem como objetivo a compreensão sobre o tema, e que o leitor está organizado em questão, pois segundo momento, de modo a leitura e compreensão da sala de aula, por fim, em particular, a formação acadêmica na escola, por fim, com o debate, a leitura, a partir de uma discussão teórica, a"
+    },
+    {
+      "prompt": "No contexto brasileiro,",
+      "gulosa": "No contexto brasileiro, a partir da análise dos dados coletados, a partir da análise dos dados coletados.\n\nNo segundo capítulo, apresentamos a análise dos dados coletados, a análise dos dados coletados, a partir da análise dos dados, a partir da análise dos dados coletados.\n\nNo capítulo, apresentamos as considerações finais,",
+      "amostrada_T0.8_k50_p0.95": "No contexto brasileiro, a presente pesquisa se propõe à questão dos objetivos propostos.\n\nE um estudo comparativo de estudo de campo:\n\n Identificar o tema do trabalho em campo e discussão deste estudo.\n\n No capítulo 2 é apresentada a análise da análise, a partir do estudo de uma pesquisa bibliográfica, análise"
+    }
+  ]
+}
