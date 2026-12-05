@@ -1,0 +1,6 @@
+etapa,status,tokens_por_s,speedup_vs_base,mem_pico_mb,mem_vs_base,tempo_primeiros_10_passos_s,tempo_treino_s,gpu
+0_base,ok,8045.3,1.0,3555.0,1.0,17.83,401.3,NVIDIA GeForce RTX 2050
+1_fp16,ok,29754.6,3.7,3060.9,0.86,5.64,109.5,NVIDIA GeForce RTX 2050
+2_sdpa,ok,38453.5,4.78,2837.1,0.8,4.95,86.2,NVIDIA GeForce RTX 2050
+3_fused,ok,39513.5,4.91,2837.2,0.8,4.46,83.4,NVIDIA GeForce RTX 2050
+4_compile,ok,76020.1,9.45,2527.5,0.71,3.73,44.7,NVIDIA GeForce RTX 2050

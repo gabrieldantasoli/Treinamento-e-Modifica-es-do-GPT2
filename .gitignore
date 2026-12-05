@@ -1,0 +1,13 @@
+# dados e artefatos grandes (o corpus vem do pacote da disciplina; checkpoints têm hash no README)
+corpus/
+*.zip
+checkpoints/
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+artigo/*.aux
+artigo/*.log
+artigo/*.out
+artigo/*.bbl
+artigo/*.blg

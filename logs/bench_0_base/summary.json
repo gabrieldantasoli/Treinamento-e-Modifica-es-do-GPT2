@@ -1,0 +1,51 @@
+{
+  "run": "bench_0_base",
+  "config": {
+    "run_name": "vanilla",
+    "descricao": "Treino 1: GPT-2 do livro (config base reduzida) com o pipeline otimizado: fp16+GradScaler, SDPA, AdamW fused, torch.compile.",
+    "model": {
+      "vocab_size": 16000,
+      "context_length": 256,
+      "emb_dim": 256,
+      "n_heads": 4,
+      "n_layers": 4,
+      "drop_rate": 0.1,
+      "qkv_bias": false,
+      "attn_impl": "manual",
+      "pos_emb": "learned",
+      "ffn": "dense"
+    },
+    "train": {
+      "batch_size": 64,
+      "micro_batch_size": 32,
+      "seed": 123,
+      "initial_lr": 0.0001,
+      "peak_lr": 0.001,
+      "min_lr": 1e-05,
+      "warmup_frac": 0.2,
+      "weight_decay": 0.1,
+      "grad_clip": 1.0,
+      "amp": "none",
+      "fused_adamw": false,
+      "compile": false,
+      "moe_aux_coef": 0.0,
+      "log_every": 10,
+      "ckpt_every": 250
+    }
+  },
+  "params": {
+    "total": 11414016,
+    "active": 11414016,
+    "total_sem_embeddings": 3156480,
+    "active_sem_embeddings": 3156480
+  },
+  "passos": 200,
+  "tokens_treino": 3276800,
+  "tempo_treino_s": 401.3,
+  "tempo_parede_s": 401.3,
+  "retomadas": 0,
+  "mem_pico_mb": 3555.0,
+  "gpu": "NVIDIA GeForce RTX 2050",
+  "torch": "2.14.1+cu126",
+  "tokens_por_s_medio": 8045.3
+}
