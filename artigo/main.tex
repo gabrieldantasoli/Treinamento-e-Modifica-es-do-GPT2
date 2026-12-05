@@ -26,9 +26,9 @@
 \maketitle
 
 \begin{abstract}
-We ask what a Mixture of Experts (MoE) gains over a dense model under the same token budget at the 10M-parameter
-scale. We train an 11M-parameter GPT-2 from scratch on a laptop GPU with 27M tokens of Portuguese academic text, using a
-training pipeline 9.45$\times$ faster than the reference one. At equal compute per token, the MoE lowers validation loss
+We ask what a Mixture of Experts (MoE) gains over a dense model with the same token budget at the 10M-parameter
+scale, training GPT-2 from scratch on a laptop GPU with 27M tokens of Portuguese academic text in a pipeline
+9.45$\times$ faster than the reference one. At equal compute per token, the MoE lowers validation loss
 by 0.107 $\pm$ 0.014 nats (three seeds); at equal total parameters, it is 0.082 worse. Experts specialize by token type,
 down to grammatical gender, not by field of study, and routing partially collapses without the load-balancing loss.
 Replacing learned positional embeddings with RoPE lowers loss by 0.364; a dense model with properly initialized
@@ -37,8 +37,8 @@ positional embeddings recovers 0.140 of that gap. GQA and MQA halve and quarter 
 
 \begin{resumo}
 Este trabalho pergunta o que um \textit{Mixture of Experts} (MoE) ganha sobre o modelo denso com o mesmo orçamento de
-tokens na escala de 10M parâmetros. Treinamos do zero, numa GPU de notebook, um GPT-2 de 11M parâmetros com 27M tokens
-de textos acadêmicos em português, num pipeline 9,45$\times$ mais rápido que o de referência. Com o mesmo custo por
+tokens na escala de 10M parâmetros, treinando um GPT-2 do zero numa GPU de notebook com 27M tokens de textos acadêmicos
+em português, num pipeline 9,45$\times$ mais rápido que o de referência. Com o mesmo custo por
 token, o MoE reduz a loss de validação em 0,107 $\pm$ 0,014 nat (três sementes); com o mesmo total de parâmetros, piora
 0,082. Os especialistas se dividem por tipo de token, até por gênero gramatical, e não por área do conhecimento; sem a
 loss de balanceamento, o roteamento colapsa em parte. Trocar o embedding posicional aprendido por RoPE reduz a loss em
@@ -56,7 +56,7 @@ Este trabalho pergunta
 \textbf{o que um MoE ganha sobre o modelo denso com o mesmo orçamento de tokens} quando a escala é de cerca de 10M
 parâmetros e o treino cabe em minutos numa GPU de notebook.
 
-Partimos do GPT-2 de Raschka \cite{raschka2024build}, treinado do zero numa época de 27M tokens de introduções de
+Partimos do GPT-2 de \cite{raschka2024build}, treinado do zero numa época de 27M tokens de introduções de
 trabalhos acadêmicos da UFCG. As contribuições são:
 (i) um pipeline de treino otimizado, com o ganho de cada otimização medido;
 (ii) uma comparação controlada entre o modelo denso e dois MoE, um com os mesmos parâmetros \textbf{ativos} por token
@@ -70,18 +70,17 @@ sementes extras por modelo. As hipóteses foram registradas antes dos experiment
 \section{Trabalhos relacionados}
 
 O modelo base é o Transformer \cite{vaswani2017attention} só-decodificador do GPT-2 \cite{radford2019language}, com
-LayerNorm antes de cada subcamada \cite{ba2016layernorm,xiong2020preln}, GELU \cite{hendrycks2016gelu}, BPE
+LayerNorm antes de cada subcamada \cite{ba2016layernorm}, GELU \cite{hendrycks2016gelu}, BPE
 \cite{sennrich2016bpe}, cosseno \cite{loshchilov2017sgdr} e AdamW \cite{loshchilov2019adamw}. Para acelerar o treino
 usamos precisão mista \cite{micikevicius2018mixed}, FlashAttention, que calcula a atenção exata em blocos sem
-materializar a matriz $T\times T$ \cite{dao2022flashattention,dao2024flashattention2}, e \texttt{torch.compile}, que
+materializar a matriz $T\times T$ \cite{dao2022flashattention}, e \texttt{torch.compile}, que
 gera \textit{kernels} fundidos \cite{ansel2024pytorch2}.
 
-A camada MoE com roteamento top-$k$ esparso vem de Shazeer et al. \cite{shazeer2017outrageously}; GShard
+A camada MoE com roteamento top-$k$ esparso vem de \cite{shazeer2017outrageously}; GShard
 \cite{lepikhin2021gshard} e Switch Transformer \cite{fedus2022switch} a levaram aos Transformers com uma loss auxiliar de
-balanceamento, sem a qual o roteamento tende ao colapso \cite{shazeer2017outrageously,zoph2022stmoe}; DeepSeekMoE
-\cite{dai2024deepseekmoe} refina os especialistas. RoPE \cite{su2024roformer} gira consultas e chaves para que o produto escalar
+balanceamento, sem a qual o roteamento tende ao colapso \cite{shazeer2017outrageously,zoph2022stmoe}. RoPE \cite{su2024roformer} gira consultas e chaves para que o produto escalar
 dependa só da distância relativa; a extrapolação além do contexto de treino não é garantida
-\cite{press2022alibi,chen2023pi}. \textit{Multi-Query Attention} (MQA) \cite{shazeer2019mqa} usa uma única cabeça de
+\cite{press2022alibi}. \textit{Multi-Query Attention} (MQA) \cite{shazeer2019mqa} usa uma única cabeça de
 chave e valor para todas as consultas, o que reduz o cache de K/V na geração; GQA \cite{ainslie2023gqa} compartilha uma
 cabeça de K/V por grupo de consultas.
 
@@ -163,15 +162,15 @@ desvio do vanilla entre sementes (0,014).
 
 \begin{table}[ht]
 \centering\footnotesize\setlength{\tabcolsep}{3.5pt}
-\caption{Loss e BPB na validação ao fim de uma época (27,4M tokens). $\Delta$ pareada: loss do modelo menos a do
-vanilla com a mesma semente, média $\pm$ desvio sobre as sementes 123, 124 e 125. Abaixo da linha, uma semente (123).}
+\caption{Validação ao fim de uma época. $\Delta$ pareada: loss menos a do vanilla com a mesma semente (média
+$\pm$ desvio, sementes 123--125). Abaixo da linha, só a semente 123.}
 \label{tab:principal}
 \input{tabelas/principal.tex}
 \end{table}
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=0.85\textwidth]{curvas_loss.png}
+\includegraphics[width=0.8\textwidth]{curvas_loss.png}
 \caption{Loss de treino (esquerda) e de validação (direita) ao longo da época, semente 123.}
 \label{fig:curvas}
 \end{figure}
@@ -186,8 +185,7 @@ atribuições, pois cada token escolhe dois). Há recuperação parcial; no fim,
 \begin{figure}[ht]
 \centering
 \includegraphics[width=0.85\textwidth]{fig_utilizacao.png}
-\caption{Utilização dos especialistas ao longo do treino: entropia normalizada (1 = carga uniforme) e fração das
-atribuições do especialista mais usado, em média móvel.}
+\caption{Utilização dos especialistas no treino: entropia normalizada (1 = uniforme) e fração do mais usado.}
 \label{fig:util}
 \end{figure}
 
@@ -201,18 +199,17 @@ E6, pontuação e todos os \texttt{<|endoftext|>}; E0, números, siglas e pedaç
 
 \begin{table}[ht]
 \centering\footnotesize\setlength{\tabcolsep}{4pt}
-\caption{Roteamento no fim do treino, na validação inteira: entropia (média das camadas), frações máx./mín. (sobre
-todas as camadas), informação mútua normalizada do especialista top-1 com a categoria do token e com o centro, e
-consistência por token (fração das ocorrências de um token que vão para o seu especialista top-1 mais comum).}
+\caption{Roteamento no fim do treino, na validação: utilização, informação mútua do especialista top-1 com a
+categoria e com o centro, e fração das ocorrências de um token que vão ao seu top-1 mais comum.}
 \label{tab:moe}
 \input{tabelas/moe.tex}
 \end{table}
 
 \begin{figure}[ht]
 \centering
-\includegraphics[width=0.8\textwidth]{fig_lift.png}
-\caption{\textit{Lift} $P(e\mid g)/P(e)$ do especialista top-1 por categoria de token (esquerda) e por centro
-acadêmico (direita), MoE-ativos, camada 3. Acima de 1 indica preferência.}
+\includegraphics[width=0.72\textwidth]{fig_lift.png}
+\caption{\textit{Lift} $P(e\mid g)/P(e)$ do especialista top-1 por categoria de token e por centro (MoE-ativos,
+camada 3).}
 \label{fig:lift}
 \end{figure}
 
@@ -233,8 +230,8 @@ abaixo do original e abaixo até do MoE-ativos (Tabela~\ref{tab:principal}); o e
 %% vanilla" por "O vanilla" no parágrafo do RoPE (o texto já dá os números). Depois, se preciso, a fig:util.
 \begin{figure}[ht]
 \centering
-\includegraphics[width=0.55\textwidth]{loss_por_posicao.png}
-\caption{Loss média por posição na janela (eixo em escala log). A linha tracejada marca o contexto de treino.}
+\includegraphics[width=0.5\textwidth]{loss_por_posicao.png}
+\caption{Loss média por posição na janela (escala log); tracejado: contexto de treino.}
 \label{fig:posicao}
 \end{figure}
 
