@@ -1,0 +1,80 @@
+{
+  "run": "moe_sem_balanceamento",
+  "config": {
+    "run_name": "moe_sem_balanceamento",
+    "descricao": "Extensão (H6): igual ao MoE-ativos (8 especialistas, top-2, oculta 512), mas SEM a loss auxiliar de balanceamento (coeficiente 0).",
+    "model": {
+      "vocab_size": 16000,
+      "context_length": 256,
+      "emb_dim": 256,
+      "n_heads": 4,
+      "n_layers": 4,
+      "drop_rate": 0.1,
+      "qkv_bias": false,
+      "attn_impl": "sdpa",
+      "pos_emb": "learned",
+      "ffn": "moe",
+      "moe_experts": 8,
+      "moe_top_k": 2,
+      "moe_hidden": 512
+    },
+    "train": {
+      "batch_size": 64,
+      "micro_batch_size": 32,
+      "seed": 123,
+      "initial_lr": 0.0001,
+      "peak_lr": 0.001,
+      "min_lr": 1e-05,
+      "warmup_frac": 0.2,
+      "weight_decay": 0.1,
+      "grad_clip": 1.0,
+      "amp": "fp16",
+      "fused_adamw": true,
+      "compile": true,
+      "moe_aux_coef": 0.0,
+      "log_every": 10,
+      "ckpt_every": 250
+    }
+  },
+  "params": {
+    "total": 17733120,
+    "active": 11423232,
+    "total_sem_embeddings": 9475584,
+    "active_sem_embeddings": 3165696
+  },
+  "passos": 1675,
+  "tokens_treino": 27443200,
+  "tempo_treino_s": 457.9,
+  "tempo_parede_s": 653.2,
+  "retomadas": 0,
+  "mem_pico_mb": 2576.0,
+  "gpu": "NVIDIA GeForce RTX 2050",
+  "torch": "2.14.1+cu126",
+  "tokens_por_s_medio": 60555.8,
+  "val_final": {
+    "passo": "1675",
+    "tokens": "27443200",
+    "val_loss": "4.54043",
+    "val_ppl": "93.731",
+    "val_bpb": "1.30934"
+  },
+  "final_model": "C:\\Users\\danta\\llm\\trabalho_LLM\\checkpoints\\moe_sem_balanceamento\\final_model.pt",
+  "final_model_sha256": "81061fd5244f7eba6bb16f9f931879351561c5b2fb9ce897d4bf02e4d01bdb85",
+  "amostras": [
+    {
+      "prompt": "Nos últimos anos,",
+      "gulosa": "Nos últimos anos, o que se refere à saúde, a partir de uma doença, a partir de uma doença crônica, a partir de uma doença crônica, a partir de uma doença crônica, a exemplo de um indivíduo que não é um dos mais de vida, mas também, mas também, a mulher, a mulher,",
+      "amostrada_T0.8_k50_p0.95": "Nos últimos anos, a educação básica se reflete pela escola.\n\nNa tentativa de contribuir para a promoção de uma pesquisa qualitativa e que se possa refletir o seu campo, por fim, em consonância com a formação acadêmica na escola, por apresentar uma abordagem baseada em sala de aula, com as competências e as práticas pedagógicas."
+    },
+    {
+      "prompt": "Este trabalho tem como objetivo",
+      "gulosa": "Este trabalho tem como objetivo geral analisar a importância da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da",
+      "amostrada_T0.8_k50_p0.95": "Este trabalho tem como objetivo a compreensão da leitura e, e que o leitor é o objeto de pesquisa, onde será apresentada, para responder a análise da construção de três capítulos, por fim, em seguida: “A pesquisa: o percurso metodológico é uma abordagem baseada em estudos acerca dos estudos sobre as concepções de literatura, as referências"
+    },
+    {
+      "prompt": "No contexto brasileiro,",
+      "gulosa": "No contexto brasileiro, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa,",
+      "amostrada_T0.8_k50_p0.95": "No contexto brasileiro, a presente pesquisa se propõe à pesquisa bibliográfica, por meio da avaliação da pesquisa, onde será apresentada a justificativa:\n\n• Analisar o tema do trabalho em campo e discussão sobre as ações adotadas no processo de ensino-aprendizagem;\n\n• Identificar a compreensão da relação entre o professor na formação da pesquisa"
+    }
+  ]
+}

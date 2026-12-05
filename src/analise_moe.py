@@ -104,6 +104,16 @@ def info_mutua(a, b):
     return float(mi / min(ha, hb)) if min(ha, hb) > 0 else 0.0
 
 
+def consistencia(tok, e, min_ocorrencias=10):
+    """Fração das ocorrências de cada token que vai para o especialista top-1 mais comum daquele token,
+    média ponderada pela frequência (tokens com pelo menos min_ocorrencias). 1 = o roteamento é função só
+    do token, como num roteamento por hash; perto de 1/E = o contexto decide."""
+    ct = pd.crosstab(tok, e)
+    tot = ct.sum(1)
+    ok = tot >= min_ocorrencias
+    return float(ct[ok].max(1).sum() / tot[ok].sum())
+
+
 def heatmap(df, titulo, caminho, fmt="{:.2f}"):
     import matplotlib
     matplotlib.use("Agg")
@@ -154,6 +164,7 @@ def utilizacao(run, saida):
 
 
 NOMES = {"moe_ativos": "MoE-ativos", "moe_totais": "MoE-totais", "moe_sem_balanceamento": "MoE-ativos sem loss aux."}
+CORES = {"moe_ativos": "#3b6fb6", "moe_totais": "#6fa8dc", "moe_sem_balanceamento": "#9467bd"}
 
 
 def figuras_artigo(saida, runs, run_lift="moe_ativos"):
@@ -167,9 +178,9 @@ def figuras_artigo(saida, runs, run_lift="moe_ativos"):
         g = col.groupby("passo")
         ent = g.entropia_norm.mean().rolling(5, min_periods=1).mean()
         fmax = g.fracao_max.max().rolling(5, min_periods=1).mean()
-        a1.plot(ent.index, ent.values, lw=1.2, label=NOMES.get(run, run))
-        a2.plot(fmax.index, fmax.values, lw=1.2, label=NOMES.get(run, run))
-    a1.set_ylabel("entropia normalizada (média das camadas)"); a1.set_ylim(top=1.005)
+        a1.plot(ent.index, ent.values, lw=1.2, label=NOMES.get(run, run), color=CORES.get(run))
+        a2.plot(fmax.index, fmax.values, lw=1.2, label=NOMES.get(run, run), color=CORES.get(run))
+    a1.set_ylabel("entropia norm. (média das camadas)"); a1.set_ylim(top=1.005)
     a2.axhline(1 / 8, color="k", ls="--", lw=0.7); a2.text(5, 1 / 8, "uniforme (1/8)", fontsize=7, va="bottom")
     a2.set_ylabel("fração do especialista mais usado")
     for a in (a1, a2):
@@ -236,6 +247,7 @@ def main():
             resumo["camadas"][c] = {"MI_norm_especialista_categoria": round(info_mutua(e, cat), 4),
                                     "MI_norm_especialista_centro": round(info_mutua(e, cen), 4),
                                     "MI_norm_especialista_token": round(info_mutua(e, tok), 4),
+                                    "consistencia_por_token": round(consistencia(tok, e), 4),
                                     "utilizacao_top1": {int(k): round(v / n, 4) for k, v in sorted(Counter(e).items())}}
             # Tokens mais sobrerrepresentados por especialista (mín. 50 ocorrências no total)
             freq_tok = Counter(tok)

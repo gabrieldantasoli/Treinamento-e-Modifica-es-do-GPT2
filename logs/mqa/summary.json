@@ -1,0 +1,78 @@
+{
+  "run": "mqa",
+  "config": {
+    "run_name": "mqa",
+    "descricao": "Extensão: caso extremo do GQA (Multi-Query Attention), 1 cabeça de K/V compartilhada pelas 4 cabeças de Q.",
+    "model": {
+      "vocab_size": 16000,
+      "context_length": 256,
+      "emb_dim": 256,
+      "n_heads": 4,
+      "n_layers": 4,
+      "drop_rate": 0.1,
+      "qkv_bias": false,
+      "attn_impl": "sdpa",
+      "pos_emb": "learned",
+      "ffn": "dense",
+      "n_kv_heads": 1
+    },
+    "train": {
+      "batch_size": 64,
+      "micro_batch_size": 32,
+      "seed": 123,
+      "initial_lr": 0.0001,
+      "peak_lr": 0.001,
+      "min_lr": 1e-05,
+      "warmup_frac": 0.2,
+      "weight_decay": 0.1,
+      "grad_clip": 1.0,
+      "amp": "fp16",
+      "fused_adamw": true,
+      "compile": true,
+      "moe_aux_coef": 0.0,
+      "log_every": 10,
+      "ckpt_every": 250
+    }
+  },
+  "params": {
+    "total": 11020800,
+    "active": 11020800,
+    "total_sem_embeddings": 2763264,
+    "active_sem_embeddings": 2763264
+  },
+  "passos": 1675,
+  "tokens_treino": 27443200,
+  "tempo_treino_s": 366.5,
+  "tempo_parede_s": 519.1,
+  "retomadas": 0,
+  "mem_pico_mb": 2270.7,
+  "gpu": "NVIDIA GeForce RTX 2050",
+  "torch": "2.14.1+cu126",
+  "tokens_por_s_medio": 77032.6,
+  "val_final": {
+    "passo": "1675",
+    "tokens": "27443200",
+    "val_loss": "4.65712",
+    "val_ppl": "105.332",
+    "val_bpb": "1.34299"
+  },
+  "final_model": "C:\\Users\\danta\\llm\\trabalho_LLM\\checkpoints\\mqa\\final_model.pt",
+  "final_model_sha256": "61ad2f63f2f286151593af91f16b7483db59f8c8d636e69fcbfb77d0744691c6",
+  "amostras": [
+    {
+      "prompt": "Nos últimos anos,",
+      "gulosa": "Nos últimos anos, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a pesquisa bibliográfica, a",
+      "amostrada_T0.8_k50_p0.95": "Nos últimos anos, a sua origem se restringe à demanda dos serviços com a manutenção das indústrias de energia elétrica e da energia elétrica.\n\nA construção de uma técnica pode acarretar em três capítulos. No capítulo, a análise de dados é apresentada uma revisão bibliográfica da análise, a partir do método de aplicação de pesquisa, análise"
+    },
+    {
+      "prompt": "Este trabalho tem como objetivo",
+      "gulosa": "Este trabalho tem como objetivo geral, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a pesquisa bibliográfica, a fim de analisar a pesquisa, a pesquisa bibliográfica, a pesquisa bibliográfica, a pesquisa bibliográfica,",
+      "amostrada_T0.8_k50_p0.95": "Este trabalho tem como objetivo a compreensão dos alunos a partir da pesquisa, por exemplo, a partir das atividades desenvolvidas e a pesquisa de Ensino Fundamental, no que o aluno é necessário para o ensino em aprendizagem de ensino-aprendizagem.\n\nNesse contexto, é necessário conhecer, a leitura, com as concepções de aulas, as dificuldades"
+    },
+    {
+      "prompt": "No contexto brasileiro,",
+      "gulosa": "No contexto brasileiro, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a pesquisa bibliográfica, a",
+      "amostrada_T0.8_k50_p0.95": "No contexto brasileiro, a educação básica se propõe à questão dos alunos com a criança, que vem sendo alvo de pessoas, mas também como forma, o que envolve o trabalho e o acesso à aprendizagem.\n\nPara que o presente estudo é uma abordagem qualitativa que, uma vez que o autor é uma discussão acerca da análise"
+    }
+  ]
+}

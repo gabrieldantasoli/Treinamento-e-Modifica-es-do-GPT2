@@ -9,6 +9,8 @@ Chaves acrescentadas neste trabalho (todas opcionais; o padrão reproduz o livro
     n_kv_heads    cabeças de K/V (Grouped-Query Attention, Ainslie et al., 2023). Padrão = n_heads
                   (atenção multi-head do livro); 1 = Multi-Query Attention.
     pos_emb       "learned" (livro: nn.Embedding de posições) | "rope" (Su et al., 2021)
+    pos_emb_init_std  desvio da inicialização do embedding posicional aprendido. Padrão: nenhum, o que mantém
+                  a inicialização N(0, 1) do nn.Embedding usada no livro (o GPT-2 original usa 0,01).
     rope_base     base θ das frequências do RoPE (padrão 10000)
     ffn           "dense" (livro: FeedForward com GELU) | "moe" (Mixture of Experts)
     ffn_hidden    dimensão oculta do FeedForward denso (padrão 4 * emb_dim, como no livro)
@@ -198,6 +200,10 @@ class GPTModel(nn.Module):
         self.trf_blocks = nn.ModuleList([TransformerBlock(cfg) for _ in range(cfg["n_layers"])])
         self.final_norm = LayerNorm(cfg["emb_dim"])
         self.out_head = nn.Linear(cfg["emb_dim"], cfg["vocab_size"], bias=False)
+        if self.use_learned_pos and cfg.get("pos_emb_init_std") is not None:
+            # Reinicializa só o embedding posicional, no fim do __init__: com a mesma semente, todos os
+            # outros pesos saem idênticos aos do vanilla (análise post hoc, ver docs/hipoteses.md).
+            nn.init.normal_(self.pos_emb.weight, mean=0.0, std=cfg["pos_emb_init_std"])
 
     def forward(self, in_idx, return_aux=False):
         batch_size, seq_len = in_idx.shape

@@ -44,7 +44,10 @@ def ler(run):
 
 
 def tabela_md(df):
-    return df.to_markdown(index=False) if hasattr(df, "to_markdown") else df.to_string(index=False)
+    try:
+        return df.to_markdown(index=False)          # precisa do pacote tabulate
+    except ImportError:
+        return df.to_string(index=False)
 
 
 def main():

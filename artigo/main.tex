@@ -8,6 +8,9 @@
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
 \usepackage{multirow}
+\usepackage{xcolor}
+\newcommand{\pendente}[1]{\textcolor{red}{[#1]}}  % marca números ainda não preenchidos
+\graphicspath{{figuras/}}
 
 \sloppy
 
@@ -162,10 +165,176 @@ treino; o ganho é o cache de K/V. Também fixamos o critério: uma diferença e
 tiver o mesmo sinal nas três sementes e for maior que o desvio entre sementes.
 
 %% =====================================================================
-\section{Resultados}
-%% preencher com os resultados (tabelas e figuras em results/)
+\section{Resultados}\label{sec:resultados}
 
-\section{Discussão}
+Todos os números desta seção saem de \texttt{logs/} e \texttt{results/} no repositório; as tabelas são geradas por
+\texttt{src/tabelas\_artigo.py}.
+
+\subsection{Otimizações do treino}
+
+A Tabela~\ref{tab:bench} mede cada otimização somada à anterior, em rodadas de 200 passos do vanilla.
+A precisão mista dá o maior salto isolado (3,7$\times$), porque as multiplicações de matrizes passam aos
+\textit{tensor cores}. O SDPA soma 29\% e reduz a memória, pois não guarda a matriz de atenção $T\times T$.
+O AdamW \textit{fused} quase não muda nada (+3\%): com 11M parâmetros, o passo do otimizador já é barato.
+O \texttt{torch.compile} quase dobra o \textit{throughput} (de 39,5 mil para 76,0 mil tokens/s). Com $d=256$ cada
+operação é pequena e o tempo é dominado pelo lançamento de \textit{kernels} e pelas idas à memória; fundir
+operações elementares (GELU, LayerNorm, somas) ataca exatamente esse gargalo. No total, o treino ficou
+9,45$\times$ mais rápido e usa 29\% menos memória; uma época do vanilla leva 6 minutos de treino.
+
+\begin{table}[ht]
+\centering\small
+\caption{Otimizações acumuladas: \textit{throughput} e memória de pico (200 passos, lote de $64\times256$).}
+\label{tab:bench}
+\input{tabelas/benchmark.tex}
+\end{table}
+
+\subsection{Denso versus MoE}
+
+A Tabela~\ref{tab:principal} e a Figura~\ref{fig:curvas} resumem os quatro treinos.
+O \textbf{MoE-ativos} termina com loss de validação 0,102 menor que o vanilla (4,519 contra 4,621; BPB 1,303
+contra 1,333), com a vantagem visível desde os primeiros 5M tokens. O custo é o \textit{throughput}: 22\% menor
+(59,7 mil tokens/s), por causa do roteamento e do laço sobre os especialistas. Mesmo assim, comparado no mesmo
+tempo de treino, o MoE-ativos ainda vence: aos 362\,s, quando o vanilla termina, ele está no passo $\approx$1.300,
+e a sua validação no passo 1.340 (4,553) já é menor que a final do vanilla.
+O \textbf{MoE-totais} fica 0,070 \emph{acima} do vanilla (4,691) e, apesar de usar 14\% menos parâmetros ativos,
+roda 13\% mais devagar: nesta escala, a economia de FLOPs não compensa o custo fixo do roteamento.
+Nas três sementes, \pendente{completar com a Tabela~\ref{tab:principal}: diferenças pareadas e desvios}.
+
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Treinos principais. Loss e BPB na validação ao fim de uma época (27,4M tokens). $\Delta$ pareada:
+loss do modelo menos a do vanilla com a mesma semente, média e desvio sobre as sementes 123, 124 e 125.}
+\label{tab:principal}
+\input{tabelas/principal.tex}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{curvas_loss.png}
+\caption{Loss de treino (esquerda) e de validação (direita) ao longo da época, semente 123.}
+\label{fig:curvas}
+\end{figure}
+
+\subsection{Utilização e especialização dos especialistas}
+
+Com a loss auxiliar, a carga fica perto da uniforme durante todo o treino nos dois MoE (Figura~\ref{fig:util} e
+Tabela~\ref{tab:moe}): depois de um desequilíbrio nos primeiros 200 passos, a entropia normalizada da utilização
+fica acima de 0,99 em todas as camadas, e o especialista mais usado recebe no máximo 17,6\% das atribuições
+(uniforme: 12,5\%). \textbf{Sem a loss auxiliar}, o roteamento colapsa cedo: perto do passo 100, o especialista mais
+usado de uma camada recebe 50\% das atribuições, ou seja, é escolhido por todos os tokens. Depois ele se recupera
+em parte. No fim, a camada 0 está equilibrada, mas nas camadas 1 a 3 o especialista mais usado passa a receber 31--38\% das atribuições e o menos usado só
+0,6--3\%. A loss de validação fica 0,022 acima da do MoE-ativos com balanceamento (4,540), ainda 0,08 abaixo do
+vanilla (Tabela~\ref{tab:ext}).
+
+A especialização é por \textbf{tipo de token}, não por área. A informação mútua normalizada entre o especialista
+top-1 e a categoria do token cresce com a profundidade (de 0,11 na camada 0 a 0,41 na camada 3), enquanto a
+informação mútua com o centro acadêmico fica abaixo de 0,004 em todas as camadas: o \textit{lift} por centro varia
+entre 0,73 e 1,31, contra até 12 por categoria (Figura~\ref{fig:lift}).
+O roteamento é quase uma função do próprio token: em todas as camadas, 92--95\% das ocorrências de um mesmo token
+(com pelo menos 10 ocorrências) vão para o mesmo especialista top-1, e o contexto muda a escolha só no restante.
+Os especialistas da última camada do MoE-ativos têm papéis nítidos: E4 recebe 100\% das ocorrências de
+determinantes femininos (\textit{da, desta, as, dessas, sua, numa, essa}) e E5 dos masculinos (\textit{do, um,
+este, desse, todo, nosso, nesse}); E3 recebe substantivos no plural (\textit{grupos, fatos, fenômenos, textos});
+E6 recebe pontuação, aspas, parênteses de fechamento e todos os \texttt{<|endoftext|>}; E0 recebe números,
+siglas e pedaços de nomes dentro de citações.
+
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Roteamento no fim do treino (média das 4 camadas; fração máx./mín. sobre todas as camadas) e
+informação mútua normalizada entre o especialista top-1 e a categoria do token ou o centro do documento, e
+consistência por token (fração das ocorrências de um token que vão para o seu especialista top-1 mais comum),
+calculadas na validação inteira (1,58M tokens).}
+\label{tab:moe}
+\input{tabelas/moe.tex}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{fig_utilizacao.png}
+\caption{Utilização dos especialistas ao longo do treino: entropia normalizada (1 = carga uniforme) e fração das
+atribuições do especialista mais usado, em média móvel.}
+\label{fig:util}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\textwidth]{fig_lift.png}
+\caption{\textit{Lift} $P(e\mid g)/P(e)$ do especialista top-1 por categoria de token (esquerda) e por centro
+acadêmico (direita), MoE-ativos, camada 3. Valores acima de 1 indicam preferência.}
+\label{fig:lift}
+\end{figure}
+
+\subsection{RoPE e extrapolação de contexto}
+
+O RoPE termina com loss 0,367 menor que o vanilla (4,254; BPB 1,227), com o mesmo \textit{throughput}
+(Tabela~\ref{tab:principal}). A Figura~\ref{fig:posicao} mostra a loss média por posição na janela: o vanilla
+é pior em todas as posições e estaciona perto de 4,6 a partir de $\approx$30 tokens de contexto, enquanto o RoPE
+continua melhorando até $\approx$100 tokens. Avaliado com janelas maiores que a de treino, o RoPE roda (o vanilla
+não tem embedding para a posição 256), mas a loss sobe logo depois da posição 256 e chega a $\approx$5,0 perto da
+posição 1.000; na média da janela, a loss vai a 4,416 em 512 e 4,697 em 1.024 (Tabela~\ref{tab:extrap}).
+
+\textbf{Diagnóstico (análise post hoc).} No vanilla treinado, as linhas do embedding posicional têm norma média
+12,9, perto dos 16 da inicialização $\mathcal{N}(0,1)$ do \texttt{nn.Embedding} usada no livro, e posições
+vizinhas têm cosseno médio de 0,01: o embedding posicional continua parecido com ruído do mesmo tamanho do
+embedding de token. Treinamos então o vanilla com o embedding posicional inicializado com desvio 0,01, como no
+GPT-2 original, e todo o resto igual: \pendente{resultado vanilla\_pos\_init}.
+
+\begin{table}[ht]
+\centering\small
+\caption{Extrapolação: modelos treinados com contexto 256, avaliados com janelas de 256, 512 e 1.024 tokens.}
+\label{tab:extrap}
+\input{tabelas/extrapolacao.tex}
+\end{table}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.75\textwidth]{loss_por_posicao.png}
+\caption{Loss média por posição na janela (eixo em escala log). A linha tracejada marca o contexto de treino.}
+\label{fig:posicao}
+\end{figure}
+
+\subsection{GQA e MQA}
+
+Compartilhar chaves e valores custa pouco em qualidade: o GQA fica 0,025 acima do vanilla (4,646) e o MQA 0,036
+(4,657), com 2,3\% e 3,4\% menos parâmetros (Tabela~\ref{tab:ext}). O \textit{throughput} de treino não muda (76,4 e
+77,0 mil tokens/s contra 76,1 mil): a atenção é uma parte pequena do custo deste modelo, dominado pelo FFN e pela camada
+de saída de 16k, e as cabeças de K/V são repetidas antes do SDPA. O ganho real está na geração: o cache de K/V cai de
+1~MiB para 512~KiB (GQA) e 256~KiB (MQA) por sequência de 256 tokens. A perda do GQA é menor que o ganho do
+MoE-ativos e, nesta escala, \pendente{comparar com o desvio entre sementes}.
+
+\begin{table}[ht]
+\centering\footnotesize\setlength{\tabcolsep}{4pt}
+\caption{Extensões, semente 123. Cache de K/V: por sequência de 256 tokens em fp16. $\Delta$: loss menos a do
+vanilla.}
+\label{tab:ext}
+\input{tabelas/extensoes.tex}
+\end{table}
+
+\section{Discussão}\label{sec:discussao}
+
+\textbf{Hipóteses.} H1 se confirma: com o mesmo custo por token, o MoE-ativos reduz a loss em 0,10 nat
+\pendente{e a diferença tem o mesmo sinal nas três sementes}. H2 também: com o total de parâmetros fixo, o MoE-totais
+perde 0,07 nat. H3 e H4 se confirmam com folga. H5 acerta a direção e erra a magnitude: o RoPE ganhou 0,37 nat, não
+``ligeiramente'', e a extrapolação falha como previsto. H6 se confirma: sem a loss auxiliar há colapso parcial nas
+camadas 1 a 3 e a loss fica um pouco pior. H7 também: GQA e MQA perdem pouco e não aceleram o treino; o ganho é o cache.
+
+\textbf{O que o MoE ganha.} Na pergunta central, a resposta depende do que se mantém fixo. Com o mesmo custo por
+token, o MoE ganha porque tem 4$\times$ mais parâmetros no FFN, e o roteamento por tipo de token faz cada
+especialista dedicar a sua capacidade a uma parte do vocabulário: a separação entre determinantes masculinos e
+femininos é um exemplo de concordância de gênero que ganhou parâmetros próprios. Com o mesmo número total de
+parâmetros, cada token vê só um quarto do FFN (dois especialistas de 128 contra um FFN de 1.024), e a especialização
+não compensa a perda de capacidade por token. Além disso, a economia de computação do MoE-totais não virou ganho de
+velocidade: com $d=256$, o custo fixo de rotear e despachar tokens para oito especialistas pesa mais que os FLOPs
+economizados. Nesta escala, portanto, o MoE só vale a pena se a memória para os parâmetros extras estiver disponível.
+
+\textbf{Por que o RoPE ganhou tanto.} \pendente{completar com o resultado do vanilla\_pos\_init}.
+Sem o embedding posicional somado à entrada, o embedding de token chega limpo à primeira camada, e a atenção recebe a
+posição relativa de graça, sem precisar aprendê-la de 256 vetores independentes.
+
+\textbf{Especialização por área.} A ausência de especialização por centro era esperada: o roteador decide token a
+token, a partir de uma representação que, nas primeiras camadas, é quase só o próprio token. Textos de áreas
+diferentes usam as mesmas palavras funcionais, a mesma pontuação e o mesmo formato de citação, que são justamente os
+tokens mais frequentes.
 
 \section{Limitações e ameaças à validade}
 
@@ -183,6 +352,16 @@ regulares para números e citações); a análise usa só o especialista top-1.
 sugerida pela disciplina, o que afeta os números absolutos de \textit{throughput}, não as comparações.
 
 \section{Conclusão}
+
+Na escala de $\approx$10M parâmetros e com uma época de 27M tokens, o MoE ganha sobre o modelo denso só quando recebe
+mais parâmetros com o mesmo custo por token: 0,10 nat a menos de loss \pendente{nas três sementes}, ao preço de 22\% de
+\textit{throughput} e 55\% mais parâmetros. Com o mesmo total de parâmetros, perde 0,07 nat e nem fica mais rápido.
+Os especialistas se dividem por tipo de token (pontuação, números, palavras funcionais, até gênero gramatical), e não
+por área do conhecimento. Sem a loss de balanceamento, o roteamento colapsa em parte e o modelo perde um pouco do
+ganho. A mudança de maior efeito, porém, não foi o MoE: trocar
+o embedding posicional aprendido pelo RoPE reduziu a loss em 0,37 nat sem custo, \pendente{vanilla\_pos\_init}.
+GQA e MQA cortam o cache de K/V pela metade e a um quarto, com perda de 0,025 e 0,036 nat. Como próximos passos, ficam um orçamento maior de tokens, para ver se a vantagem do MoE cresce com o
+treino, e \textit{kernels} agrupados para que a economia de FLOPs do MoE vire tempo de parede.
 
 \bibliographystyle{sbc}
 \bibliography{refs}

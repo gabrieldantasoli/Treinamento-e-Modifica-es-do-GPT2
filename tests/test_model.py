@@ -113,6 +113,19 @@ def test_parametros_e_cache_gqa():
     assert kv_cache_bytes({**BASE, "n_kv_heads": 1}, 256) == 262_144
 
 
+def test_init_do_embedding_posicional():
+    """pos_emb_init_std muda só o embedding posicional; o resto sai idêntico ao vanilla com a mesma semente."""
+    torch.manual_seed(0)
+    a = GPTModel({**PEQ, "attn_impl": "sdpa"}).state_dict()
+    torch.manual_seed(0)
+    b = GPTModel({**PEQ, "attn_impl": "sdpa", "pos_emb_init_std": 0.01}).state_dict()
+    for k in a:
+        if k == "pos_emb.weight":
+            assert b[k].std() < 0.02 < a[k].std()
+        else:
+            assert torch.equal(a[k], b[k]), k
+
+
 def ffn(d, h):                                    # Linear(d,h) + Linear(h,d), com vieses
     return d * h + h + h * d + d
 

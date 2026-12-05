@@ -20,6 +20,31 @@ Este guia segue o código arquivo por arquivo e termina com as perguntas típica
 | `src/generate.py` | Geração gulosa e amostrada (temperatura, top-k, top-p). |
 | `evaluate.py` | BPB de um checkpoint num arquivo de texto (usado no teste final). |
 | `src/benchmark.py` | Mede tokens/s e memória ligando uma otimização por vez. |
+| `src/extrapolacao.py` | Avalia vanilla e RoPE com janelas de 256, 512 e 1024 tokens e a loss por posição. |
+| `src/analise_moe.py` | Roteia a validação inteira e mede que tokens/centros cada especialista recebe (lift, informação mútua, consistência). |
+| `src/graficos.py` | Curvas, tabela de resultados e variação entre sementes, a partir dos logs. |
+| `src/tabelas_artigo.py` | Gera as tabelas LaTeX do artigo direto dos resultados (sem digitar número à mão). |
+| `scripts/rodar_treinos.sh`, `scripts/rodar_extensoes.sh` | Filas de treino (4 principais; extensões e sementes). |
+
+## 1b. Números para saber de cor (semente 123; validação no fim da época)
+
+| Modelo | Parâmetros (totais / ativos) | tokens/s | Loss | BPB | Δ vs vanilla |
+|---|---|---|---|---|---|
+| Vanilla | 11,41M / 11,41M | 76.052 | 4,621 | 1,333 | — |
+| MoE-ativos | 17,73M / 11,42M | 59.670 | 4,519 | 1,303 | −0,102 |
+| MoE-totais | 11,43M / 9,85M | 66.367 | 4,691 | 1,353 | +0,070 |
+| RoPE | 11,35M / 11,35M | 75.278 | 4,254 | 1,227 | −0,367 |
+
+- **Benchmark:** 8.045 → 76.020 tokens/s (9,45×); memória 3,47 → 2,47 GiB (−29%).
+- **MoE-ativos no mesmo tempo:** aos 362 s (fim do vanilla) está no passo ~1.300; val no passo 1.340 = 4,553 < 4,621.
+- **Utilização com loss aux.:** entropia normalizada ≥ 0,99 em todas as camadas; especialista mais usado ≤ 17,6% (uniforme 12,5%).
+- **Especialização:** MI(especialista; categoria) 0,11 (camada 0) → 0,41 (camada 3); MI(especialista; centro) < 0,004.
+  Camada 3 do MoE-ativos: E4 = determinantes femininos (da, desta, as, sua…), E5 = masculinos (do, um, este, desse…),
+  E6 = pontuação + `<|endoftext|>`, E3 = plurais, E0 = números/siglas/citações.
+- **Extrapolação do RoPE:** loss 4,254 (256) → 4,416 (512) → 4,697 (1024); sobe logo depois da posição 256.
+- **Diagnóstico do vanilla:** linhas do `pos_emb` com norma ~12,9 (inicialização N(0,1) dá ~16) e cosseno ~0,01 entre
+  posições vizinhas → o embedding posicional continua parecido com ruído (teste: treino `vanilla_pos_init`).
+- **Hashes (SHA-256, prefixo):** vanilla `4b481d13cd8e5e67`, MoE-ativos `6d4c10f62095ef1c` (lista completa no README).
 
 ## 2. Dados (`src/data.py`)
 

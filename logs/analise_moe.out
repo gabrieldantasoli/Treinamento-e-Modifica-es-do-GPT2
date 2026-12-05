@@ -1,0 +1,529 @@
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:90: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e = tab.sum(0) / tab.values.sum()
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:91: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e_g = tab.div(tab.sum(1), axis=0)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:90: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e = tab.sum(0) / tab.values.sum()
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:91: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e_g = tab.div(tab.sum(1), axis=0)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:90: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e = tab.sum(0) / tab.values.sum()
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:91: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e_g = tab.div(tab.sum(1), axis=0)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:90: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e = tab.sum(0) / tab.values.sum()
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:91: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e_g = tab.div(tab.sum(1), axis=0)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:112: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  tot = ct.sum(1)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:114: Pandas4Warning: Starting with pandas version 4.0 all arguments of max will be keyword-only.
+  return float(ct[ok].max(1).sum() / tot[ok].sum())
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:90: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e = tab.sum(0) / tab.values.sum()
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:91: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e_g = tab.div(tab.sum(1), axis=0)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:90: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e = tab.sum(0) / tab.values.sum()
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:91: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e_g = tab.div(tab.sum(1), axis=0)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:90: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e = tab.sum(0) / tab.values.sum()
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:91: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e_g = tab.div(tab.sum(1), axis=0)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:90: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e = tab.sum(0) / tab.values.sum()
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:91: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e_g = tab.div(tab.sum(1), axis=0)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:112: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  tot = ct.sum(1)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:114: Pandas4Warning: Starting with pandas version 4.0 all arguments of max will be keyword-only.
+  return float(ct[ok].max(1).sum() / tot[ok].sum())
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:90: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e = tab.sum(0) / tab.values.sum()
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:91: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e_g = tab.div(tab.sum(1), axis=0)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:90: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e = tab.sum(0) / tab.values.sum()
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:91: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e_g = tab.div(tab.sum(1), axis=0)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:90: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e = tab.sum(0) / tab.values.sum()
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:91: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e_g = tab.div(tab.sum(1), axis=0)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:90: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e = tab.sum(0) / tab.values.sum()
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:91: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e_g = tab.div(tab.sum(1), axis=0)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:112: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  tot = ct.sum(1)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:114: Pandas4Warning: Starting with pandas version 4.0 all arguments of max will be keyword-only.
+  return float(ct[ok].max(1).sum() / tot[ok].sum())
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:90: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e = tab.sum(0) / tab.values.sum()
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:91: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e_g = tab.div(tab.sum(1), axis=0)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:90: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e = tab.sum(0) / tab.values.sum()
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:91: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e_g = tab.div(tab.sum(1), axis=0)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:90: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e = tab.sum(0) / tab.values.sum()
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:91: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e_g = tab.div(tab.sum(1), axis=0)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:90: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e = tab.sum(0) / tab.values.sum()
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:91: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e_g = tab.div(tab.sum(1), axis=0)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:112: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  tot = ct.sum(1)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:114: Pandas4Warning: Starting with pandas version 4.0 all arguments of max will be keyword-only.
+  return float(ct[ok].max(1).sum() / tot[ok].sum())
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:90: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e = tab.sum(0) / tab.values.sum()
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:91: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e_g = tab.div(tab.sum(1), axis=0)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:90: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e = tab.sum(0) / tab.values.sum()
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:91: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e_g = tab.div(tab.sum(1), axis=0)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:90: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e = tab.sum(0) / tab.values.sum()
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:91: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e_g = tab.div(tab.sum(1), axis=0)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:90: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e = tab.sum(0) / tab.values.sum()
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:91: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e_g = tab.div(tab.sum(1), axis=0)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:112: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  tot = ct.sum(1)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:114: Pandas4Warning: Starting with pandas version 4.0 all arguments of max will be keyword-only.
+  return float(ct[ok].max(1).sum() / tot[ok].sum())
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:90: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e = tab.sum(0) / tab.values.sum()
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:91: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e_g = tab.div(tab.sum(1), axis=0)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:90: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e = tab.sum(0) / tab.values.sum()
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:91: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e_g = tab.div(tab.sum(1), axis=0)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:90: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e = tab.sum(0) / tab.values.sum()
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:91: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e_g = tab.div(tab.sum(1), axis=0)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:90: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e = tab.sum(0) / tab.values.sum()
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:91: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e_g = tab.div(tab.sum(1), axis=0)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:112: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  tot = ct.sum(1)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:114: Pandas4Warning: Starting with pandas version 4.0 all arguments of max will be keyword-only.
+  return float(ct[ok].max(1).sum() / tot[ok].sum())
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:90: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e = tab.sum(0) / tab.values.sum()
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:91: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e_g = tab.div(tab.sum(1), axis=0)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:90: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e = tab.sum(0) / tab.values.sum()
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:91: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e_g = tab.div(tab.sum(1), axis=0)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:90: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e = tab.sum(0) / tab.values.sum()
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:91: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e_g = tab.div(tab.sum(1), axis=0)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:90: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e = tab.sum(0) / tab.values.sum()
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:91: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e_g = tab.div(tab.sum(1), axis=0)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:112: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  tot = ct.sum(1)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:114: Pandas4Warning: Starting with pandas version 4.0 all arguments of max will be keyword-only.
+  return float(ct[ok].max(1).sum() / tot[ok].sum())
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:90: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e = tab.sum(0) / tab.values.sum()
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:91: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e_g = tab.div(tab.sum(1), axis=0)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:90: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e = tab.sum(0) / tab.values.sum()
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:91: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e_g = tab.div(tab.sum(1), axis=0)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:90: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e = tab.sum(0) / tab.values.sum()
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:91: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e_g = tab.div(tab.sum(1), axis=0)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:90: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e = tab.sum(0) / tab.values.sum()
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:91: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e_g = tab.div(tab.sum(1), axis=0)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:112: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  tot = ct.sum(1)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:114: Pandas4Warning: Starting with pandas version 4.0 all arguments of max will be keyword-only.
+  return float(ct[ok].max(1).sum() / tot[ok].sum())
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:90: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e = tab.sum(0) / tab.values.sum()
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:91: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e_g = tab.div(tab.sum(1), axis=0)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:90: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e = tab.sum(0) / tab.values.sum()
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:91: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e_g = tab.div(tab.sum(1), axis=0)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:90: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e = tab.sum(0) / tab.values.sum()
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:91: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e_g = tab.div(tab.sum(1), axis=0)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:90: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e = tab.sum(0) / tab.values.sum()
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:91: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e_g = tab.div(tab.sum(1), axis=0)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:112: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  tot = ct.sum(1)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:114: Pandas4Warning: Starting with pandas version 4.0 all arguments of max will be keyword-only.
+  return float(ct[ok].max(1).sum() / tot[ok].sum())
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:90: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e = tab.sum(0) / tab.values.sum()
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:91: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e_g = tab.div(tab.sum(1), axis=0)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:90: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e = tab.sum(0) / tab.values.sum()
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:91: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e_g = tab.div(tab.sum(1), axis=0)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:90: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e = tab.sum(0) / tab.values.sum()
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:91: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e_g = tab.div(tab.sum(1), axis=0)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:90: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e = tab.sum(0) / tab.values.sum()
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:91: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e_g = tab.div(tab.sum(1), axis=0)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:112: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  tot = ct.sum(1)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:114: Pandas4Warning: Starting with pandas version 4.0 all arguments of max will be keyword-only.
+  return float(ct[ok].max(1).sum() / tot[ok].sum())
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:90: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e = tab.sum(0) / tab.values.sum()
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:91: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e_g = tab.div(tab.sum(1), axis=0)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:90: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e = tab.sum(0) / tab.values.sum()
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:91: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e_g = tab.div(tab.sum(1), axis=0)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:90: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e = tab.sum(0) / tab.values.sum()
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:91: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e_g = tab.div(tab.sum(1), axis=0)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:90: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e = tab.sum(0) / tab.values.sum()
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:91: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e_g = tab.div(tab.sum(1), axis=0)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:112: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  tot = ct.sum(1)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:114: Pandas4Warning: Starting with pandas version 4.0 all arguments of max will be keyword-only.
+  return float(ct[ok].max(1).sum() / tot[ok].sum())
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:90: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e = tab.sum(0) / tab.values.sum()
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:91: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e_g = tab.div(tab.sum(1), axis=0)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:90: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e = tab.sum(0) / tab.values.sum()
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:91: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e_g = tab.div(tab.sum(1), axis=0)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:90: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e = tab.sum(0) / tab.values.sum()
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:91: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e_g = tab.div(tab.sum(1), axis=0)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:90: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e = tab.sum(0) / tab.values.sum()
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:91: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  p_e_g = tab.div(tab.sum(1), axis=0)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:112: Pandas4Warning: Starting with pandas version 4.0 all arguments of sum will be keyword-only.
+  tot = ct.sum(1)
+C:\Users\danta\llm\trabalho_LLM\src\analise_moe.py:114: Pandas4Warning: Starting with pandas version 4.0 all arguments of max will be keyword-only.
+  return float(ct[ok].max(1).sum() / tot[ok].sum())
+categorias: {np.str_('funcional'): 467214, np.str_('conteudo'): 653834, np.str_('pontuacao'): 197834, np.str_('continuacao'): 181840, np.str_('numero'): 21996, np.str_('especial'): 1152, np.str_('citacao'): 52272}
+{
+ "run": "moe_ativos",
+ "tokens_analisados": 1575936,
+ "camadas": {
+  "0": {
+   "MI_norm_especialista_categoria": 0.1098,
+   "MI_norm_especialista_centro": 0.0004,
+   "MI_norm_especialista_token": 0.9088,
+   "consistencia_por_token": 0.9293,
+   "utilizacao_top1": {
+    "0": 0.1454,
+    "1": 0.0925,
+    "2": 0.1331,
+    "3": 0.1329,
+    "4": 0.1127,
+    "5": 0.1106,
+    "6": 0.1709,
+    "7": 0.102
+   }
+  },
+  "1": {
+   "MI_norm_especialista_categoria": 0.2,
+   "MI_norm_especialista_centro": 0.0008,
+   "MI_norm_especialista_token": 0.9404,
+   "consistencia_por_token": 0.9516,
+   "utilizacao_top1": {
+    "0": 0.1566,
+    "1": 0.1116,
+    "2": 0.0976,
+    "3": 0.1436,
+    "4": 0.1269,
+    "5": 0.1415,
+    "6": 0.1314,
+    "7": 0.0909
+   }
+  },
+  "2": {
+   "MI_norm_especialista_categoria": 0.3637,
+   "MI_norm_especialista_centro": 0.0011,
+   "MI_norm_especialista_token": 0.9337,
+   "consistencia_por_token": 0.9446,
+   "utilizacao_top1": {
+    "0": 0.1483,
+    "1": 0.1605,
+    "2": 0.1252,
+    "3": 0.1209,
+    "4": 0.1108,
+    "5": 0.098,
+    "6": 0.0914,
+    "7": 0.1449
+   }
+  },
+  "3": {
+   "MI_norm_especialista_categoria": 0.4127,
+   "MI_norm_especialista_centro": 0.0021,
+   "MI_norm_especialista_token": 0.9216,
+   "consistencia_por_token": 0.9357,
+   "utilizacao_top1": {
+    "0": 0.1529,
+    "1": 0.1622,
+    "2": 0.123,
+    "3": 0.1227,
+    "4": 0.0958,
+    "5": 0.1138,
+    "6": 0.0815,
+    "7": 0.1482
+   }
+  }
+ },
+ "colapso_fim_do_treino": [
+  {
+   "camada": 0,
+   "entropia_norm": 0.9986130037094476,
+   "fracao_max": 0.14133,
+   "fracao_min": 0.11327
+  },
+  {
+   "camada": 1,
+   "entropia_norm": 0.9989091439993579,
+   "fracao_max": 0.1382,
+   "fracao_min": 0.10858
+  },
+  {
+   "camada": 2,
+   "entropia_norm": 0.9991955991375648,
+   "fracao_max": 0.13724,
+   "fracao_min": 0.11764
+  },
+  {
+   "camada": 3,
+   "entropia_norm": 0.9930023828326227,
+   "fracao_max": 0.17568,
+   "fracao_min": 0.10571
+  }
+ ]
+}
+{
+ "run": "moe_totais",
+ "tokens_analisados": 1575936,
+ "camadas": {
+  "0": {
+   "MI_norm_especialista_categoria": 0.1083,
+   "MI_norm_especialista_centro": 0.0005,
+   "MI_norm_especialista_token": 0.8995,
+   "consistencia_por_token": 0.9162,
+   "utilizacao_top1": {
+    "0": 0.1502,
+    "1": 0.108,
+    "2": 0.1369,
+    "3": 0.114,
+    "4": 0.1516,
+    "5": 0.1061,
+    "6": 0.119,
+    "7": 0.1142
+   }
+  },
+  "1": {
+   "MI_norm_especialista_categoria": 0.2097,
+   "MI_norm_especialista_centro": 0.0011,
+   "MI_norm_especialista_token": 0.9107,
+   "consistencia_por_token": 0.9231,
+   "utilizacao_top1": {
+    "0": 0.1177,
+    "1": 0.1665,
+    "2": 0.1485,
+    "3": 0.1284,
+    "4": 0.0893,
+    "5": 0.1312,
+    "6": 0.1308,
+    "7": 0.0875
+   }
+  },
+  "2": {
+   "MI_norm_especialista_categoria": 0.3552,
+   "MI_norm_especialista_centro": 0.0021,
+   "MI_norm_especialista_token": 0.9329,
+   "consistencia_por_token": 0.9429,
+   "utilizacao_top1": {
+    "0": 0.1223,
+    "1": 0.0832,
+    "2": 0.1658,
+    "3": 0.0671,
+    "4": 0.1498,
+    "5": 0.1469,
+    "6": 0.1031,
+    "7": 0.1618
+   }
+  },
+  "3": {
+   "MI_norm_especialista_categoria": 0.4256,
+   "MI_norm_especialista_centro": 0.0034,
+   "MI_norm_especialista_token": 0.9161,
+   "consistencia_por_token": 0.9246,
+   "utilizacao_top1": {
+    "0": 0.1383,
+    "1": 0.154,
+    "2": 0.1099,
+    "3": 0.1598,
+    "4": 0.1291,
+    "5": 0.1277,
+    "6": 0.0972,
+    "7": 0.0839
+   }
+  }
+ },
+ "colapso_fim_do_treino": [
+  {
+   "camada": 0,
+   "entropia_norm": 0.9992164185032212,
+   "fracao_max": 0.13544,
+   "fracao_min": 0.11504
+  },
+  {
+   "camada": 1,
+   "entropia_norm": 0.9993094122180357,
+   "fracao_max": 0.13422,
+   "fracao_min": 0.11061
+  },
+  {
+   "camada": 2,
+   "entropia_norm": 0.9978315312470396,
+   "fracao_max": 0.146,
+   "fracao_min": 0.10256
+  },
+  {
+   "camada": 3,
+   "entropia_norm": 0.9924972091065545,
+   "fracao_max": 0.16457,
+   "fracao_min": 0.09441
+  }
+ ]
+}
+{
+ "run": "moe_sem_balanceamento",
+ "tokens_analisados": 1575936,
+ "camadas": {
+  "0": {
+   "MI_norm_especialista_categoria": 0.1115,
+   "MI_norm_especialista_centro": 0.0004,
+   "MI_norm_especialista_token": 0.9293,
+   "consistencia_por_token": 0.9449,
+   "utilizacao_top1": {
+    "0": 0.1238,
+    "1": 0.066,
+    "2": 0.1336,
+    "3": 0.1608,
+    "4": 0.2021,
+    "5": 0.1031,
+    "6": 0.126,
+    "7": 0.0845
+   }
+  },
+  "1": {
+   "MI_norm_especialista_categoria": 0.3123,
+   "MI_norm_especialista_centro": 0.0013,
+   "MI_norm_especialista_token": 0.8977,
+   "consistencia_por_token": 0.9335,
+   "utilizacao_top1": {
+    "0": 0.0425,
+    "1": 0.1067,
+    "2": 0.2703,
+    "3": 0.0519,
+    "4": 0.036,
+    "5": 0.0522,
+    "6": 0.4193,
+    "7": 0.0211
+   }
+  },
+  "2": {
+   "MI_norm_especialista_categoria": 0.2321,
+   "MI_norm_especialista_centro": 0.0011,
+   "MI_norm_especialista_token": 0.9108,
+   "consistencia_por_token": 0.9421,
+   "utilizacao_top1": {
+    "0": 0.0472,
+    "1": 0.0142,
+    "2": 0.1405,
+    "3": 0.0686,
+    "4": 0.001,
+    "5": 0.3441,
+    "6": 0.0327,
+    "7": 0.3517
+   }
+  },
+  "3": {
+   "MI_norm_especialista_categoria": 0.379,
+   "MI_norm_especialista_centro": 0.0021,
+   "MI_norm_especialista_token": 0.91,
+   "consistencia_por_token": 0.9397,
+   "utilizacao_top1": {
+    "0": 0.006,
+    "1": 0.0154,
+    "2": 0.0516,
+    "3": 0.2179,
+    "4": 0.2672,
+    "5": 0.0062,
+    "6": 0.3045,
+    "7": 0.1312
+   }
+  }
+ },
+ "colapso_fim_do_treino": [
+  {
+   "camada": 0,
+   "entropia_norm": 0.9907787132898782,
+   "fracao_max": 0.15757,
+   "fracao_min": 0.08892
+  },
+  {
+   "camada": 1,
+   "entropia_norm": 0.8153252760144076,
+   "fracao_max": 0.38032,
+   "fracao_min": 0.03032
+  },
+  {
+   "camada": 2,
+   "entropia_norm": 0.8459522216484312,
+   "fracao_max": 0.34224,
+   "fracao_min": 0.0186
+  },
+  {
+   "camada": 3,
+   "entropia_norm": 0.8319274161236323,
+   "fracao_max": 0.31245,
+   "fracao_min": 0.00649
+  }
+ ]
+}

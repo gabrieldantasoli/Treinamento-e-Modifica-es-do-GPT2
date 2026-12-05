@@ -1,0 +1,5 @@
+run,semente,val_loss,val_bpb
+vanilla,123,4.62093,1.33255
+moe_ativos,123,4.51887,1.30312
+moe_totais,123,4.69068,1.35266
+rope,123,4.2543,1.22682

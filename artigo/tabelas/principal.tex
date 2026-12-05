@@ -1,0 +1,12 @@
+\begin{tabular}{lrrrrrrrr}
+\toprule
+& \multicolumn{2}{c}{Parâmetros} & & & \multicolumn{2}{c}{Semente 123} & \multicolumn{2}{c}{Três sementes (loss)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){6-7}\cmidrule(lr){8-9}
+Modelo & totais & ativos & tokens/s & GiB & loss & BPB & média $\pm$ dp & $\Delta$ pareada \\
+\midrule
+Vanilla (denso) & 11,41M & 11,41M & 76.052 & 2,47 & 4,621 & 1,333 & 4,621 & -- \\
+MoE-ativos & 17,73M & 11,42M & 59.669 & 2,52 & 4,519 & 1,303 & 4,519 & $-$0,102 \\
+MoE-totais & 11,43M & 9,85M & 66.367 & 2,36 & 4,691 & 1,353 & 4,691 & +0,070 \\
+RoPE & 11,35M & 11,35M & 75.278 & 2,47 & 4,254 & 1,227 & 4,254 & $-$0,367 \\
+\bottomrule
+\end{tabular}

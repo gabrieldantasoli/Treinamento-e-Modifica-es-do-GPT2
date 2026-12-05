@@ -50,7 +50,7 @@ def tabela_benchmark():
     rot = {"0_base": "fp32 (livro)", "1_fp16": "+ fp16 com \\texttt{GradScaler}", "2_sdpa": "+ SDPA (FlashAttention)",
            "3_fused": "+ AdamW \\textit{fused}", "4_compile": "+ \\texttt{torch.compile}"}
     L = ["\\begin{tabular}{lrrr}", "\\toprule",
-         "Etapa (cumulativa) & tokens/s & \\textit{speedup} & memória de pico (GB) \\\\", "\\midrule"]
+         "Etapa (cumulativa) & tokens/s & \\textit{speedup} & memória de pico (GiB) \\\\", "\\midrule"]
     for r in b:
         L.append(f"{rot.get(r['etapa'], r['etapa'])} & {inteiro(float(r['tokens_por_s']))} & "
                  f"{br(float(r['speedup_vs_base']), 2)}$\\times$ & {br(float(r['mem_pico_mb']) / 1024, 2)} \\\\")
@@ -66,7 +66,7 @@ def tabela_principal():
          "& \\multicolumn{2}{c}{Parâmetros} & & & \\multicolumn{2}{c}{Semente 123} & "
          "\\multicolumn{2}{c}{Três sementes (loss)} \\\\",
          "\\cmidrule(lr){2-3}\\cmidrule(lr){6-7}\\cmidrule(lr){8-9}",
-         "Modelo & totais & ativos & tokens/s & GB & loss & BPB & média $\\pm$ dp & $\\Delta$ pareada \\\\",
+         "Modelo & totais & ativos & tokens/s & GiB & loss & BPB & média $\\pm$ dp & $\\Delta$ pareada \\\\",
          "\\midrule"]
     for r in ["vanilla", "moe_ativos", "moe_totais", "rope"]:
         if r not in t.index:
@@ -94,7 +94,7 @@ def tabela_extensoes():
     t = pd.read_csv(os.path.join(RES, "tabela_resultados.csv")).set_index("run")
     van = t.loc["vanilla"]
     L = ["\\begin{tabular}{lrrrrrrr}", "\\toprule",
-         "Modelo & parâmetros & cache K/V (KiB) & tokens/s & GB & loss & BPB & $\\Delta$ loss \\\\", "\\midrule"]
+         "Modelo & parâmetros & cache K/V (KiB) & tokens/s & GiB & loss & BPB & $\\Delta$ loss \\\\", "\\midrule"]
     for r in ["vanilla", "gqa", "mqa", "moe_ativos", "moe_sem_balanceamento"]:
         if r not in t.index:
             continue
@@ -133,17 +133,19 @@ def tabela_moe():
             if os.path.exists(os.path.join(RES, "moe", f"resumo_{r}.json"))]
     if not runs:
         return
-    L = ["\\begin{tabular}{lrrrrr}", "\\toprule",
-         "& \\multicolumn{3}{c}{Utilização no fim do treino} & \\multicolumn{2}{c}{Informação mútua norm.} \\\\",
+    L = ["\\begin{tabular}{lrrrrrr}", "\\toprule",
+         "& \\multicolumn{3}{c}{Utilização no fim do treino} & \\multicolumn{2}{c}{Informação mútua norm.} & \\\\",
          "\\cmidrule(lr){2-4}\\cmidrule(lr){5-6}",
-         "Modelo & entropia norm. & fração máx. & fração mín. & categoria & centro \\\\", "\\midrule"]
+         "Modelo & entropia norm. & fração máx. & fração mín. & categoria & centro & consist. por token \\\\",
+         "\\midrule"]
     for r in runs:
         s = json.load(open(os.path.join(RES, "moe", f"resumo_{r}.json"), encoding="utf-8"))
         col = pd.DataFrame(s["colapso_fim_do_treino"])
         cam = pd.DataFrame(s["camadas"]).T
         L.append(f"{NOMES[r]} & {br(col.entropia_norm.mean())} & {br(col.fracao_max.max())} & "
                  f"{br(col.fracao_min.min())} & {br(cam.MI_norm_especialista_categoria.astype(float).mean())} & "
-                 f"{br(cam.MI_norm_especialista_centro.astype(float).mean())} \\\\")
+                 f"{br(cam.MI_norm_especialista_centro.astype(float).mean())} & "
+                 f"{br(cam.consistencia_por_token.astype(float).mean()) if 'consistencia_por_token' in cam else '--'} \\\\")
     L += ["\\bottomrule", "\\end{tabular}"]
     escrever("moe.tex", L)
 

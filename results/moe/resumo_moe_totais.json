@@ -6,6 +6,7 @@
       "MI_norm_especialista_categoria": 0.1083,
       "MI_norm_especialista_centro": 0.0005,
       "MI_norm_especialista_token": 0.8995,
+      "consistencia_por_token": 0.9162,
       "utilizacao_top1": {
         "0": 0.1502,
         "1": 0.108,
@@ -21,6 +22,7 @@
       "MI_norm_especialista_categoria": 0.2097,
       "MI_norm_especialista_centro": 0.0011,
       "MI_norm_especialista_token": 0.9107,
+      "consistencia_por_token": 0.9231,
       "utilizacao_top1": {
         "0": 0.1177,
         "1": 0.1665,
@@ -36,6 +38,7 @@
       "MI_norm_especialista_categoria": 0.3552,
       "MI_norm_especialista_centro": 0.0021,
       "MI_norm_especialista_token": 0.9329,
+      "consistencia_por_token": 0.9429,
       "utilizacao_top1": {
         "0": 0.1223,
         "1": 0.0832,
@@ -51,6 +54,7 @@
       "MI_norm_especialista_categoria": 0.4256,
       "MI_norm_especialista_centro": 0.0034,
       "MI_norm_especialista_token": 0.9161,
+      "consistencia_por_token": 0.9246,
       "utilizacao_top1": {
         "0": 0.1383,
         "1": 0.154,

@@ -1,0 +1,78 @@
+{
+  "run": "gqa",
+  "config": {
+    "run_name": "gqa",
+    "descricao": "Extensão (2ª modificação): Grouped-Query Attention com 2 cabeças de K/V para 4 cabeças de Q (grupos de 2).",
+    "model": {
+      "vocab_size": 16000,
+      "context_length": 256,
+      "emb_dim": 256,
+      "n_heads": 4,
+      "n_layers": 4,
+      "drop_rate": 0.1,
+      "qkv_bias": false,
+      "attn_impl": "sdpa",
+      "pos_emb": "learned",
+      "ffn": "dense",
+      "n_kv_heads": 2
+    },
+    "train": {
+      "batch_size": 64,
+      "micro_batch_size": 32,
+      "seed": 123,
+      "initial_lr": 0.0001,
+      "peak_lr": 0.001,
+      "min_lr": 1e-05,
+      "warmup_frac": 0.2,
+      "weight_decay": 0.1,
+      "grad_clip": 1.0,
+      "amp": "fp16",
+      "fused_adamw": true,
+      "compile": true,
+      "moe_aux_coef": 0.0,
+      "log_every": 10,
+      "ckpt_every": 250
+    }
+  },
+  "params": {
+    "total": 11151872,
+    "active": 11151872,
+    "total_sem_embeddings": 2894336,
+    "active_sem_embeddings": 2894336
+  },
+  "passos": 1675,
+  "tokens_treino": 27443200,
+  "tempo_treino_s": 360.7,
+  "tempo_parede_s": 513.8,
+  "retomadas": 0,
+  "mem_pico_mb": 2522.9,
+  "gpu": "NVIDIA GeForce RTX 2050",
+  "torch": "2.14.1+cu126",
+  "tokens_por_s_medio": 76378.1,
+  "val_final": {
+    "passo": "1675",
+    "tokens": "27443200",
+    "val_loss": "4.6456",
+    "val_ppl": "104.126",
+    "val_bpb": "1.33966"
+  },
+  "final_model": "C:\\Users\\danta\\llm\\trabalho_LLM\\checkpoints\\gqa\\final_model.pt",
+  "final_model_sha256": "4d111bca86b16925d197749dff6cb7d8e347188120e8558ebe9f7ff8aeac7e5e",
+  "amostras": [
+    {
+      "prompt": "Nos últimos anos,",
+      "gulosa": "Nos últimos anos, o que se refere à sua vida, mas também a sua vida, a partir de uma vez que a mulher é um dos mais variados anos.\n\nA sociedade, a mulher é um dos mais variados, que se encontra em um mundo, mas também, a mulher, a mulher é um espaço",
+      "amostrada_T0.8_k50_p0.95": "Nos últimos anos, a sua origem e a qualidade e a quantidade de uma maior quantidade de um produto, sendo a grande parte do tempo, principalmente na geração da energia, por sua grande importância para o ambiente, a água residuária, por exemplo, com o desenvolvimento de uma energia com alto teor de umidade (SEDES"
+    },
+    {
+      "prompt": "Este trabalho tem como objetivo",
+      "gulosa": "Este trabalho tem como objetivo geral analisar a importância da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a pesquisa, a pesquisa, a pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa",
+      "amostrada_T0.8_k50_p0.95": "Este trabalho tem como objetivo a compreensão da ferramenta para o desenvolvimento dos alunos com a aprendizagem, que os alunos apresentam como a pesquisa de conclusão de professores e aprendizagem, da disciplina, por fim, em realizar uma área de aprendizagem na escola, por fim, com o desenvolvimento de uma leitura, com as competências e as práticas pedagógicas."
+    },
+    {
+      "prompt": "No contexto brasileiro,",
+      "gulosa": "No contexto brasileiro, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a pesquisa, a partir",
+      "amostrada_T0.8_k50_p0.95": "No contexto brasileiro, a partir da Educação Infantil, e dos alunos com a educação básica.\n\nO segundo capítulo, intitulado: “Programa da História da Educação Básica”, em três capítulos, na área, a partir do percurso metodológico, é apresentada, pois, apresenta a necessidade do trabalho. No terceiro capítulo, apresentaremos"
+    }
+  ]
+}
