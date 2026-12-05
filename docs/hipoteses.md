@@ -59,3 +59,9 @@ vanilla, vem da codificação relativa.
 
 Cautela já assumida: cada configuração roda uma vez, com a mesma semente. Diferenças de loss menores
 que a variação entre sementes não serão tratadas como conclusivas.
+
+**Resultado (05/12/2026, 13h05).** `vanilla_pos_init` terminou com loss de validação 4,481 (BPB 1,292), 0,140 abaixo
+do vanilla (4,621) e 0,226 acima do RoPE (4,254). O embedding posicional termina com norma média 0,96 (o de token tem
+14,7). Leitura: a inicialização explica cerca de 38% da vantagem do RoPE; o resto fica com a codificação por rotação.
+Uma semente só: a diferença de 0,140 é 10 vezes o desvio do vanilla entre sementes (0,014), mas não passou pelo
+critério de três sementes.

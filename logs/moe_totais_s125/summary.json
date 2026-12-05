@@ -1,0 +1,63 @@
+{
+  "run": "moe_totais_s125",
+  "config": {
+    "run_name": "moe_totais",
+    "descricao": "Treino 3: MoE (8 especialistas, top-2) com os MESMOS parâmetros totais que o vanilla: cada especialista tem hidden 128 (8 x 128 = 1024 = 4d do FFN denso).",
+    "model": {
+      "vocab_size": 16000,
+      "context_length": 256,
+      "emb_dim": 256,
+      "n_heads": 4,
+      "n_layers": 4,
+      "drop_rate": 0.1,
+      "qkv_bias": false,
+      "attn_impl": "sdpa",
+      "pos_emb": "learned",
+      "ffn": "moe",
+      "moe_experts": 8,
+      "moe_top_k": 2,
+      "moe_hidden": 128
+    },
+    "train": {
+      "batch_size": 64,
+      "micro_batch_size": 32,
+      "seed": 125,
+      "initial_lr": 0.0001,
+      "peak_lr": 0.001,
+      "min_lr": 1e-05,
+      "warmup_frac": 0.2,
+      "weight_decay": 0.1,
+      "grad_clip": 1.0,
+      "amp": "fp16",
+      "fused_adamw": true,
+      "compile": true,
+      "moe_aux_coef": 0.01,
+      "log_every": 10,
+      "ckpt_every": 250
+    }
+  },
+  "params": {
+    "total": 11429376,
+    "active": 9847296,
+    "total_sem_embeddings": 3171840,
+    "active_sem_embeddings": 1589760
+  },
+  "passos": 1675,
+  "tokens_treino": 27443200,
+  "tempo_treino_s": 418.2,
+  "tempo_parede_s": 560.8,
+  "retomadas": 0,
+  "mem_pico_mb": 2419.1,
+  "gpu": "NVIDIA GeForce RTX 2050",
+  "torch": "2.14.1+cu126",
+  "tokens_por_s_medio": 66309.2,
+  "val_final": {
+    "passo": "1675",
+    "tokens": "27443200",
+    "val_loss": "4.71214",
+    "val_ppl": "111.29",
+    "val_bpb": "1.35885"
+  },
+  "final_model": "C:\\Users\\danta\\llm\\trabalho_LLM\\checkpoints\\moe_totais_s125\\final_model.pt",
+  "final_model_sha256": "083dc7a9d07e7d0ac2d4c5908a3f4865fef5b3a48cc31c516d4ca91da7f74269"
+}

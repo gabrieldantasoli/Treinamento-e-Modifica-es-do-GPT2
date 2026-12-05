@@ -35,6 +35,9 @@ Este guia segue o código arquivo por arquivo e termina com as perguntas típica
 | MoE-totais | 11,43M / 9,85M | 66.367 | 4,691 | 1,353 | +0,070 |
 | RoPE | 11,35M / 11,35M | 75.278 | 4,254 | 1,227 | −0,367 |
 
+- **Três sementes (Δ pareada vs vanilla, média ± dp):** MoE-ativos −0,107 ± 0,014; MoE-totais +0,082 ± 0,014;
+  RoPE −0,364 ± 0,015. Mesmo sinal nas três sementes; desvio do vanilla entre sementes 0,014 (loss 4,620 ± 0,014).
+  GQA (+0,025) e MQA (+0,036) têm uma semente só: 1,8× e 2,6× esse desvio → sugestivo, não conclusivo.
 - **Benchmark:** 8.045 → 76.020 tokens/s (9,45×); memória 3,47 → 2,47 GiB (−29%).
 - **MoE-ativos no mesmo tempo:** aos 362 s (fim do vanilla) está no passo ~1.300; val no passo 1.340 = 4,553 < 4,621.
 - **Utilização com loss aux.:** entropia normalizada ≥ 0,99 em todas as camadas; especialista mais usado ≤ 17,6% (uniforme 12,5%).
@@ -43,7 +46,10 @@ Este guia segue o código arquivo por arquivo e termina com as perguntas típica
   E6 = pontuação + `<|endoftext|>`, E3 = plurais, E0 = números/siglas/citações.
 - **Extrapolação do RoPE:** loss 4,254 (256) → 4,416 (512) → 4,697 (1024); sobe logo depois da posição 256.
 - **Diagnóstico do vanilla:** linhas do `pos_emb` com norma ~12,9 (inicialização N(0,1) dá ~16) e cosseno ~0,01 entre
-  posições vizinhas → o embedding posicional continua parecido com ruído (teste: treino `vanilla_pos_init`).
+  posições vizinhas → o embedding posicional continua parecido com ruído. **Teste `vanilla_pos_init`** (pos_emb
+  inicializado com dp 0,01, resto igual): loss 4,481 (−0,140 vs vanilla, abaixo até do MoE-ativos), pos_emb termina
+  com norma 0,96 (token: 14,7). A inicialização explica ~38% da vantagem do RoPE; o RoPE ainda fica 0,226 abaixo do
+  vanilla corrigido. Uma semente só, análise post hoc (não é hipótese pré-registrada).
 - **Hashes (SHA-256, prefixo):** vanilla `4b481d13cd8e5e67`, MoE-ativos `6d4c10f62095ef1c` (lista completa no README).
 
 ## 2. Dados (`src/data.py`)

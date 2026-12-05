@@ -19,7 +19,7 @@ TAB = os.path.join(ROOT, "artigo", "tabelas")
 FIG = os.path.join(ROOT, "artigo", "figuras")
 NOMES = {"vanilla": "Vanilla (denso)", "moe_ativos": "MoE-ativos", "moe_totais": "MoE-totais", "rope": "RoPE",
          "moe_sem_balanceamento": "MoE-ativos sem $\\mathcal{L}_{aux}$", "gqa": "GQA (2 cab. K/V)",
-         "mqa": "MQA (1 cab. K/V)"}
+         "mqa": "MQA (1 cab. K/V)", "vanilla_pos_init": "Vanilla, pos. init 0,01"}
 
 
 def br(x, casas=3, sinal=False):
@@ -68,11 +68,18 @@ def tabela_principal():
          "\\cmidrule(lr){2-3}\\cmidrule(lr){6-7}\\cmidrule(lr){8-9}",
          "Modelo & totais & ativos & tokens/s & GiB & loss & BPB & média $\\pm$ dp & $\\Delta$ pareada \\\\",
          "\\midrule"]
-    for r in ["vanilla", "moe_ativos", "moe_totais", "rope"]:
+    # Abaixo da linha: extensões e diagnóstico, só com a semente 123 (Delta = diferença para o vanilla da semente 123)
+    for r in ["vanilla", "moe_ativos", "moe_totais", "rope", "|", "moe_sem_balanceamento", "gqa", "mqa",
+              "vanilla_pos_init"]:
+        if r == "|":
+            L.append("\\midrule")
+            continue
         if r not in t.index:
             continue
         x = t.loc[r]
-        if sem is not None and r in sem.index:
+        if r not in ["vanilla", "moe_ativos", "moe_totais", "rope"]:
+            ms, d = "--", br(x.val_loss - t.loc["vanilla"].val_loss, sinal=True)
+        elif sem is not None and r in sem.index:
             s = sem.loc[r]
             ms = f"{br(s.val_loss_media)} $\\pm$ {br(s.val_loss_desvio)}" if s.n_sementes > 1 else br(s.val_loss_media)
             if r == "vanilla":

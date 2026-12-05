@@ -1,0 +1,78 @@
+{
+  "run": "vanilla_pos_init",
+  "config": {
+    "run_name": "vanilla_pos_init",
+    "descricao": "Diagnóstico post hoc: vanilla com o embedding posicional aprendido inicializado com desvio 0,01 (GPT-2 original) em vez de N(0, 1) (padrão do nn.Embedding, usado no livro).",
+    "model": {
+      "vocab_size": 16000,
+      "context_length": 256,
+      "emb_dim": 256,
+      "n_heads": 4,
+      "n_layers": 4,
+      "drop_rate": 0.1,
+      "qkv_bias": false,
+      "attn_impl": "sdpa",
+      "pos_emb": "learned",
+      "ffn": "dense",
+      "pos_emb_init_std": 0.01
+    },
+    "train": {
+      "batch_size": 64,
+      "micro_batch_size": 32,
+      "seed": 123,
+      "initial_lr": 0.0001,
+      "peak_lr": 0.001,
+      "min_lr": 1e-05,
+      "warmup_frac": 0.2,
+      "weight_decay": 0.1,
+      "grad_clip": 1.0,
+      "amp": "fp16",
+      "fused_adamw": true,
+      "compile": true,
+      "moe_aux_coef": 0.0,
+      "log_every": 10,
+      "ckpt_every": 250
+    }
+  },
+  "params": {
+    "total": 11414016,
+    "active": 11414016,
+    "total_sem_embeddings": 3156480,
+    "active_sem_embeddings": 3156480
+  },
+  "passos": 1675,
+  "tokens_treino": 27443200,
+  "tempo_treino_s": 360.7,
+  "tempo_parede_s": 513.9,
+  "retomadas": 0,
+  "mem_pico_mb": 2527.6,
+  "gpu": "NVIDIA GeForce RTX 2050",
+  "torch": "2.14.1+cu126",
+  "tokens_por_s_medio": 76376.0,
+  "val_final": {
+    "passo": "1675",
+    "tokens": "27443200",
+    "val_loss": "4.48058",
+    "val_ppl": "88.286",
+    "val_bpb": "1.29208"
+  },
+  "final_model": "C:\\Users\\danta\\llm\\trabalho_LLM\\checkpoints\\vanilla_pos_init\\final_model.pt",
+  "final_model_sha256": "86862e996f1b75de750cf7c9bc6462cb3f809f814809dc164405e2570e1a38e3",
+  "amostras": [
+    {
+      "prompt": "Nos últimos anos,",
+      "gulosa": "Nos últimos anos, a partir de um dos principais fatores que influenciam a qualidade de vida dos indivíduos.\n\nA pesquisa foi realizada por meio de uma pesquisa bibliográfica, que foi realizada uma pesquisa bibliográfica, que foi realizada uma pesquisa bibliográfica, que foi realizada uma pesquisa bibliográfica, que foi realizada uma pesquisa bibliográfica, que foi realizada",
+      "amostrada_T0.8_k50_p0.95": "Nos últimos anos, a capacidade de realizar a qualidade do conhecimento no processo de ensino, que vem tendo em vista a qualidade de vida dos professores, sendo cada vez mais, por sua vez mais, mas, a educação na escola, por um ambiente profissional, pois, faz parte da necessidade de que esses indivíduos é cada vez"
+    },
+    {
+      "prompt": "Este trabalho tem como objetivo",
+      "gulosa": "Este trabalho tem como objetivo analisar a pesquisa, a pesquisa bibliográfica, a pesquisa bibliográfica, a pesquisa bibliográfica, a pesquisa bibliográfica, a pesquisa bibliográfica, a pesquisa, a pesquisa bibliográfica, a pesquisa, a pesquisa bibliográfica, a pesquisa, a pesquisa bibliográfica, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa,",
+      "amostrada_T0.8_k50_p0.95": "Este trabalho tem como objetivo a compreensão sobre o desenvolvimento do assunto.\n\nNa quarta seção, apresenta-se uma discussão sobre a metodologia de pesquisa. Por fim, o trabalho é dividido em capítulos. No capítulo, a justificativa deste capítulo, é uma revisão bibliográfica e análise, a análise do trabalho. No capítulo, mostra a"
+    },
+    {
+      "prompt": "No contexto brasileiro,",
+      "gulosa": "No contexto brasileiro, a partir de um dos principais fatores que influenciam a qualidade de vida dos indivíduos.\n\nA pesquisa foi realizada uma pesquisa bibliográfica sobre a temática, que se refere à pesquisa, a pesquisa, a pesquisa, a pesquisa, a pesquisa bibliográfica e a pesquisa, a pesquisa, a pesquisa bibliográfica, a pesquisa",
+      "amostrada_T0.8_k50_p0.95": "No contexto brasileiro, a Paraíba está concentrada a partir da pesquisa no Brasil, que se refere à pesquisa, como a pesquisa, o município de São Francisco, da Paraíba, por fim, em relação aos objetivos, a fim de responder à importância da pesquisa, a seguir, a seguir, apresentamos o referencial teórico, assim como"
+    }
+  ]
+}

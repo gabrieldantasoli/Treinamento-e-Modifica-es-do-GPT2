@@ -1,0 +1,50 @@
+================ vanilla_pos_init (05/12 12:55:59)
+[vanilla_pos_init] params total 11,414,016 | ativos 11,414,016 | passos 1675 (warmup 335) | lote 64x256 = 16,384 tokens/passo | micro-lote 32 x 2 | amp fp16 | compile True | attn sdpa
+  [val] passo     0 | loss 9.8595 | ppl 19139.71 | bpb 2.8432
+passo   100/1675 | loss 7.0215 | lr 3.66e-04 | 76,554 tok/s | mem 2,528 MB
+  [val] passo   168 | loss 6.3837 | ppl 592.10 | bpb 1.8409
+passo   200/1675 | loss 6.2635 | lr 6.35e-04 | 76,734 tok/s | mem 2,528 MB
+passo   300/1675 | loss 5.7968 | lr 9.03e-04 | 76,903 tok/s | mem 2,528 MB
+  [val] passo   335 | loss 5.6115 | ppl 273.56 | bpb 1.6182
+passo   400/1675 | loss 5.5307 | lr 9.94e-04 | 74,902 tok/s | mem 2,528 MB
+passo   500/1675 | loss 5.2984 | lr 9.64e-04 | 76,196 tok/s | mem 2,528 MB
+  [val] passo   502 | loss 5.2240 | ppl 185.67 | bpb 1.5064
+passo   600/1675 | loss 5.1452 | lr 9.08e-04 | 76,517 tok/s | mem 2,528 MB
+  [val] passo   670 | loss 4.9767 | ppl 145.00 | bpb 1.4351
+passo   700/1675 | loss 5.0278 | lr 8.30e-04 | 74,863 tok/s | mem 2,528 MB
+passo   800/1675 | loss 4.8887 | lr 7.35e-04 | 76,567 tok/s | mem 2,528 MB
+  [val] passo   838 | loss 4.7922 | ppl 120.56 | bpb 1.3819
+passo   900/1675 | loss 4.7855 | lr 6.27e-04 | 76,553 tok/s | mem 2,528 MB
+passo  1000/1675 | loss 4.7434 | lr 5.12e-04 | 76,507 tok/s | mem 2,528 MB
+  [val] passo  1005 | loss 4.6631 | ppl 105.97 | bpb 1.3447
+passo  1100/1675 | loss 4.7173 | lr 3.97e-04 | 75,079 tok/s | mem 2,528 MB
+  [val] passo  1172 | loss 4.5753 | ppl 97.06 | bpb 1.3194
+passo  1200/1675 | loss 4.6400 | lr 2.88e-04 | 77,038 tok/s | mem 2,528 MB
+passo  1300/1675 | loss 4.6150 | lr 1.90e-04 | 76,827 tok/s | mem 2,528 MB
+  [val] passo  1340 | loss 4.5182 | ppl 91.67 | bpb 1.3029
+passo  1400/1675 | loss 4.5941 | lr 1.10e-04 | 76,859 tok/s | mem 2,528 MB
+passo  1500/1675 | loss 4.6051 | lr 5.15e-05 | 74,689 tok/s | mem 2,528 MB
+  [val] passo  1508 | loss 4.4907 | ppl 89.18 | bpb 1.2950
+passo  1600/1675 | loss 4.5758 | lr 1.78e-05 | 77,073 tok/s | mem 2,528 MB
+passo  1675/1675 | loss 4.6019 | lr 1.00e-05 | 77,057 tok/s | mem 2,528 MB
+  [val] passo  1675 | loss 4.4806 | ppl 88.29 | bpb 1.2921
+
+>>> Nos últimos anos,
+[gulosa] Nos últimos anos, a partir de um dos principais fatores que influenciam a qualidade de vida dos indivíduos.
+
+A pesquisa foi realizada por meio de uma pesquisa bibliográfica, que foi realizada uma pesquisa bibliográfica, que foi realizada uma pesquisa bibliográfica, que foi realizada uma pesquisa bibliográfica, que foi realizada uma pesquisa bibliográfica, que foi realizada
+[amostrada] Nos últimos anos, a capacidade de realizar a qualidade do conhecimento no processo de ensino, que vem tendo em vista a qualidade de vida dos professores, sendo cada vez mais, por sua vez mais, mas, a educação na escola, por um ambiente profissional, pois, faz parte da necessidade de que esses indivíduos é cada vez
+
+>>> Este trabalho tem como objetivo
+[gulosa] Este trabalho tem como objetivo analisar a pesquisa, a pesquisa bibliográfica, a pesquisa bibliográfica, a pesquisa bibliográfica, a pesquisa bibliográfica, a pesquisa bibliográfica, a pesquisa, a pesquisa bibliográfica, a pesquisa, a pesquisa bibliográfica, a pesquisa, a pesquisa bibliográfica, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa,
+[amostrada] Este trabalho tem como objetivo a compreensão sobre o desenvolvimento do assunto.
+
+Na quarta seção, apresenta-se uma discussão sobre a metodologia de pesquisa. Por fim, o trabalho é dividido em capítulos. No capítulo, a justificativa deste capítulo, é uma revisão bibliográfica e análise, a análise do trabalho. No capítulo, mostra a
+
+>>> No contexto brasileiro,
+[gulosa] No contexto brasileiro, a partir de um dos principais fatores que influenciam a qualidade de vida dos indivíduos.
+
+A pesquisa foi realizada uma pesquisa bibliográfica sobre a temática, que se refere à pesquisa, a pesquisa, a pesquisa, a pesquisa, a pesquisa bibliográfica e a pesquisa, a pesquisa, a pesquisa bibliográfica, a pesquisa
+[amostrada] No contexto brasileiro, a Paraíba está concentrada a partir da pesquisa no Brasil, que se refere à pesquisa, como a pesquisa, o município de São Francisco, da Paraíba, por fim, em relação aos objetivos, a fim de responder à importância da pesquisa, a seguir, a seguir, apresentamos o referencial teórico, assim como
+
+Resumo salvo em C:\Users\danta\llm\trabalho_LLM\logs\vanilla_pos_init\summary.json

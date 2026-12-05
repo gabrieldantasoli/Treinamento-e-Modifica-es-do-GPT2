@@ -1,0 +1,406 @@
+================ moe_sem_balanceamento (05/12 11:09:26)
+[moe_sem_balanceamento] params total 17,733,120 | ativos 11,423,232 | passos 1675 (warmup 335) | lote 64x256 = 16,384 tokens/passo | micro-lote 32 x 2 | amp fp16 | compile True | attn sdpa
+  [val] passo     0 | loss 9.8449 | ppl 18861.68 | bpb 2.8390
+passo   100/1675 | loss 7.1700 | lr 3.66e-04 | 59,730 tok/s | mem 2,576 MB
+  [val] passo   168 | loss 6.6247 | ppl 753.44 | bpb 1.9104
+passo   200/1675 | loss 6.5052 | lr 6.35e-04 | 60,709 tok/s | mem 2,576 MB
+passo   300/1675 | loss 6.0651 | lr 9.03e-04 | 59,926 tok/s | mem 2,576 MB
+  [val] passo   335 | loss 5.8631 | ppl 351.82 | bpb 1.6908
+passo   400/1675 | loss 5.7622 | lr 9.94e-04 | 59,610 tok/s | mem 2,576 MB
+passo   500/1675 | loss 5.4978 | lr 9.64e-04 | 60,719 tok/s | mem 2,576 MB
+  [val] passo   502 | loss 5.4096 | ppl 223.55 | bpb 1.5600
+passo   600/1675 | loss 5.3108 | lr 9.08e-04 | 59,943 tok/s | mem 2,576 MB
+  [val] passo   670 | loss 5.0951 | ppl 163.22 | bpb 1.4693
+passo   700/1675 | loss 5.1572 | lr 8.30e-04 | 61,072 tok/s | mem 2,576 MB
+passo   800/1675 | loss 4.9968 | lr 7.35e-04 | 60,973 tok/s | mem 2,576 MB
+  [val] passo   838 | loss 4.8790 | ppl 131.50 | bpb 1.4070
+passo   900/1675 | loss 4.8813 | lr 6.27e-04 | 60,885 tok/s | mem 2,576 MB
+passo  1000/1675 | loss 4.8218 | lr 5.12e-04 | 61,254 tok/s | mem 2,576 MB
+  [val] passo  1005 | loss 4.7357 | ppl 113.94 | bpb 1.3656
+passo  1100/1675 | loss 4.7957 | lr 3.97e-04 | 58,184 tok/s | mem 2,576 MB
+  [val] passo  1172 | loss 4.6397 | ppl 103.51 | bpb 1.3379
+passo  1200/1675 | loss 4.7096 | lr 2.88e-04 | 61,150 tok/s | mem 2,576 MB
+passo  1300/1675 | loss 4.6798 | lr 1.90e-04 | 60,772 tok/s | mem 2,576 MB
+  [val] passo  1340 | loss 4.5752 | ppl 97.04 | bpb 1.3194
+passo  1400/1675 | loss 4.6626 | lr 1.10e-04 | 60,973 tok/s | mem 2,576 MB
+passo  1500/1675 | loss 4.6679 | lr 5.15e-05 | 61,351 tok/s | mem 2,576 MB
+  [val] passo  1508 | loss 4.5498 | ppl 94.62 | bpb 1.3120
+passo  1600/1675 | loss 4.6407 | lr 1.78e-05 | 61,220 tok/s | mem 2,576 MB
+passo  1675/1675 | loss 4.6656 | lr 1.00e-05 | 60,933 tok/s | mem 2,576 MB
+  [val] passo  1675 | loss 4.5404 | ppl 93.73 | bpb 1.3093
+
+>>> Nos últimos anos,
+[gulosa] Nos últimos anos, o que se refere à saúde, a partir de uma doença, a partir de uma doença crônica, a partir de uma doença crônica, a partir de uma doença crônica, a exemplo de um indivíduo que não é um dos mais de vida, mas também, mas também, a mulher, a mulher,
+[amostrada] Nos últimos anos, a educação básica se reflete pela escola.
+
+Na tentativa de contribuir para a promoção de uma pesquisa qualitativa e que se possa refletir o seu campo, por fim, em consonância com a formação acadêmica na escola, por apresentar uma abordagem baseada em sala de aula, com as competências e as práticas pedagógicas.
+
+>>> Este trabalho tem como objetivo
+[gulosa] Este trabalho tem como objetivo geral analisar a importância da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da
+[amostrada] Este trabalho tem como objetivo a compreensão da leitura e, e que o leitor é o objeto de pesquisa, onde será apresentada, para responder a análise da construção de três capítulos, por fim, em seguida: “A pesquisa: o percurso metodológico é uma abordagem baseada em estudos acerca dos estudos sobre as concepções de literatura, as referências
+
+>>> No contexto brasileiro,
+[gulosa] No contexto brasileiro, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa,
+[amostrada] No contexto brasileiro, a presente pesquisa se propõe à pesquisa bibliográfica, por meio da avaliação da pesquisa, onde será apresentada a justificativa:
+
+• Analisar o tema do trabalho em campo e discussão sobre as ações adotadas no processo de ensino-aprendizagem;
+
+• Identificar a compreensão da relação entre o professor na formação da pesquisa
+
+Resumo salvo em C:\Users\danta\llm\trabalho_LLM\logs\moe_sem_balanceamento\summary.json
+================ gqa (05/12 11:20:30)
+[gqa] params total 11,151,872 | ativos 11,151,872 | passos 1675 (warmup 335) | lote 64x256 = 16,384 tokens/passo | micro-lote 32 x 2 | amp fp16 | compile True | attn sdpa
+  [val] passo     0 | loss 9.8741 | ppl 19420.41 | bpb 2.8474
+passo   100/1675 | loss 7.1916 | lr 3.66e-04 | 76,835 tok/s | mem 2,523 MB
+  [val] passo   168 | loss 6.6581 | ppl 779.08 | bpb 1.9200
+passo   200/1675 | loss 6.5340 | lr 6.35e-04 | 76,932 tok/s | mem 2,523 MB
+passo   300/1675 | loss 6.1018 | lr 9.03e-04 | 76,737 tok/s | mem 2,523 MB
+  [val] passo   335 | loss 5.9152 | ppl 370.61 | bpb 1.7058
+passo   400/1675 | loss 5.8087 | lr 9.94e-04 | 74,889 tok/s | mem 2,523 MB
+passo   500/1675 | loss 5.5543 | lr 9.64e-04 | 76,702 tok/s | mem 2,523 MB
+  [val] passo   502 | loss 5.4644 | ppl 236.12 | bpb 1.5758
+passo   600/1675 | loss 5.3744 | lr 9.08e-04 | 76,817 tok/s | mem 2,523 MB
+  [val] passo   670 | loss 5.1638 | ppl 174.83 | bpb 1.4891
+passo   700/1675 | loss 5.2329 | lr 8.30e-04 | 76,644 tok/s | mem 2,523 MB
+passo   800/1675 | loss 5.0777 | lr 7.35e-04 | 74,886 tok/s | mem 2,523 MB
+  [val] passo   838 | loss 4.9526 | ppl 141.54 | bpb 1.4282
+passo   900/1675 | loss 4.9661 | lr 6.27e-04 | 76,631 tok/s | mem 2,523 MB
+passo  1000/1675 | loss 4.9132 | lr 5.12e-04 | 76,867 tok/s | mem 2,523 MB
+  [val] passo  1005 | loss 4.8219 | ppl 124.20 | bpb 1.3905
+passo  1100/1675 | loss 4.8909 | lr 3.97e-04 | 76,882 tok/s | mem 2,523 MB
+  [val] passo  1172 | loss 4.7332 | ppl 113.66 | bpb 1.3649
+passo  1200/1675 | loss 4.8142 | lr 2.88e-04 | 74,934 tok/s | mem 2,523 MB
+passo  1300/1675 | loss 4.7876 | lr 1.90e-04 | 76,623 tok/s | mem 2,523 MB
+  [val] passo  1340 | loss 4.6804 | ppl 107.82 | bpb 1.3497
+passo  1400/1675 | loss 4.7710 | lr 1.10e-04 | 76,836 tok/s | mem 2,523 MB
+passo  1500/1675 | loss 4.7788 | lr 5.15e-05 | 76,873 tok/s | mem 2,523 MB
+  [val] passo  1508 | loss 4.6543 | ppl 105.04 | bpb 1.3422
+passo  1600/1675 | loss 4.7494 | lr 1.78e-05 | 74,910 tok/s | mem 2,523 MB
+passo  1675/1675 | loss 4.7744 | lr 1.00e-05 | 76,695 tok/s | mem 2,523 MB
+  [val] passo  1675 | loss 4.6456 | ppl 104.13 | bpb 1.3397
+
+>>> Nos últimos anos,
+[gulosa] Nos últimos anos, o que se refere à sua vida, mas também a sua vida, a partir de uma vez que a mulher é um dos mais variados anos.
+
+A sociedade, a mulher é um dos mais variados, que se encontra em um mundo, mas também, a mulher, a mulher é um espaço
+[amostrada] Nos últimos anos, a sua origem e a qualidade e a quantidade de uma maior quantidade de um produto, sendo a grande parte do tempo, principalmente na geração da energia, por sua grande importância para o ambiente, a água residuária, por exemplo, com o desenvolvimento de uma energia com alto teor de umidade (SEDES
+
+>>> Este trabalho tem como objetivo
+[gulosa] Este trabalho tem como objetivo geral analisar a importância da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a pesquisa, a pesquisa, a pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa
+[amostrada] Este trabalho tem como objetivo a compreensão da ferramenta para o desenvolvimento dos alunos com a aprendizagem, que os alunos apresentam como a pesquisa de conclusão de professores e aprendizagem, da disciplina, por fim, em realizar uma área de aprendizagem na escola, por fim, com o desenvolvimento de uma leitura, com as competências e as práticas pedagógicas.
+
+>>> No contexto brasileiro,
+[gulosa] No contexto brasileiro, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a pesquisa, a partir
+[amostrada] No contexto brasileiro, a partir da Educação Infantil, e dos alunos com a educação básica.
+
+O segundo capítulo, intitulado: “Programa da História da Educação Básica”, em três capítulos, na área, a partir do percurso metodológico, é apresentada, pois, apresenta a necessidade do trabalho. No terceiro capítulo, apresentaremos
+
+Resumo salvo em C:\Users\danta\llm\trabalho_LLM\logs\gqa\summary.json
+================ mqa (05/12 11:29:11)
+[mqa] params total 11,020,800 | ativos 11,020,800 | passos 1675 (warmup 335) | lote 64x256 = 16,384 tokens/passo | micro-lote 32 x 2 | amp fp16 | compile True | attn sdpa
+  [val] passo     0 | loss 9.8532 | ppl 19019.58 | bpb 2.8414
+W1205 11:29:33.726000 18672 Lib\site-packages\torch\_inductor\utils.py:1806] [0/0] Not enough SMs to use max_autotune_gemm mode
+passo   100/1675 | loss 7.1793 | lr 3.66e-04 | 77,450 tok/s | mem 2,271 MB
+  [val] passo   168 | loss 6.6487 | ppl 771.81 | bpb 1.9173
+passo   200/1675 | loss 6.5267 | lr 6.35e-04 | 76,817 tok/s | mem 2,271 MB
+passo   300/1675 | loss 6.0910 | lr 9.03e-04 | 75,379 tok/s | mem 2,271 MB
+  [val] passo   335 | loss 5.8964 | ppl 363.73 | bpb 1.7004
+passo   400/1675 | loss 5.8025 | lr 9.94e-04 | 77,506 tok/s | mem 2,271 MB
+passo   500/1675 | loss 5.5518 | lr 9.64e-04 | 77,444 tok/s | mem 2,271 MB
+  [val] passo   502 | loss 5.4664 | ppl 236.60 | bpb 1.5764
+passo   600/1675 | loss 5.3745 | lr 9.08e-04 | 77,245 tok/s | mem 2,271 MB
+  [val] passo   670 | loss 5.1711 | ppl 176.10 | bpb 1.4912
+passo   700/1675 | loss 5.2412 | lr 8.30e-04 | 75,501 tok/s | mem 2,271 MB
+passo   800/1675 | loss 5.0862 | lr 7.35e-04 | 77,378 tok/s | mem 2,271 MB
+  [val] passo   838 | loss 4.9679 | ppl 143.72 | bpb 1.4326
+passo   900/1675 | loss 4.9729 | lr 6.27e-04 | 77,509 tok/s | mem 2,271 MB
+passo  1000/1675 | loss 4.9264 | lr 5.12e-04 | 77,474 tok/s | mem 2,271 MB
+  [val] passo  1005 | loss 4.8360 | ppl 125.97 | bpb 1.3946
+passo  1100/1675 | loss 4.9000 | lr 3.97e-04 | 75,540 tok/s | mem 2,271 MB
+  [val] passo  1172 | loss 4.7461 | ppl 115.14 | bpb 1.3687
+passo  1200/1675 | loss 4.8227 | lr 2.88e-04 | 77,450 tok/s | mem 2,271 MB
+passo  1300/1675 | loss 4.7967 | lr 1.90e-04 | 77,513 tok/s | mem 2,271 MB
+  [val] passo  1340 | loss 4.6891 | ppl 108.75 | bpb 1.3522
+passo  1400/1675 | loss 4.7779 | lr 1.10e-04 | 77,394 tok/s | mem 2,271 MB
+passo  1500/1675 | loss 4.7884 | lr 5.15e-05 | 75,520 tok/s | mem 2,271 MB
+  [val] passo  1508 | loss 4.6647 | ppl 106.13 | bpb 1.3452
+passo  1600/1675 | loss 4.7623 | lr 1.78e-05 | 77,304 tok/s | mem 2,271 MB
+passo  1675/1675 | loss 4.7870 | lr 1.00e-05 | 77,419 tok/s | mem 2,271 MB
+  [val] passo  1675 | loss 4.6571 | ppl 105.33 | bpb 1.3430
+
+>>> Nos últimos anos,
+[gulosa] Nos últimos anos, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a pesquisa bibliográfica, a
+[amostrada] Nos últimos anos, a sua origem se restringe à demanda dos serviços com a manutenção das indústrias de energia elétrica e da energia elétrica.
+
+A construção de uma técnica pode acarretar em três capítulos. No capítulo, a análise de dados é apresentada uma revisão bibliográfica da análise, a partir do método de aplicação de pesquisa, análise
+
+>>> Este trabalho tem como objetivo
+[gulosa] Este trabalho tem como objetivo geral, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a pesquisa bibliográfica, a fim de analisar a pesquisa, a pesquisa bibliográfica, a pesquisa bibliográfica, a pesquisa bibliográfica,
+[amostrada] Este trabalho tem como objetivo a compreensão dos alunos a partir da pesquisa, por exemplo, a partir das atividades desenvolvidas e a pesquisa de Ensino Fundamental, no que o aluno é necessário para o ensino em aprendizagem de ensino-aprendizagem.
+
+Nesse contexto, é necessário conhecer, a leitura, com as concepções de aulas, as dificuldades
+
+>>> No contexto brasileiro,
+[gulosa] No contexto brasileiro, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a partir da pesquisa, a pesquisa bibliográfica, a
+[amostrada] No contexto brasileiro, a educação básica se propõe à questão dos alunos com a criança, que vem sendo alvo de pessoas, mas também como forma, o que envolve o trabalho e o acesso à aprendizagem.
+
+Para que o presente estudo é uma abordagem qualitativa que, uma vez que o autor é uma discussão acerca da análise
+
+Resumo salvo em C:\Users\danta\llm\trabalho_LLM\logs\mqa\summary.json
+================ vanilla_s124 (05/12 11:37:57)
+[vanilla_s124] params total 11,414,016 | ativos 11,414,016 | passos 1675 (warmup 335) | lote 64x256 = 16,384 tokens/passo | micro-lote 32 x 2 | amp fp16 | compile True | attn sdpa
+  [val] passo     0 | loss 9.8437 | ppl 18838.69 | bpb 2.8386
+passo   100/1675 | loss 7.1987 | lr 3.66e-04 | 76,488 tok/s | mem 2,528 MB
+  [val] passo   168 | loss 6.6646 | ppl 784.13 | bpb 1.9219
+passo   200/1675 | loss 6.5391 | lr 6.35e-04 | 34,926 tok/s | mem 2,528 MB
+passo   300/1675 | loss 6.0963 | lr 9.03e-04 | 35,306 tok/s | mem 2,528 MB
+  [val] passo   335 | loss 5.9124 | ppl 369.58 | bpb 1.7050
+passo   400/1675 | loss 5.8014 | lr 9.94e-04 | 35,142 tok/s | mem 2,528 MB
+passo   500/1675 | loss 5.5192 | lr 9.64e-04 | 72,462 tok/s | mem 2,528 MB
+  [val] passo   502 | loss 5.4562 | ppl 234.21 | bpb 1.5734
+passo   600/1675 | loss 5.3456 | lr 9.08e-04 | 72,311 tok/s | mem 2,528 MB
+  [val] passo   670 | loss 5.1445 | ppl 171.48 | bpb 1.4835
+passo   700/1675 | loss 5.1887 | lr 8.30e-04 | 71,472 tok/s | mem 2,528 MB
+passo   800/1675 | loss 5.1038 | lr 7.35e-04 | 71,053 tok/s | mem 2,528 MB
+  [val] passo   838 | loss 4.9290 | ppl 138.24 | bpb 1.4214
+passo   900/1675 | loss 4.9947 | lr 6.27e-04 | 27,280 tok/s | mem 2,528 MB
+passo  1000/1675 | loss 4.8927 | lr 5.12e-04 | 70,970 tok/s | mem 2,528 MB
+  [val] passo  1005 | loss 4.7835 | ppl 119.53 | bpb 1.3794
+passo  1100/1675 | loss 4.8578 | lr 3.97e-04 | 72,455 tok/s | mem 2,528 MB
+  [val] passo  1172 | loss 4.6958 | ppl 109.49 | bpb 1.3541
+passo  1200/1675 | loss 4.7915 | lr 2.88e-04 | 75,414 tok/s | mem 2,528 MB
+passo  1300/1675 | loss 4.7667 | lr 1.90e-04 | 77,046 tok/s | mem 2,528 MB
+  [val] passo  1340 | loss 4.6394 | ppl 103.48 | bpb 1.3379
+passo  1400/1675 | loss 4.7466 | lr 1.10e-04 | 76,820 tok/s | mem 2,528 MB
+passo  1500/1675 | loss 4.6998 | lr 5.15e-05 | 76,827 tok/s | mem 2,528 MB
+  [val] passo  1508 | loss 4.6128 | ppl 100.76 | bpb 1.3302
+passo  1600/1675 | loss 4.7259 | lr 1.78e-05 | 75,234 tok/s | mem 2,528 MB
+passo  1675/1675 | loss 4.7368 | lr 1.00e-05 | 77,087 tok/s | mem 2,528 MB
+  [val] passo  1675 | loss 4.6058 | ppl 100.06 | bpb 1.3282
+
+Resumo salvo em C:\Users\danta\llm\trabalho_LLM\logs\vanilla_s124\summary.json
+================ moe_ativos_s124 (05/12 11:48:43)
+[moe_ativos_s124] params total 17,733,120 | ativos 11,423,232 | passos 1675 (warmup 335) | lote 64x256 = 16,384 tokens/passo | micro-lote 32 x 2 | amp fp16 | compile True | attn sdpa
+  [val] passo     0 | loss 9.8430 | ppl 18826.75 | bpb 2.8385
+passo   100/1675 | loss 7.1604 | lr 3.66e-04 | 61,187 tok/s | mem 2,575 MB
+  [val] passo   168 | loss 6.6322 | ppl 759.18 | bpb 1.9126
+passo   200/1675 | loss 6.5060 | lr 6.35e-04 | 61,231 tok/s | mem 2,575 MB
+passo   300/1675 | loss 6.0497 | lr 9.03e-04 | 61,225 tok/s | mem 2,575 MB
+  [val] passo   335 | loss 5.8535 | ppl 348.46 | bpb 1.6880
+passo   400/1675 | loss 5.7433 | lr 9.94e-04 | 61,093 tok/s | mem 2,575 MB
+passo   500/1675 | loss 5.4509 | lr 9.64e-04 | 61,350 tok/s | mem 2,575 MB
+  [val] passo   502 | loss 5.3843 | ppl 217.97 | bpb 1.5527
+passo   600/1675 | loss 5.2649 | lr 9.08e-04 | 61,249 tok/s | mem 2,575 MB
+  [val] passo   670 | loss 5.0589 | ppl 157.41 | bpb 1.4588
+passo   700/1675 | loss 5.1049 | lr 8.30e-04 | 61,196 tok/s | mem 2,575 MB
+passo   800/1675 | loss 5.0092 | lr 7.35e-04 | 59,493 tok/s | mem 2,575 MB
+  [val] passo   838 | loss 4.8421 | ppl 126.74 | bpb 1.3963
+passo   900/1675 | loss 4.9010 | lr 6.27e-04 | 61,355 tok/s | mem 2,575 MB
+passo  1000/1675 | loss 4.7965 | lr 5.12e-04 | 61,197 tok/s | mem 2,575 MB
+  [val] passo  1005 | loss 4.6943 | ppl 109.32 | bpb 1.3537
+passo  1100/1675 | loss 4.7571 | lr 3.97e-04 | 59,840 tok/s | mem 2,575 MB
+  [val] passo  1172 | loss 4.6026 | ppl 99.74 | bpb 1.3273
+passo  1200/1675 | loss 4.6945 | lr 2.88e-04 | 61,207 tok/s | mem 2,575 MB
+passo  1300/1675 | loss 4.6657 | lr 1.90e-04 | 60,989 tok/s | mem 2,575 MB
+  [val] passo  1340 | loss 4.5424 | ppl 93.92 | bpb 1.3099
+passo  1400/1675 | loss 4.6423 | lr 1.10e-04 | 59,913 tok/s | mem 2,575 MB
+passo  1500/1675 | loss 4.6001 | lr 5.15e-05 | 61,278 tok/s | mem 2,575 MB
+  [val] passo  1508 | loss 4.5175 | ppl 91.61 | bpb 1.3027
+passo  1600/1675 | loss 4.6244 | lr 1.78e-05 | 61,417 tok/s | mem 2,575 MB
+passo  1675/1675 | loss 4.6364 | lr 1.00e-05 | 61,180 tok/s | mem 2,575 MB
+  [val] passo  1675 | loss 4.5089 | ppl 90.82 | bpb 1.3002
+
+Resumo salvo em C:\Users\danta\llm\trabalho_LLM\logs\moe_ativos_s124\summary.json
+================ moe_totais_s124 (05/12 11:59:30)
+[moe_totais_s124] params total 11,429,376 | ativos 9,847,296 | passos 1675 (warmup 335) | lote 64x256 = 16,384 tokens/passo | micro-lote 32 x 2 | amp fp16 | compile True | attn sdpa
+  [val] passo     0 | loss 9.8482 | ppl 18923.39 | bpb 2.8399
+passo   100/1675 | loss 7.2430 | lr 3.66e-04 | 66,991 tok/s | mem 2,418 MB
+  [val] passo   168 | loss 6.7395 | ppl 845.15 | bpb 1.9435
+passo   200/1675 | loss 6.6228 | lr 6.35e-04 | 66,721 tok/s | mem 2,418 MB
+passo   300/1675 | loss 6.1775 | lr 9.03e-04 | 66,357 tok/s | mem 2,418 MB
+  [val] passo   335 | loss 5.9816 | ppl 396.07 | bpb 1.7249
+passo   400/1675 | loss 5.8596 | lr 9.94e-04 | 66,815 tok/s | mem 2,418 MB
+passo   500/1675 | loss 5.5777 | lr 9.64e-04 | 66,887 tok/s | mem 2,418 MB
+  [val] passo   502 | loss 5.5153 | ppl 248.46 | bpb 1.5905
+passo   600/1675 | loss 5.4076 | lr 9.08e-04 | 66,826 tok/s | mem 2,418 MB
+  [val] passo   670 | loss 5.2189 | ppl 184.73 | bpb 1.5050
+passo   700/1675 | loss 5.2581 | lr 8.30e-04 | 66,972 tok/s | mem 2,418 MB
+passo   800/1675 | loss 5.1773 | lr 7.35e-04 | 67,030 tok/s | mem 2,418 MB
+  [val] passo   838 | loss 5.0195 | ppl 151.34 | bpb 1.4475
+passo   900/1675 | loss 5.0737 | lr 6.27e-04 | 66,905 tok/s | mem 2,418 MB
+passo  1000/1675 | loss 4.9749 | lr 5.12e-04 | 66,734 tok/s | mem 2,418 MB
+  [val] passo  1005 | loss 4.8767 | ppl 131.20 | bpb 1.4063
+passo  1100/1675 | loss 4.9437 | lr 3.97e-04 | 65,655 tok/s | mem 2,418 MB
+  [val] passo  1172 | loss 4.7880 | ppl 120.07 | bpb 1.3807
+passo  1200/1675 | loss 4.8753 | lr 2.88e-04 | 65,606 tok/s | mem 2,418 MB
+passo  1300/1675 | loss 4.8537 | lr 1.90e-04 | 65,490 tok/s | mem 2,418 MB
+  [val] passo  1340 | loss 4.7341 | ppl 113.76 | bpb 1.3652
+passo  1400/1675 | loss 4.8332 | lr 1.10e-04 | 65,115 tok/s | mem 2,418 MB
+passo  1500/1675 | loss 4.7937 | lr 5.15e-05 | 66,730 tok/s | mem 2,418 MB
+  [val] passo  1508 | loss 4.7114 | ppl 111.21 | bpb 1.3587
+passo  1600/1675 | loss 4.8169 | lr 1.78e-05 | 66,744 tok/s | mem 2,418 MB
+passo  1675/1675 | loss 4.8289 | lr 1.00e-05 | 66,409 tok/s | mem 2,418 MB
+  [val] passo  1675 | loss 4.7039 | ppl 110.37 | bpb 1.3565
+
+Resumo salvo em C:\Users\danta\llm\trabalho_LLM\logs\moe_totais_s124\summary.json
+================ rope_s124 (05/12 12:08:54)
+[rope_s124] params total 11,348,480 | ativos 11,348,480 | passos 1675 (warmup 335) | lote 64x256 = 16,384 tokens/passo | micro-lote 32 x 2 | amp fp16 | compile True | attn sdpa
+  [val] passo     0 | loss 9.8417 | ppl 18801.78 | bpb 2.8381
+passo   100/1675 | loss 7.0054 | lr 3.66e-04 | 75,585 tok/s | mem 2,534 MB
+  [val] passo   168 | loss 6.2873 | ppl 537.70 | bpb 1.8131
+passo   200/1675 | loss 6.1434 | lr 6.35e-04 | 75,544 tok/s | mem 2,534 MB
+passo   300/1675 | loss 5.6511 | lr 9.03e-04 | 75,798 tok/s | mem 2,534 MB
+  [val] passo   335 | loss 5.4388 | ppl 230.16 | bpb 1.5684
+passo   400/1675 | loss 5.3483 | lr 9.94e-04 | 75,803 tok/s | mem 2,534 MB
+passo   500/1675 | loss 5.0264 | lr 9.64e-04 | 75,559 tok/s | mem 2,534 MB
+  [val] passo   502 | loss 4.9556 | ppl 141.97 | bpb 1.4291
+passo   600/1675 | loss 4.8611 | lr 9.08e-04 | 73,939 tok/s | mem 2,534 MB
+  [val] passo   670 | loss 4.6734 | ppl 107.06 | bpb 1.3477
+passo   700/1675 | loss 4.7288 | lr 8.30e-04 | 74,144 tok/s | mem 2,534 MB
+passo   800/1675 | loss 4.6738 | lr 7.35e-04 | 75,789 tok/s | mem 2,534 MB
+  [val] passo   838 | loss 4.5146 | ppl 91.34 | bpb 1.3019
+passo   900/1675 | loss 4.5866 | lr 6.27e-04 | 75,535 tok/s | mem 2,534 MB
+passo  1000/1675 | loss 4.5019 | lr 5.12e-04 | 75,604 tok/s | mem 2,534 MB
+  [val] passo  1005 | loss 4.4054 | ppl 81.89 | bpb 1.2704
+passo  1100/1675 | loss 4.4753 | lr 3.97e-04 | 75,822 tok/s | mem 2,534 MB
+  [val] passo  1172 | loss 4.3361 | ppl 76.41 | bpb 1.2504
+passo  1200/1675 | loss 4.4194 | lr 2.88e-04 | 75,813 tok/s | mem 2,534 MB
+passo  1300/1675 | loss 4.4037 | lr 1.90e-04 | 75,539 tok/s | mem 2,534 MB
+  [val] passo  1340 | loss 4.2857 | ppl 72.65 | bpb 1.2359
+passo  1400/1675 | loss 4.3826 | lr 1.10e-04 | 75,553 tok/s | mem 2,534 MB
+passo  1500/1675 | loss 4.3406 | lr 5.15e-05 | 75,750 tok/s | mem 2,534 MB
+  [val] passo  1508 | loss 4.2640 | ppl 71.09 | bpb 1.2296
+passo  1600/1675 | loss 4.3615 | lr 1.78e-05 | 75,783 tok/s | mem 2,534 MB
+passo  1675/1675 | loss 4.3752 | lr 1.00e-05 | 75,530 tok/s | mem 2,534 MB
+  [val] passo  1675 | loss 4.2577 | ppl 70.65 | bpb 1.2278
+
+Resumo salvo em C:\Users\danta\llm\trabalho_LLM\logs\rope_s124\summary.json
+================ vanilla_s125 (05/12 12:17:51)
+[vanilla_s125] params total 11,414,016 | ativos 11,414,016 | passos 1675 (warmup 335) | lote 64x256 = 16,384 tokens/passo | micro-lote 32 x 2 | amp fp16 | compile True | attn sdpa
+  [val] passo     0 | loss 9.8286 | ppl 18556.36 | bpb 2.8343
+passo   100/1675 | loss 7.1745 | lr 3.66e-04 | 77,160 tok/s | mem 2,528 MB
+  [val] passo   168 | loss 6.6828 | ppl 798.55 | bpb 1.9271
+passo   200/1675 | loss 6.5490 | lr 6.35e-04 | 75,469 tok/s | mem 2,528 MB
+passo   300/1675 | loss 6.1034 | lr 9.03e-04 | 77,092 tok/s | mem 2,528 MB
+  [val] passo   335 | loss 5.9122 | ppl 369.52 | bpb 1.7049
+passo   400/1675 | loss 5.7664 | lr 9.94e-04 | 76,938 tok/s | mem 2,528 MB
+passo   500/1675 | loss 5.5523 | lr 9.64e-04 | 76,832 tok/s | mem 2,528 MB
+  [val] passo   502 | loss 5.4657 | ppl 236.45 | bpb 1.5762
+passo   600/1675 | loss 5.3751 | lr 9.08e-04 | 75,488 tok/s | mem 2,528 MB
+  [val] passo   670 | loss 5.1672 | ppl 175.42 | bpb 1.4901
+passo   700/1675 | loss 5.2140 | lr 8.30e-04 | 76,898 tok/s | mem 2,528 MB
+passo   800/1675 | loss 5.1312 | lr 7.35e-04 | 76,909 tok/s | mem 2,528 MB
+  [val] passo   838 | loss 4.9505 | ppl 141.24 | bpb 1.4276
+passo   900/1675 | loss 5.0307 | lr 6.27e-04 | 76,927 tok/s | mem 2,528 MB
+passo  1000/1675 | loss 4.9438 | lr 5.12e-04 | 75,517 tok/s | mem 2,528 MB
+  [val] passo  1005 | loss 4.8142 | ppl 123.24 | bpb 1.3883
+passo  1100/1675 | loss 4.8580 | lr 3.97e-04 | 77,125 tok/s | mem 2,528 MB
+  [val] passo  1172 | loss 4.7217 | ppl 112.36 | bpb 1.3616
+passo  1200/1675 | loss 4.8136 | lr 2.88e-04 | 76,872 tok/s | mem 2,528 MB
+passo  1300/1675 | loss 4.7733 | lr 1.90e-04 | 76,873 tok/s | mem 2,528 MB
+  [val] passo  1340 | loss 4.6685 | ppl 106.54 | bpb 1.3463
+passo  1400/1675 | loss 4.7768 | lr 1.10e-04 | 75,399 tok/s | mem 2,528 MB
+passo  1500/1675 | loss 4.7782 | lr 5.15e-05 | 76,754 tok/s | mem 2,528 MB
+  [val] passo  1508 | loss 4.6394 | ppl 103.48 | bpb 1.3379
+passo  1600/1675 | loss 4.7574 | lr 1.78e-05 | 76,877 tok/s | mem 2,528 MB
+passo  1675/1675 | loss 4.7486 | lr 1.00e-05 | 76,881 tok/s | mem 2,528 MB
+  [val] passo  1675 | loss 4.6331 | ppl 102.83 | bpb 1.3360
+
+Resumo salvo em C:\Users\danta\llm\trabalho_LLM\logs\vanilla_s125\summary.json
+================ moe_ativos_s125 (05/12 12:26:28)
+[moe_ativos_s125] params total 17,733,120 | ativos 11,423,232 | passos 1675 (warmup 335) | lote 64x256 = 16,384 tokens/passo | micro-lote 32 x 2 | amp fp16 | compile True | attn sdpa
+  [val] passo     0 | loss 9.8426 | ppl 18818.24 | bpb 2.8383
+passo   100/1675 | loss 7.1384 | lr 3.66e-04 | 61,092 tok/s | mem 2,576 MB
+  [val] passo   168 | loss 6.6442 | ppl 768.31 | bpb 1.9160
+passo   200/1675 | loss 6.5215 | lr 6.35e-04 | 61,129 tok/s | mem 2,576 MB
+passo   300/1675 | loss 6.0592 | lr 9.03e-04 | 60,788 tok/s | mem 2,576 MB
+  [val] passo   335 | loss 5.8515 | ppl 347.75 | bpb 1.6874
+passo   400/1675 | loss 5.6939 | lr 9.94e-04 | 61,330 tok/s | mem 2,576 MB
+passo   500/1675 | loss 5.4791 | lr 9.64e-04 | 61,298 tok/s | mem 2,576 MB
+  [val] passo   502 | loss 5.3975 | ppl 220.86 | bpb 1.5565
+passo   600/1675 | loss 5.2827 | lr 9.08e-04 | 61,073 tok/s | mem 2,576 MB
+  [val] passo   670 | loss 5.0628 | ppl 158.04 | bpb 1.4600
+passo   700/1675 | loss 5.1096 | lr 8.30e-04 | 61,543 tok/s | mem 2,576 MB
+passo   800/1675 | loss 5.0218 | lr 7.35e-04 | 61,398 tok/s | mem 2,576 MB
+  [val] passo   838 | loss 4.8402 | ppl 126.49 | bpb 1.3958
+passo   900/1675 | loss 4.9149 | lr 6.27e-04 | 60,036 tok/s | mem 2,576 MB
+passo  1000/1675 | loss 4.8238 | lr 5.12e-04 | 61,030 tok/s | mem 2,576 MB
+  [val] passo  1005 | loss 4.6991 | ppl 109.84 | bpb 1.3551
+passo  1100/1675 | loss 4.7346 | lr 3.97e-04 | 56,484 tok/s | mem 2,576 MB
+  [val] passo  1172 | loss 4.5996 | ppl 99.44 | bpb 1.3264
+passo  1200/1675 | loss 4.6902 | lr 2.88e-04 | 56,510 tok/s | mem 2,576 MB
+passo  1300/1675 | loss 4.6479 | lr 1.90e-04 | 60,406 tok/s | mem 2,576 MB
+  [val] passo  1340 | loss 4.5435 | ppl 94.02 | bpb 1.3102
+passo  1400/1675 | loss 4.6514 | lr 1.10e-04 | 61,014 tok/s | mem 2,576 MB
+passo  1500/1675 | loss 4.6533 | lr 5.15e-05 | 60,706 tok/s | mem 2,576 MB
+  [val] passo  1508 | loss 4.5166 | ppl 91.53 | bpb 1.3025
+passo  1600/1675 | loss 4.6343 | lr 1.78e-05 | 60,632 tok/s | mem 2,576 MB
+passo  1675/1675 | loss 4.6249 | lr 1.00e-05 | 60,976 tok/s | mem 2,576 MB
+  [val] passo  1675 | loss 4.5096 | ppl 90.89 | bpb 1.3004
+
+Resumo salvo em C:\Users\danta\llm\trabalho_LLM\logs\moe_ativos_s125\summary.json
+================ moe_totais_s125 (05/12 12:37:24)
+[moe_totais_s125] params total 11,429,376 | ativos 9,847,296 | passos 1675 (warmup 335) | lote 64x256 = 16,384 tokens/passo | micro-lote 32 x 2 | amp fp16 | compile True | attn sdpa
+  [val] passo     0 | loss 9.8498 | ppl 18955.29 | bpb 2.8404
+passo   100/1675 | loss 7.2056 | lr 3.66e-04 | 66,100 tok/s | mem 2,419 MB
+  [val] passo   168 | loss 6.8152 | ppl 911.58 | bpb 1.9653
+passo   200/1675 | loss 6.6734 | lr 6.35e-04 | 66,342 tok/s | mem 2,419 MB
+passo   300/1675 | loss 6.1999 | lr 9.03e-04 | 66,041 tok/s | mem 2,419 MB
+  [val] passo   335 | loss 5.9886 | ppl 398.84 | bpb 1.7269
+passo   400/1675 | loss 5.8224 | lr 9.94e-04 | 66,723 tok/s | mem 2,419 MB
+passo   500/1675 | loss 5.6054 | lr 9.64e-04 | 66,259 tok/s | mem 2,419 MB
+  [val] passo   502 | loss 5.5233 | ppl 250.47 | bpb 1.5928
+passo   600/1675 | loss 5.4212 | lr 9.08e-04 | 66,309 tok/s | mem 2,419 MB
+  [val] passo   670 | loss 5.2204 | ppl 185.01 | bpb 1.5054
+passo   700/1675 | loss 5.2647 | lr 8.30e-04 | 66,676 tok/s | mem 2,419 MB
+passo   800/1675 | loss 5.1887 | lr 7.35e-04 | 66,565 tok/s | mem 2,419 MB
+  [val] passo   838 | loss 5.0137 | ppl 150.46 | bpb 1.4458
+passo   900/1675 | loss 5.0895 | lr 6.27e-04 | 66,606 tok/s | mem 2,419 MB
+passo  1000/1675 | loss 5.0065 | lr 5.12e-04 | 66,238 tok/s | mem 2,419 MB
+  [val] passo  1005 | loss 4.8849 | ppl 132.28 | bpb 1.4087
+passo  1100/1675 | loss 4.9207 | lr 3.97e-04 | 66,716 tok/s | mem 2,419 MB
+  [val] passo  1172 | loss 4.7942 | ppl 120.81 | bpb 1.3825
+passo  1200/1675 | loss 4.8783 | lr 2.88e-04 | 66,228 tok/s | mem 2,419 MB
+passo  1300/1675 | loss 4.8419 | lr 1.90e-04 | 66,138 tok/s | mem 2,419 MB
+  [val] passo  1340 | loss 4.7427 | ppl 114.75 | bpb 1.3677
+passo  1400/1675 | loss 4.8471 | lr 1.10e-04 | 66,675 tok/s | mem 2,419 MB
+passo  1500/1675 | loss 4.8499 | lr 5.15e-05 | 66,366 tok/s | mem 2,419 MB
+  [val] passo  1508 | loss 4.7185 | ppl 112.00 | bpb 1.3607
+passo  1600/1675 | loss 4.8315 | lr 1.78e-05 | 66,275 tok/s | mem 2,419 MB
+passo  1675/1675 | loss 4.8204 | lr 1.00e-05 | 66,254 tok/s | mem 2,419 MB
+  [val] passo  1675 | loss 4.7121 | ppl 111.29 | bpb 1.3589
+
+Resumo salvo em C:\Users\danta\llm\trabalho_LLM\logs\moe_totais_s125\summary.json
+================ rope_s125 (05/12 12:46:51)
+[rope_s125] params total 11,348,480 | ativos 11,348,480 | passos 1675 (warmup 335) | lote 64x256 = 16,384 tokens/passo | micro-lote 32 x 2 | amp fp16 | compile True | attn sdpa
+  [val] passo     0 | loss 9.8521 | ppl 18997.50 | bpb 2.8411
+passo   100/1675 | loss 7.0258 | lr 3.66e-04 | 75,302 tok/s | mem 2,534 MB
+  [val] passo   168 | loss 6.2900 | ppl 539.13 | bpb 1.8138
+passo   200/1675 | loss 6.1450 | lr 6.35e-04 | 75,257 tok/s | mem 2,534 MB
+passo   300/1675 | loss 5.6493 | lr 9.03e-04 | 74,981 tok/s | mem 2,534 MB
+  [val] passo   335 | loss 5.4378 | ppl 229.93 | bpb 1.5681
+passo   400/1675 | loss 5.3006 | lr 9.94e-04 | 75,044 tok/s | mem 2,534 MB
+passo   500/1675 | loss 5.0473 | lr 9.64e-04 | 75,146 tok/s | mem 2,534 MB
+  [val] passo   502 | loss 4.9595 | ppl 142.52 | bpb 1.4302
+passo   600/1675 | loss 4.8712 | lr 9.08e-04 | 75,473 tok/s | mem 2,534 MB
+  [val] passo   670 | loss 4.6768 | ppl 107.43 | bpb 1.3487
+passo   700/1675 | loss 4.7323 | lr 8.30e-04 | 75,559 tok/s | mem 2,534 MB
+passo   800/1675 | loss 4.6868 | lr 7.35e-04 | 75,584 tok/s | mem 2,534 MB
+  [val] passo   838 | loss 4.5144 | ppl 91.32 | bpb 1.3018
+passo   900/1675 | loss 4.5949 | lr 6.27e-04 | 75,813 tok/s | mem 2,534 MB
+passo  1000/1675 | loss 4.5235 | lr 5.12e-04 | 75,823 tok/s | mem 2,534 MB
+  [val] passo  1005 | loss 4.4060 | ppl 81.94 | bpb 1.2706
+passo  1100/1675 | loss 4.4532 | lr 3.97e-04 | 75,184 tok/s | mem 2,534 MB
+  [val] passo  1172 | loss 4.3308 | ppl 76.01 | bpb 1.2489
+passo  1200/1675 | loss 4.4174 | lr 2.88e-04 | 75,597 tok/s | mem 2,534 MB
+passo  1300/1675 | loss 4.3802 | lr 1.90e-04 | 74,114 tok/s | mem 2,534 MB
+  [val] passo  1340 | loss 4.2872 | ppl 72.76 | bpb 1.2363
+passo  1400/1675 | loss 4.3928 | lr 1.10e-04 | 74,100 tok/s | mem 2,534 MB
+passo  1500/1675 | loss 4.3945 | lr 5.15e-05 | 75,588 tok/s | mem 2,534 MB
+  [val] passo  1508 | loss 4.2623 | ppl 70.98 | bpb 1.2291
+passo  1600/1675 | loss 4.3736 | lr 1.78e-05 | 75,641 tok/s | mem 2,534 MB
+passo  1675/1675 | loss 4.3691 | lr 1.00e-05 | 75,794 tok/s | mem 2,534 MB
+  [val] passo  1675 | loss 4.2558 | ppl 70.51 | bpb 1.2272
+
+Resumo salvo em C:\Users\danta\llm\trabalho_LLM\logs\rope_s125\summary.json
+================ fim (05/12 12:55:48)

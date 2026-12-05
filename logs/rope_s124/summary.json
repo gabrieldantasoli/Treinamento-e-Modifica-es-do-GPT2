@@ -1,0 +1,61 @@
+{
+  "run": "rope_s124",
+  "config": {
+    "run_name": "rope",
+    "descricao": "Treino 4: RoPE em Q e K no lugar do embedding posicional aprendido (pos_emb). Avaliado também em contexto 512 e 1024.",
+    "model": {
+      "vocab_size": 16000,
+      "context_length": 256,
+      "emb_dim": 256,
+      "n_heads": 4,
+      "n_layers": 4,
+      "drop_rate": 0.1,
+      "qkv_bias": false,
+      "attn_impl": "sdpa",
+      "pos_emb": "rope",
+      "ffn": "dense",
+      "rope_base": 10000
+    },
+    "train": {
+      "batch_size": 64,
+      "micro_batch_size": 32,
+      "seed": 124,
+      "initial_lr": 0.0001,
+      "peak_lr": 0.001,
+      "min_lr": 1e-05,
+      "warmup_frac": 0.2,
+      "weight_decay": 0.1,
+      "grad_clip": 1.0,
+      "amp": "fp16",
+      "fused_adamw": true,
+      "compile": true,
+      "moe_aux_coef": 0.0,
+      "log_every": 10,
+      "ckpt_every": 250
+    }
+  },
+  "params": {
+    "total": 11348480,
+    "active": 11348480,
+    "total_sem_embeddings": 3156480,
+    "active_sem_embeddings": 3156480
+  },
+  "passos": 1675,
+  "tokens_treino": 27443200,
+  "tempo_treino_s": 365.8,
+  "tempo_parede_s": 531.1,
+  "retomadas": 0,
+  "mem_pico_mb": 2533.9,
+  "gpu": "NVIDIA GeForce RTX 2050",
+  "torch": "2.14.1+cu126",
+  "tokens_por_s_medio": 75334.9,
+  "val_final": {
+    "passo": "1675",
+    "tokens": "27443200",
+    "val_loss": "4.25771",
+    "val_ppl": "70.648",
+    "val_bpb": "1.22781"
+  },
+  "final_model": "C:\\Users\\danta\\llm\\trabalho_LLM\\checkpoints\\rope_s124\\final_model.pt",
+  "final_model_sha256": "6e508aed8dd4f4d6629067bb5f02908029ef84bad032e08bbfa3530a6be55829"
+}
