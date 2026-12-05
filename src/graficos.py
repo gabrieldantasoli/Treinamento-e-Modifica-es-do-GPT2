@@ -27,8 +27,8 @@ PRINCIPAIS = ["vanilla", "moe_ativos", "moe_totais", "rope"]
 EXTENSOES = ["moe_sem_balanceamento", "gqa", "mqa"]
 DIAGNOSTICOS = ["vanilla_pos_init"]      # vanilla com pos_emb inicializado com desvio 0,01 (análise post hoc)
 SEMENTES_EXTRAS = [124, 125]
-NOMES = {"vanilla": "Vanilla (denso)", "moe_ativos": "MoE, mesmos ativos", "moe_totais": "MoE, mesmos totais",
-         "rope": "RoPE", "moe_sem_balanceamento": "MoE ativos, sem loss aux.", "gqa": "GQA (2 cab. K/V)",
+NOMES = {"vanilla": "Vanilla (denso)", "moe_ativos": "MoE-ativos", "moe_totais": "MoE-totais",
+         "rope": "RoPE", "moe_sem_balanceamento": "MoE-ativos sem loss aux.", "gqa": "GQA (2 cab. K/V)",
          "mqa": "MQA (1 cab. K/V)", "vanilla_pos_init": "Vanilla, pos. init 0,01"}
 CORES = {"vanilla": "#333333", "moe_ativos": "#3b6fb6", "moe_totais": "#6fa8dc", "rope": "#c0504d",
          "moe_sem_balanceamento": "#9467bd", "gqa": "#2ca02c", "mqa": "#98df8a",

@@ -164,6 +164,8 @@ def utilizacao(run, saida):
 
 
 NOMES = {"moe_ativos": "MoE-ativos", "moe_totais": "MoE-totais", "moe_sem_balanceamento": "MoE-ativos sem loss aux."}
+ROTULOS_CAT = {"funcional": "funcional", "conteudo": "conteúdo", "continuacao": "continuação", "pontuacao": "pontuação",
+               "numero": "número", "citacao": "citação", "especial": "especial"}   # só para exibir nas figuras
 CORES = {"moe_ativos": "#3b6fb6", "moe_totais": "#6fa8dc", "moe_sem_balanceamento": "#9467bd"}
 
 
@@ -200,7 +202,7 @@ def figuras_artigo(saida, runs, run_lift="moe_ativos"):
     for ax, df, tit in [(axs[0], cat, "categoria de token"), (axs[1], cen, "centro acadêmico")]:
         im = ax.imshow(np.log2(df.values.clip(1e-3)), cmap="RdBu_r", vmin=-1.5, vmax=1.5, aspect="auto")
         ax.set_xticks(range(df.shape[1]), [f"E{k}" for k in df.columns])
-        ax.set_yticks(range(df.shape[0]), df.index, fontsize=8)
+        ax.set_yticks(range(df.shape[0]), [ROTULOS_CAT.get(k, k) for k in df.index], fontsize=8)
         for i in range(df.shape[0]):
             for j in range(df.shape[1]):
                 ax.text(j, i, f"{df.values[i, j]:.2f}", ha="center", va="center", fontsize=6.5)
@@ -212,9 +214,14 @@ def figuras_artigo(saida, runs, run_lift="moe_ativos"):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--runs", nargs="+", default=["moe_ativos", "moe_totais", "moe_sem_balanceamento"])
+    ap.add_argument("--so-figuras", action="store_true",
+                    help="só redesenha fig_utilizacao.png e fig_lift.png a partir dos CSV/JSON já salvos (sem GPU)")
     args = ap.parse_args()
     saida = os.path.join(ROOT, "results", "moe")
     os.makedirs(saida, exist_ok=True)
+    if args.so_figuras:
+        figuras_artigo(saida, [r for r in args.runs if os.path.exists(os.path.join(saida, f"colapso_{r}.csv"))])
+        return
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     tokenizer = TokenizadorUFCG()
     ids, cats, docs = categorizar_val(tokenizer)

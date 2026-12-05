@@ -26,9 +26,14 @@ def main():
     ap.add_argument("--runs", nargs="+", default=["vanilla", "rope"])
     ap.add_argument("--contextos", nargs="+", type=int, default=[256, 512, 1024])
     ap.add_argument("--tokens-por-lote", type=int, default=8192)
+    ap.add_argument("--so-figura", action="store_true",
+                    help="só redesenha loss_por_posicao.png a partir de extrapolacao.json (sem GPU)")
     args = ap.parse_args()
     saida = os.path.join(ROOT, "results", "extrapolacao")
     os.makedirs(saida, exist_ok=True)
+    if args.so_figura:
+        figura(json.load(open(os.path.join(saida, "extrapolacao.json"), encoding="utf-8"))["loss_por_posicao"], saida)
+        return
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     tok = TokenizadorUFCG()
     val_ids = pre_tokenizar("val", tok)
@@ -55,17 +60,25 @@ def main():
 
     json.dump({"resultados": resultados, "loss_por_posicao": curvas},
               open(os.path.join(saida, "extrapolacao.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+    figura(curvas, saida)
 
+
+NOMES = {"vanilla": "Vanilla", "rope": "RoPE"}
+
+
+def figura(curvas, saida):
+    """Loss média por posição (média móvel de 9 posições); curvas = {"<run>@<janela>": [loss por posição]}."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     fig, ax = plt.subplots(figsize=(6.5, 3.4))
     for nome, c in curvas.items():
+        run, janela = nome.split("@")
         t = torch.tensor(c)
         suav = torch.nn.functional.avg_pool1d(t.view(1, 1, -1), 9, stride=1, padding=4, count_include_pad=False).view(-1)
-        ax.plot(range(len(c)), suav, lw=1.2, label=nome)
+        ax.plot(range(len(c)), suav, lw=1.2, label=f"{NOMES.get(run, run)}, janela de {janela}")
     ax.axvline(256, color="k", ls="--", lw=0.8)
-    ax.text(258, ax.get_ylim()[1] * 0.98, "contexto de treino", fontsize=7, va="top")
+    ax.text(245, ax.get_ylim()[1] * 0.995, "contexto de treino", fontsize=7, va="top", ha="right")
     ax.set_xlabel("posição na janela")
     ax.set_ylabel("loss de validação (nats)")
     ax.set_xscale("log")

@@ -19,7 +19,7 @@ TAB = os.path.join(ROOT, "artigo", "tabelas")
 FIG = os.path.join(ROOT, "artigo", "figuras")
 NOMES = {"vanilla": "Vanilla (denso)", "moe_ativos": "MoE-ativos", "moe_totais": "MoE-totais", "rope": "RoPE",
          "moe_sem_balanceamento": "MoE-ativos sem $\\mathcal{L}_{aux}$", "gqa": "GQA (2 cab. K/V)",
-         "mqa": "MQA (1 cab. K/V)", "vanilla_pos_init": "Vanilla, pos. init 0,01"}
+         "mqa": "MQA (1 cab. K/V)", "vanilla_pos_init": "Vanilla, emb. pos. $\\sigma{=}0{,}01$"}
 
 
 def br(x, casas=3, sinal=False):
@@ -47,7 +47,7 @@ def escrever(nome, linhas):
 
 def tabela_benchmark():
     b = [r for r in csv.DictReader(open(os.path.join(RES, "bench.csv"), encoding="utf-8")) if r["status"] == "ok"]
-    rot = {"0_base": "fp32 (livro)", "1_fp16": "+ fp16 com \\texttt{GradScaler}", "2_sdpa": "+ SDPA (FlashAttention)",
+    rot = {"0_base": "fp32 (referência)", "1_fp16": "+ precisão mista (fp16)", "2_sdpa": "+ SDPA (FlashAttention)",
            "3_fused": "+ AdamW \\textit{fused}", "4_compile": "+ \\texttt{torch.compile}"}
     L = ["\\begin{tabular}{lrrr}", "\\toprule",
          "Etapa (cumulativa) & tokens/s & \\textit{speedup} & memória de pico (GiB) \\\\", "\\midrule"]
