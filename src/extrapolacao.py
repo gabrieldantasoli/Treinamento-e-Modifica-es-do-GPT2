@@ -64,28 +64,40 @@ def main():
 
 
 NOMES = {"vanilla": "Vanilla", "rope": "RoPE"}
+CORES = {"vanilla": "#333333", "rope": "#009988"}        # mesmas cores de graficos.py
+ESTILO_JANELA = {"256": "-", "512": "--", "1024": ":"}
 
 
 def figura(curvas, saida):
-    """Loss média por posição (média móvel de 9 posições); curvas = {"<run>@<janela>": [loss por posição]}."""
+    """Loss média por posição (média móvel de 9 posições); curvas = {"<run>@<janela>": [loss por posição]}.
+    Painel (c) da Fig. 1 do artigo: gerado no tamanho impresso (2,05 pol.) para as fontes ficarem legíveis."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    fig, ax = plt.subplots(figsize=(6.5, 3.4))
-    for nome, c in curvas.items():
-        run, janela = nome.split("@")
-        t = torch.tensor(c)
-        suav = torch.nn.functional.avg_pool1d(t.view(1, 1, -1), 9, stride=1, padding=4, count_include_pad=False).view(-1)
-        ax.plot(range(len(c)), suav, lw=1.2, label=f"{NOMES.get(run, run)}, janela de {janela}")
-    ax.axvline(256, color="k", ls="--", lw=0.8)
-    ax.text(245, ax.get_ylim()[1] * 0.995, "contexto de treino", fontsize=7, va="top", ha="right")
-    ax.set_xlabel("posição na janela")
-    ax.set_ylabel("loss de validação (nats)")
-    ax.set_xscale("log")
-    ax.legend(fontsize=7)
-    ax.set_title("Loss por posição: treino com 256, avaliação até 1024", fontsize=9)
-    fig.tight_layout()
-    fig.savefig(os.path.join(saida, "loss_por_posicao.png"), dpi=160)
+    import matplotlib.ticker
+    rc = {"font.size": 7, "axes.titlesize": 7, "axes.labelsize": 7, "xtick.labelsize": 6.5, "ytick.labelsize": 6.5,
+          "legend.fontsize": 5.5}
+    with plt.rc_context(rc):
+        fig, ax = plt.subplots(figsize=(2.05, 1.55))
+        for nome, c in curvas.items():
+            run, janela = nome.split("@")
+            t = torch.tensor(c)
+            suav = torch.nn.functional.avg_pool1d(t.view(1, 1, -1), 9, stride=1, padding=4,
+                                                  count_include_pad=False).view(-1)
+            ax.plot(range(1, len(c) + 1), suav, lw=1.0, color=CORES.get(run), ls=ESTILO_JANELA.get(janela, "-"),
+                    label=f"{NOMES.get(run, run)}, {janela}")
+        ax.axvline(256, color="k", ls="--", lw=0.6)
+        ax.set_xlabel("posição na janela (log)")
+        ax.set_xscale("log")
+        ax.set_ylim(top=ax.get_ylim()[1] + 0.2)          # espaço para a legenda acima das curvas
+        ax.yaxis.set_major_locator(matplotlib.ticker.MultipleLocator(0.2))
+        ax.yaxis.set_major_formatter(matplotlib.ticker.FormatStrFormatter("%.1f"))
+        ax.legend(handlelength=2.2, borderpad=0.3, labelspacing=0.2, loc="upper center")
+        ax.set_title("(c) loss por posição")
+        ax.grid(alpha=0.3)
+        fig.tight_layout(pad=0.3)
+        fig.savefig(os.path.join(saida, "loss_por_posicao.png"), dpi=300)
+        plt.close(fig)
     print("figura:", os.path.join(saida, "loss_por_posicao.png"))
 
 

@@ -1,0 +1,19 @@
+{
+ "vanilla": {
+  "pos_emb_norma_media": 12.914,
+  "pos_emb_cos_vizinhas_media": 0.0139,
+  "tok_emb_norma_media": 14.8167,
+  "pos_emb_init_std": null,
+  "dim": 256,
+  "posicoes": 256
+ },
+ "vanilla_pos_init": {
+  "pos_emb_norma_media": 0.9587,
+  "pos_emb_cos_vizinhas_media": 0.7774,
+  "tok_emb_norma_media": 14.6629,
+  "pos_emb_init_std": 0.01,
+  "dim": 256,
+  "posicoes": 256
+ },
+ "referencia_norma_init_N01": 16.0
+}

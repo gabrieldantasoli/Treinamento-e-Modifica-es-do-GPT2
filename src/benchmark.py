@@ -9,7 +9,7 @@ Faster LLM Training" (Raschka), para isolar o ganho de cada uma:
   2. +sdpa         F.scaled_dot_product_attention (FlashAttention / memory-efficient)
   3. +fused        AdamW fused (um kernel para atualizar todos os parâmetros)
   4. +compile      torch.compile do modelo
-Cada configuração roda num processo separado (memória de pico limpa). Resultado em results/benchmark.csv.
+Cada configuração roda num processo separado (memória de pico limpa). Resultado em results/bench.csv.
 """
 import argparse
 import csv

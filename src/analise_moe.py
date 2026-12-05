@@ -163,31 +163,44 @@ def utilizacao(run, saida):
     return pd.DataFrame(linhas)
 
 
-NOMES = {"moe_ativos": "MoE-ativos", "moe_totais": "MoE-totais", "moe_sem_balanceamento": "MoE-ativos sem loss aux."}
+NOMES = {"moe_ativos": "MoE-ativos", "moe_totais": "MoE-totais",
+         "moe_sem_balanceamento": r"MoE-ativos sem $\mathcal{L}_{aux}$"}
 ROTULOS_CAT = {"funcional": "funcional", "conteudo": "conteúdo", "continuacao": "continuação", "pontuacao": "pontuação",
                "numero": "número", "citacao": "citação", "especial": "especial"}   # só para exibir nas figuras
-CORES = {"moe_ativos": "#3b6fb6", "moe_totais": "#6fa8dc", "moe_sem_balanceamento": "#9467bd"}
+CORES = {"moe_ativos": "#0077BB", "moe_totais": "#CC6600", "moe_sem_balanceamento": "#AA3377"}   # = graficos.py
+ESTILO = {"moe_totais": "--"}
+FONTES_ARTIGO = {"font.size": 7, "axes.titlesize": 7, "axes.labelsize": 7, "xtick.labelsize": 6.5,
+                 "ytick.labelsize": 6.5, "legend.fontsize": 6}   # figuras geradas no tamanho em que são impressas
 
 
 def figuras_artigo(saida, runs, run_lift="moe_ativos"):
-    """Duas figuras compactas para o artigo, a partir dos CSVs/JSONs gerados acima."""
+    """Duas figuras compactas para o artigo, a partir dos CSVs/JSONs gerados acima, no tamanho impresso
+    (5 pol. de largura = 0,85 da largura do texto do modelo SBC)."""
     import matplotlib
     matplotlib.use("Agg")
     import matplotlib.pyplot as plt
-    fig, (a1, a2) = plt.subplots(1, 2, figsize=(9, 3.0))
+    with plt.rc_context(FONTES_ARTIGO):
+        _figuras_artigo(plt, saida, runs, run_lift)
+
+
+def _figuras_artigo(plt, saida, runs, run_lift):
+    # Utilização: (a) entropia normalizada média das 4 camadas; (b) maior fração entre camadas; média móvel de 5 registros
+    fig, (a1, a2) = plt.subplots(1, 2, figsize=(5.0, 1.45))
     for run in runs:
         col = pd.read_csv(os.path.join(saida, f"colapso_{run}.csv"))
         g = col.groupby("passo")
         ent = g.entropia_norm.mean().rolling(5, min_periods=1).mean()
         fmax = g.fracao_max.max().rolling(5, min_periods=1).mean()
-        a1.plot(ent.index, ent.values, lw=1.2, label=NOMES.get(run, run), color=CORES.get(run))
-        a2.plot(fmax.index, fmax.values, lw=1.2, label=NOMES.get(run, run), color=CORES.get(run))
-    a1.set_ylabel("entropia norm. (média das camadas)"); a1.set_ylim(top=1.005)
-    a2.axhline(1 / 8, color="k", ls="--", lw=0.7); a2.text(5, 1 / 8, "uniforme (1/8)", fontsize=7, va="bottom")
-    a2.set_ylabel("fração do especialista mais usado")
+        kw = dict(lw=1.0, label=NOMES.get(run, run), color=CORES.get(run), ls=ESTILO.get(run, "-"))
+        a1.plot(ent.index, ent.values, **kw)
+        a2.plot(fmax.index, fmax.values, **kw)
+    a1.set_title("(a) entropia normalizada (média)"); a1.set_ylim(top=1.01)
+    a2.axhline(1 / 8, color="k", ls=":", lw=0.7); a2.text(1650, 1 / 8, "uniforme (1/8)", fontsize=6, va="bottom", ha="right")
+    a2.set_title("(b) fração do mais usado (máx.)")
     for a in (a1, a2):
-        a.set_xlabel("passo"); a.grid(alpha=0.3); a.legend(fontsize=7)
-    fig.tight_layout(); fig.savefig(os.path.join(saida, "fig_utilizacao.png"), dpi=160); plt.close(fig)
+        a.set_xlabel("passo"); a.grid(alpha=0.3)
+    a1.legend(handlelength=2.2, borderpad=0.3, labelspacing=0.25, loc="lower right")
+    fig.tight_layout(pad=0.3, w_pad=0.8); fig.savefig(os.path.join(saida, "fig_utilizacao.png"), dpi=300); plt.close(fig)
 
     if run_lift not in runs:
         return
@@ -198,17 +211,22 @@ def figuras_artigo(saida, runs, run_lift="moe_ativos"):
     cat = cat[cat.camada == int(c)].drop(columns="camada")
     cen = cen[cen.camada == int(c)].drop(columns="camada")
     cat = cat.reindex([k for k in CATEGORIAS if k in cat.index])
-    fig, axs = plt.subplots(1, 2, figsize=(10, 3.9), gridspec_kw={"width_ratios": [1, 1]})
-    for ax, df, tit in [(axs[0], cat, "categoria de token"), (axs[1], cen, "centro acadêmico")]:
-        im = ax.imshow(np.log2(df.values.clip(1e-3)), cmap="RdBu_r", vmin=-1.5, vmax=1.5, aspect="auto")
-        ax.set_xticks(range(df.shape[1]), [f"E{k}" for k in df.columns])
-        ax.set_yticks(range(df.shape[0]), [ROTULOS_CAT.get(k, k) for k in df.index], fontsize=8)
+    fig, axs = plt.subplots(1, 2, figsize=(5.0, 1.75))
+    for ax, df, tit in [(axs[0], cat, "(a) por categoria de token"), (axs[1], cen, "(b) por centro acadêmico")]:
+        z = np.log2(df.values.clip(1e-3))
+        im = ax.imshow(z, cmap="RdBu_r", vmin=-1.5, vmax=1.5, aspect="auto")
+        ax.set_xticks(range(df.shape[1]), [f"E{k}" for k in df.columns], fontsize=6)
+        ax.set_yticks(range(df.shape[0]), [ROTULOS_CAT.get(k, k) for k in df.index], fontsize=6)
+        ax.tick_params(length=0)
         for i in range(df.shape[0]):
             for j in range(df.shape[1]):
-                ax.text(j, i, f"{df.values[i, j]:.2f}", ha="center", va="center", fontsize=6.5)
-        ax.set_title(f"{NOMES.get(run_lift, run_lift)}, camada {c}: lift por {tit}", fontsize=9)
-    fig.colorbar(im, ax=axs, label="log2(lift)", shrink=0.9)
-    fig.savefig(os.path.join(saida, "fig_lift.png"), dpi=160, bbox_inches="tight"); plt.close(fig)
+                v = df.values[i, j]
+                ax.text(j, i, f"{v:.1f}" if v < 9.95 else f"{v:.0f}", ha="center", va="center", fontsize=5,
+                        color="white" if abs(z[i, j]) > 0.9 else "black")   # texto branco nas células escuras
+        ax.set_title(tit)
+    cb = fig.colorbar(im, ax=axs, shrink=0.9, pad=0.02)
+    cb.set_label("log$_2$(lift)", fontsize=6); cb.ax.tick_params(labelsize=6)
+    fig.savefig(os.path.join(saida, "fig_lift.png"), dpi=300, bbox_inches="tight", pad_inches=0.02); plt.close(fig)
 
 
 def main():

@@ -3,9 +3,9 @@
 Etapa (cumulativa) & tokens/s & \textit{speedup} & memória de pico (GiB) \\
 \midrule
 fp32 (referência) & 8.045 & 1,00$\times$ & 3,47 \\
-+ precisão mista (fp16) & 29.754 & 3,70$\times$ & 2,99 \\
-+ SDPA (FlashAttention) & 38.453 & 4,78$\times$ & 2,77 \\
-+ AdamW \textit{fused} & 39.513 & 4,91$\times$ & 2,77 \\
++ precisão mista (fp16) & 29.755 & 3,70$\times$ & 2,99 \\
++ SDPA (\textit{memory-efficient}) & 38.454 & 4,78$\times$ & 2,77 \\
++ AdamW \textit{fused} & 39.514 & 4,91$\times$ & 2,77 \\
 + \texttt{torch.compile} & 76.020 & 9,45$\times$ & 2,47 \\
 \bottomrule
 \end{tabular}

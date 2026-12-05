@@ -65,3 +65,8 @@ do vanilla (4,621) e 0,226 acima do RoPE (4,254). O embedding posicional termina
 14,7). Leitura: a inicialização explica cerca de 38% da vantagem do RoPE; o resto fica com a codificação por rotação.
 Uma semente só: a diferença de 0,140 é 10 vezes o desvio do vanilla entre sementes (0,014), mas não passou pelo
 critério de três sementes.
+
+**Correção (05/12/2026, ~20h30).** A norma média do embedding de token citada acima (14,7) é a do `vanilla_pos_init`;
+no vanilla ela é 14,8. Os números do diagnóstico agora saem de `results/diagnostico_pos_emb.json`
+(`python src/diagnostico_pos_emb.py`): vanilla com pos_emb de norma 12,91, cosseno 0,014 entre vizinhas e tok_emb 14,82;
+vanilla_pos_init com pos_emb de norma 0,96, cosseno 0,78 e tok_emb 14,66.

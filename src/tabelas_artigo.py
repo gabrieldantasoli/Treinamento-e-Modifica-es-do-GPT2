@@ -32,7 +32,7 @@ def br(x, casas=3, sinal=False):
 
 
 def inteiro(x):
-    return br(int(x), 0)
+    return br(round(float(x)), 0)          # arredonda (não trunca)
 
 
 def milhoes(x):
@@ -47,7 +47,7 @@ def escrever(nome, linhas):
 
 def tabela_benchmark():
     b = [r for r in csv.DictReader(open(os.path.join(RES, "bench.csv"), encoding="utf-8")) if r["status"] == "ok"]
-    rot = {"0_base": "fp32 (referência)", "1_fp16": "+ precisão mista (fp16)", "2_sdpa": "+ SDPA (FlashAttention)",
+    rot = {"0_base": "fp32 (referência)", "1_fp16": "+ precisão mista (fp16)", "2_sdpa": "+ SDPA (\\textit{memory-efficient})",
            "3_fused": "+ AdamW \\textit{fused}", "4_compile": "+ \\texttt{torch.compile}"}
     L = ["\\begin{tabular}{lrrr}", "\\toprule",
          "Etapa (cumulativa) & tokens/s & \\textit{speedup} & memória de pico (GiB) \\\\", "\\midrule"]

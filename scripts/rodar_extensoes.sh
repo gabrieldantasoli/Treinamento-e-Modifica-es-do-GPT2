@@ -5,7 +5,7 @@ set -e
 cd "$(dirname "$0")/.."
 [ -f scripts/ambiente_local.sh ] && source scripts/ambiente_local.sh
 PY=${PY:-python}
-for c in moe_sem_balanceamento gqa mqa; do
+for c in moe_sem_balanceamento gqa mqa vanilla_pos_init; do
   echo "================ $c ($(date '+%d/%m %H:%M:%S'))"
   $PY src/train.py --config configs/$c.json
 done

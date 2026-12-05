@@ -3,6 +3,7 @@
 Uso:
     python evaluate.py --checkpoint checkpoints/vanilla/final_model.pt --texto corpus/test.txt
     python evaluate.py --checkpoint checkpoints/rope/final_model.pt --texto corpus/val.txt --contexto 1024
+    python evaluate.py --checkpoint checkpoints/vanilla/final_model.pt --texto corpus/test.txt --saida results/teste/vanilla.json
 
 O arquivo segue o formato do corpus: documentos separados por uma linha com <|endoftext|>.
 Cada documento é tokenizado com o tokenizador de referência (16k) e recebe <|endoftext|> no fim;
@@ -40,6 +41,7 @@ def main():
     ap.add_argument("--contexto", type=int, help="tamanho da janela (padrão: contexto de treino)")
     ap.add_argument("--batch-size", type=int, default=16)
     ap.add_argument("--json", action="store_true", help="imprime o resultado em JSON")
+    ap.add_argument("--saida", help="também grava o resultado em JSON neste arquivo (log versionado do BPB de teste)")
     args = ap.parse_args()
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -62,6 +64,11 @@ def main():
               f"contexto   : {L} tokens | tokens avaliados: {r['tokens']:,}\n"
               f"loss       : {r['loss']:.4f} nats/token | perplexidade: {r['ppl']:.2f}\n"
               f"BPB        : {r['bpb']:.4f} bits/byte")
+    if args.saida:
+        os.makedirs(os.path.dirname(os.path.abspath(args.saida)), exist_ok=True)
+        with open(args.saida, "w", encoding="utf-8") as f:
+            json.dump(r, f, ensure_ascii=False, indent=2)
+        print("resultado gravado em", args.saida)
 
 
 if __name__ == "__main__":

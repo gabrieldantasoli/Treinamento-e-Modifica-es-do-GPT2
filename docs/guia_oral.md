@@ -36,19 +36,23 @@ Este guia segue o código arquivo por arquivo e termina com as perguntas típica
 | RoPE | 11,35M / 11,35M | 75.278 | 4,254 | 1,227 | −0,367 |
 
 - **Três sementes (Δ pareada vs vanilla, média ± dp):** MoE-ativos −0,107 ± 0,014; MoE-totais +0,082 ± 0,014;
-  RoPE −0,364 ± 0,015. Mesmo sinal nas três sementes; desvio do vanilla entre sementes 0,014 (loss 4,620 ± 0,014).
+  RoPE −0,364 ± 0,015. Mesmo sinal nas três sementes; desvio do vanilla entre sementes 0,014 (loss 4,620 ± 0,014; MoE-ativos 4,512 ± 0,006).
   GQA (+0,025) e MQA (+0,036) têm uma semente só: 1,8× e 2,6× esse desvio → sugestivo, não conclusivo.
 - **Benchmark:** 8.045 → 76.020 tokens/s (9,45×); memória 3,47 → 2,47 GiB (−29%).
-- **MoE-ativos no mesmo tempo:** aos 362 s (fim do vanilla) está no passo ~1.300; val no passo 1.340 = 4,553 < 4,621.
+- **MoE-ativos no mesmo tempo:** aos 362 s (fim do vanilla) está no passo ~1.300; a última validação até lá (passo
+  1.172, 324 s) dá 4,617 contra 4,621 do vanilla final → no mesmo tempo fica ao menos empatado (4,553 só no passo 1.340, 373 s).
 - **Utilização com loss aux.:** entropia normalizada ≥ 0,99 em todas as camadas; especialista mais usado ≤ 17,6% (uniforme 12,5%).
-- **Especialização:** MI(especialista; categoria) 0,11 (camada 0) → 0,41 (camada 3); MI(especialista; centro) < 0,004.
+- **Especialização:** MI(especialista; categoria) 0,11 (camada 0) → 0,41 (camada 3); MI(especialista; centro) < 0,004;
+  93–95% das ocorrências de um token vão ao mesmo especialista top-1 (MoE-ativos).
   Camada 3 do MoE-ativos: E4 = determinantes femininos (da, desta, as, sua…), E5 = masculinos (do, um, este, desse…),
   E6 = pontuação + `<|endoftext|>`, E3 = plurais, E0 = números/siglas/citações.
-- **Extrapolação do RoPE:** loss 4,254 (256) → 4,416 (512) → 4,697 (1024); sobe logo depois da posição 256.
+- **Extrapolação do RoPE:** loss 4,254 (256) → 4,416 (512) → 4,697 (1024); BPB 1,227 → 1,273 → 1,354. A loss por
+  posição começa a subir por volta da posição 290 (não exatamente em 256).
 - **Diagnóstico do vanilla:** linhas do `pos_emb` com norma ~12,9 (inicialização N(0,1) dá ~16) e cosseno ~0,01 entre
   posições vizinhas → o embedding posicional continua parecido com ruído. **Teste `vanilla_pos_init`** (pos_emb
   inicializado com dp 0,01, resto igual): loss 4,481 (−0,140 vs vanilla, abaixo até do MoE-ativos), pos_emb termina
-  com norma 0,96 (token: 14,7). A inicialização explica ~38% da vantagem do RoPE; o RoPE ainda fica 0,226 abaixo do
+  com norma 0,96 e cosseno 0,78 entre vizinhas (token: 14,7; no vanilla, 14,8). Números em
+  `results/diagnostico_pos_emb.json` (`python src/diagnostico_pos_emb.py`). A inicialização explica ~38% da vantagem do RoPE; o RoPE ainda fica 0,226 abaixo do
   vanilla corrigido. Uma semente só, análise post hoc (não é hipótese pré-registrada).
 - **Hashes (SHA-256, prefixo):** vanilla `4b481d13cd8e5e67`, MoE-ativos `6d4c10f62095ef1c` (lista completa no README).
 
@@ -189,15 +193,16 @@ Formas: entrada `(b, T)` de ids → embeddings `(b, T, 256)` → blocos mantêm 
 
 | Etapa | tokens/s | memória | Por que |
 |---|---|---|---|
-| fp32 (livro) | 8.045 | 3,56 GB | referência |
-| + fp16/GradScaler | 29.755 (3,7×) | 3,06 GB | matmuls em tensor cores; ativações com metade dos bytes |
-| + SDPA | 38.454 (4,8×) | 2,84 GB | kernel fundido (FlashAttention na RTX 2050, sm_86): não materializa a matriz T×T na memória |
-| + AdamW fused | 39.514 (4,9×) | 2,84 GB | um kernel atualiza todos os parâmetros; ganho pequeno porque com 11M parâmetros o passo do otimizador já é barato |
-| + torch.compile | 76.020 (9,5×) | 2,53 GB | funde as várias operações elementares (GELU, LayerNorm, somas) em poucos kernels Triton; nesta escala o modelo é limitado por overhead/memória, não por FLOPs, então fundir ajuda muito |
+| fp32 (livro) | 8.045 | 3,47 GiB | referência |
+| + fp16/GradScaler | 29.755 (3,7×) | 2,99 GiB (−14%) | matmuls em tensor cores; a memória cai pouco porque pesos, gradientes e estados do AdamW seguem em fp32 (só as ativações encolhem) |
+| + SDPA | 38.454 (4,8×) | 2,77 GiB | kernel fundido que não materializa a matriz T×T. No PyTorch para Windows não há o kernel FlashAttention ("No available kernel"); o SDPA usa o kernel exato *memory-efficient* |
+| + AdamW fused | 39.514 (4,9×) | 2,77 GiB | um kernel atualiza todos os parâmetros; ganho de só 2,7% porque, com 11M parâmetros e uma atualização a cada 2 micro-lotes, o otimizador pesa pouco no passo |
+| + torch.compile | 76.020 (9,5×) | 2,47 GiB (−11%) | funde as várias operações elementares (GELU, LayerNorm, somas) em poucos kernels Triton; nesta escala o modelo é limitado por overhead/memória, não por FLOPs, então fundir ajuda muito |
 
 - **Por que o compile ajudou tanto aqui?** Com d = 256, cada operação é pequena: o tempo é dominado por lançar
   muitos kernels e ler/escrever memória entre eles. Fundir operações elimina idas e voltas à memória.
-  Custo: ~30 s de compilação na primeira vez (amortizados em ~6 min de treino). No Windows exigiu `triton-windows`.
+  Custo: a compilação na primeira execução entra no tempo de parede (vanilla: 8,6 min de parede contra 6,0 min de
+  treino, diferença que inclui também as 11 validações e os checkpoints). No Windows exigiu `triton-windows`.
 
 ## 8. Avaliação
 
