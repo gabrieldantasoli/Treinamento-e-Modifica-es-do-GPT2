@@ -33,5 +33,18 @@ mas a loss **piora** nas posições além de 256, porque essas distâncias relat
 **H6 — Sem a loss de balanceamento (extensão, se houver tempo).** Sem a loss auxiliar, o roteamento
 concentra tokens em poucos especialistas (colapso parcial), e a loss de validação fica igual ou pior.
 
+## Acréscimo (05/12/2026, ~10h45, antes de qualquer treino das extensões)
+
+Registrado depois do treino vanilla e com o MoE-ativos em andamento, mas antes de rodar GQA, MQA, o MoE sem
+balanceamento e as sementes extras.
+
+**H7 — Grouped-Query Attention (extensão, 2ª modificação).** Com 2 cabeças de K/V para 4 de Q (GQA) ou 1 (MQA),
+a loss de validação fica **igual ou um pouco pior** que a do vanilla (perda menor que a diferença MoE × denso),
+o throughput de treino quase não muda (a atenção é pequena perto do FFN e da camada de saída de 16k neste modelo),
+e o ganho real é o cache de K/V na geração: 2× menor no GQA e 4× menor no MQA (cálculo analítico).
+
+**Sementes.** As diferenças entre modelos só serão chamadas de reais se tiverem o mesmo sinal nas três sementes
+(123, 124, 125) e forem maiores que o desvio entre sementes do mesmo modelo.
+
 Cautela já assumida: cada configuração roda uma vez, com a mesma semente. Diferenças de loss menores
 que a variação entre sementes não serão tratadas como conclusivas.
