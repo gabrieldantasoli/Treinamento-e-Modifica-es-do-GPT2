@@ -6,7 +6,7 @@ As otimizações entram uma de cada vez, na ordem do material bônus "PyTorch Pe
 Faster LLM Training" (Raschka), para isolar o ganho de cada uma:
   0. base          fp32, atenção explícita do livro, AdamW comum, sem compile
   1. +fp16         precisão mista: torch.autocast(float16) + GradScaler
-  2. +sdpa         F.scaled_dot_product_attention (FlashAttention / memory-efficient)
+  2. +sdpa         F.scaled_dot_product_attention (no Windows, kernel memory-efficient; sem FlashAttention)
   3. +fused        AdamW fused (um kernel para atualizar todos os parâmetros)
   4. +compile      torch.compile do modelo
 Cada configuração roda num processo separado (memória de pico limpa). Resultado em results/bench.csv.

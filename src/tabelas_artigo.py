@@ -19,7 +19,7 @@ TAB = os.path.join(ROOT, "artigo", "tabelas")
 FIG = os.path.join(ROOT, "artigo", "figuras")
 NOMES = {"vanilla": "Vanilla (denso)", "moe_ativos": "MoE-ativos", "moe_totais": "MoE-totais", "rope": "RoPE",
          "moe_sem_balanceamento": "MoE-ativos sem $\\mathcal{L}_{aux}$", "gqa": "GQA (2 cab. K/V)",
-         "mqa": "MQA (1 cab. K/V)", "vanilla_pos_init": "Vanilla, emb. pos. $\\sigma{=}0{,}01$"}
+         "mqa": "MQA (1 cab. K/V)", "vanilla_pos_init": "Vanilla, $\\sigma_{pos}{=}0{,}01$"}
 
 
 def br(x, casas=3, sinal=False):

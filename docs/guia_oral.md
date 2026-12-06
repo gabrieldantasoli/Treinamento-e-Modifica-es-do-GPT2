@@ -43,9 +43,12 @@ Este guia segue o código arquivo por arquivo e termina com as perguntas típica
   1.172, 324 s) dá 4,617 contra 4,621 do vanilla final → no mesmo tempo fica ao menos empatado (4,553 só no passo 1.340, 373 s).
 - **Utilização com loss aux.:** entropia normalizada ≥ 0,99 em todas as camadas; especialista mais usado ≤ 17,6% (uniforme 12,5%).
 - **Especialização:** MI(especialista; categoria) 0,11 (camada 0) → 0,41 (camada 3); MI(especialista; centro) < 0,004;
-  93–95% das ocorrências de um token vão ao mesmo especialista top-1 (MoE-ativos).
+  93–95% das ocorrências de um token vão ao mesmo especialista top-1 no MoE-ativos (92–94% no MoE-totais).
   Camada 3 do MoE-ativos: E4 = determinantes femininos (da, desta, as, sua…), E5 = masculinos (do, um, este, desse…),
-  E6 = pontuação + `<|endoftext|>`, E3 = plurais, E0 = números/siglas/citações.
+  E3 = plurais; E6 = todos os `<|endoftext|>` + ~metade da pontuação (44%) e dos números (49%);
+  E7 = a outra metade da pontuação (45%); E0 = a outra metade dos números (49%), siglas e 55% dos tokens de citação.
+- **Loss por posição (Fig. 1c):** o vanilla é pior em 255 das 256 posições; as duas curvas estabilizam após ~30
+  tokens, com diferença quase constante (0,36 nas posições 20–30; 0,38 nas 200–256).
 - **Extrapolação do RoPE:** loss 4,254 (256) → 4,416 (512) → 4,697 (1024); BPB 1,227 → 1,273 → 1,354. A loss por
   posição começa a subir por volta da posição 290 (não exatamente em 256).
 - **Diagnóstico do vanilla:** linhas do `pos_emb` com norma ~12,9 (inicialização N(0,1) dá ~16) e cosseno ~0,01 entre
@@ -126,6 +129,10 @@ Formas: entrada `(b, T)` de ids → embeddings `(b, T, 256)` → blocos mantêm 
    - `P_e` = probabilidade média que o roteador dá a `e` (**diferenciável**);
    - o gradiente empurra para baixo a probabilidade dos especialistas que estão recebendo muitos tokens.
    - Mínimo = 1 quando a carga é uniforme (f = P = 1/8). Entra na loss total com coeficiente 0,01.
+   - A `L_aux` de cada camada é **somada nas 4 camadas** antes de multiplicar por 0,01 (o artigo diz isso).
+5. **Roteador em fp16:** sob autocast, a matmul `x · W_r` roda em fp16 e só o softmax vai para fp32. O Switch
+   Transformer recomenda o roteador inteiro em fp32 ("selective precision"). Aqui não houve instabilidade nos logs
+   (loss e escala do GradScaler normais); se perguntarem, é um desvio consciente e de baixo risco nesta escala.
 - **Sem a loss de balanceamento** (pergunta típica): o roteador tende ao **colapso** — os especialistas
   que começam um pouco melhores recebem mais tokens, aprendem mais, ficam ainda melhores e recebem ainda mais
   (realimentação positiva). Outros ficam ociosos: capacidade desperdiçada.
@@ -143,6 +150,9 @@ Formas: entrada `(b, T)` de ids → embeddings `(b, T, 256)` → blocos mantêm 
 
 - Cada par de coordenadas (i, i+32) de Q e K é girado pelo ângulo `m · θ_i`, com `θ_i = 10000^(−2i/64)`:
   coordenadas iniciais giram rápido (posição fina), finais giram devagar (posição grossa).
+- **Diferença para o RoFormer:** o artigo original gira pares adjacentes (2i, 2i+1); aqui, como no Llama e no
+  material bônus do livro ("rotate_half"), os pares são (i, i+32). É só uma permutação fixa das coordenadas de
+  Q e K, que `W_query` e `W_key` absorvem no treino: o modelo resultante é equivalente.
 - Rotação preserva a norma; e como girar q por `m·θ` e k por `n·θ` dá um produto escalar que só depende de
   `(m − n)·θ`, **a atenção passa a depender da distância relativa** (teste `test_rope_depende_so_da_distancia`).
 - **Por que em Q e K, mas não em V?** A posição só precisa influenciar **quanto** um token presta atenção no outro,
@@ -168,6 +178,11 @@ Formas: entrada `(b, T)` de ids → embeddings `(b, T, 256)` → blocos mantêm 
   Menos cache = mais sequências/contexto cabendo na GPU e menos leitura de memória por token gerado.
 - **Por que quase não muda o treino?** No treino não há cache; a atenção é pequena perto do FFN e da camada de saída
   (16.000 × 256), e o `repeat_interleave` recria K/V do tamanho cheio antes do SDPA. O custo cai pouco.
+- **Memória de pico (pode ser perguntado):** MQA 2,22 GiB, contra 2,47 do vanilla e 2,46 do GQA
+  (`logs/<run>/summary.json`). A economia de K/V antes do `repeat_interleave` é de poucos MiB (no MQA, K e V de um
+  micro-lote têm 32·256·64·2 B = 1 MiB cada por camada, contra 4 MiB no vanilla), então não explica os ~250 MiB.
+  **Não investiguei a causa**; a hipótese é o torch.compile organizar os buffers de outra forma. Resposta honesta:
+  é um número medido e não explicado, e não sustenta nenhuma conclusão do artigo.
 - **Pergunta típica:** "MQA e GQA, qual a diferença?" MQA é o extremo (1 cabeça de K/V); GQA é o meio-termo
   entre MQA (cache mínimo, mais perda) e MHA (cache máximo). Llama 2 70B, Llama 3 e Mistral usam GQA.
 
@@ -194,9 +209,9 @@ Formas: entrada `(b, T)` de ids → embeddings `(b, T, 256)` → blocos mantêm 
 | Etapa | tokens/s | memória | Por que |
 |---|---|---|---|
 | fp32 (livro) | 8.045 | 3,47 GiB | referência |
-| + fp16/GradScaler | 29.755 (3,7×) | 2,99 GiB (−14%) | matmuls em tensor cores; a memória cai pouco porque pesos, gradientes e estados do AdamW seguem em fp32 (só as ativações encolhem) |
+| + fp16/GradScaler | 29.755 (3,7×) | 2,99 GiB (−14%) | matmuls em tensor cores; a memória cai pouco porque o pico vem das ativações e as maiores seguem em fp32: os logits de um micro-lote (32 × 256 × 16.000) convertidos para fp32 antes da cross-entropy ocupam 500 MiB por cópia. Pesos, gradientes e estados do AdamW somam só 11,4M × 16 B = 174 MiB (~5% do pico) |
 | + SDPA | 38.454 (4,8×) | 2,77 GiB | kernel fundido que não materializa a matriz T×T. No PyTorch para Windows não há o kernel FlashAttention ("No available kernel"); o SDPA usa o kernel exato *memory-efficient* |
-| + AdamW fused | 39.514 (4,9×) | 2,77 GiB | um kernel atualiza todos os parâmetros; ganho de só 2,7% porque, com 11M parâmetros e uma atualização a cada 2 micro-lotes, o otimizador pesa pouco no passo |
+| + AdamW fused | 39.514 (4,9×) | 2,77 GiB | um kernel atualiza todos os parâmetros; ganho de só 2,8% (39.514 / 38.454) porque, com 11M parâmetros e uma atualização a cada 2 micro-lotes, o otimizador pesa pouco no passo |
 | + torch.compile | 76.020 (9,5×) | 2,47 GiB (−11%) | funde as várias operações elementares (GELU, LayerNorm, somas) em poucos kernels Triton; nesta escala o modelo é limitado por overhead/memória, não por FLOPs, então fundir ajuda muito |
 
 - **Por que o compile ajudou tanto aqui?** Com d = 256, cada operação é pequena: o tempo é dominado por lançar

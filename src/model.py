@@ -5,7 +5,7 @@ Configuração (dicionário cfg), chaves do livro:
     vocab_size, context_length, emb_dim, n_heads, n_layers, drop_rate, qkv_bias
 
 Chaves acrescentadas neste trabalho (todas opcionais; o padrão reproduz o livro):
-    attn_impl     "manual" (livro, cap. 3) | "sdpa" (F.scaled_dot_product_attention / FlashAttention)
+    attn_impl     "manual" (livro, cap. 3) | "sdpa" (F.scaled_dot_product_attention: FlashAttention ou memory-efficient)
     n_kv_heads    cabeças de K/V (Grouped-Query Attention, Ainslie et al., 2023). Padrão = n_heads
                   (atenção multi-head do livro); 1 = Multi-Query Attention.
     pos_emb       "learned" (livro: nn.Embedding de posições) | "rope" (Su et al., 2021)
@@ -87,7 +87,8 @@ class MultiHeadAttention(nn.Module):
             values = values.repeat_interleave(self.group_size, dim=1)
 
         if self.attn_impl == "sdpa":
-            # Mesma conta do ramo "manual", num kernel fundido (FlashAttention quando a GPU suporta).
+            # Mesma conta do ramo "manual", num kernel fundido: FlashAttention quando disponível; no PyTorch para
+            # Windows (sem FlashAttention), o kernel exato memory-efficient, que foi o usado nos treinos.
             context_vec = F.scaled_dot_product_attention(
                 queries, keys, values, attn_mask=None,
                 dropout_p=self.dropout_p if self.training else 0.0, is_causal=True)

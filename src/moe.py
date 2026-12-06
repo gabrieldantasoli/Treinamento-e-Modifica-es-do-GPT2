@@ -33,6 +33,8 @@ class MoEFeedForward(nn.Module):
         b, t, d = x.shape
         x_flat = x.reshape(b * t, d)                                    # (N, d), N = tokens do lote
 
+        # Sob autocast, a matmul do roteador roda em fp16 e só o softmax vai para fp32. O Switch Transformer
+        # recomenda o roteador inteiro em fp32; aqui, com d=256 e 8 especialistas, os logs não mostram instabilidade.
         router_logits = self.router(x_flat)                             # (N, E)
         probs = torch.softmax(router_logits.float(), dim=-1)            # softmax em fp32 por estabilidade
         topk_probs, topk_idx = probs.topk(self.top_k, dim=-1)           # (N, k)

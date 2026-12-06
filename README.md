@@ -24,7 +24,7 @@ de trabalhos acadêmicos da UFCG (~27M tokens, tokenizador BPE de referência de
 | `src/tabelas_artigo.py` | tabelas LaTeX do artigo (`artigo/tabelas/`) e cópia das figuras (`artigo/figuras/`) |
 | `docs/hipoteses.md` | hipóteses registradas antes dos treinos (ver datas dos commits) |
 | `docs/guia_oral.md` | guia de estudo para a avaliação oral |
-| `artigo/` | artigo SBC (`main.tex`, `refs.bib`, tabelas e figuras geradas) |
+| `artigo/` | artigo SBC (`main.tex`, `refs.bib`, tabelas e figuras geradas, `sbc-template.sty` e `sbc.bst` do modelo); compila com pdflatex + bibtex (ex.: no Overleaf) |
 | `evaluate.py` | BPB de um checkpoint num arquivo de texto |
 | `configs/*.json` | uma configuração por experimento |
 | `logs/<run>/` | logs versionados: `train.csv`, `val.csv`, `experts.csv` (MoE), `summary.json` |
@@ -65,9 +65,15 @@ python src/train.py --config configs/moe_sem_balanceamento.json   # MoE-ativos s
 python src/train.py --config configs/gqa.json                     # Grouped-Query Attention (2 cabeças de K/V)
 python src/train.py --config configs/mqa.json                     # Multi-Query Attention (1 cabeça de K/V)
 python src/train.py --config configs/vanilla_pos_init.json        # diagnóstico post hoc: pos_emb inicializado com dp 0,01
-# sementes extras dos 4 treinos principais (exemplo para o vanilla; idem para moe_ativos, moe_totais e rope)
-python src/train.py --config configs/vanilla.json --set train.seed=124 --run-name vanilla_s124 --no-samples
-python src/train.py --config configs/vanilla.json --set train.seed=125 --run-name vanilla_s125 --no-samples
+# sementes extras dos 4 treinos principais (variância entre sementes)
+python src/train.py --config configs/vanilla.json    --set train.seed=124 --run-name vanilla_s124    --no-samples
+python src/train.py --config configs/vanilla.json    --set train.seed=125 --run-name vanilla_s125    --no-samples
+python src/train.py --config configs/moe_ativos.json --set train.seed=124 --run-name moe_ativos_s124 --no-samples
+python src/train.py --config configs/moe_ativos.json --set train.seed=125 --run-name moe_ativos_s125 --no-samples
+python src/train.py --config configs/moe_totais.json --set train.seed=124 --run-name moe_totais_s124 --no-samples
+python src/train.py --config configs/moe_totais.json --set train.seed=125 --run-name moe_totais_s125 --no-samples
+python src/train.py --config configs/rope.json       --set train.seed=124 --run-name rope_s124       --no-samples
+python src/train.py --config configs/rope.json       --set train.seed=125 --run-name rope_s125       --no-samples
 ```
 
 Todas as extensões em sequência: `bash scripts/rodar_extensoes.sh`.
@@ -86,6 +92,8 @@ Sem GPU, as figuras do artigo podem ser redesenhadas a partir dos CSV/JSON salvo
 
 Se o treino for interrompido, rodar o mesmo comando retoma do último checkpoint (`checkpoints/<run>/last.pt`,
 salvo a cada 250 passos com modelo, otimizador, scheduler, GradScaler, estados aleatórios e posição no data loader).
+Se o treino já terminou, o comando avisa e sai sem alterar logs nem checkpoints; para treinar de novo, use `--fresh`
+(sobrescreve) ou outro `--run-name`.
 
 ## Avaliação (BPB)
 
@@ -148,7 +156,8 @@ menos a do vanilla com a mesma semente (a ordem dos dados depende só da semente
 | RoPE | 4,256 ± 0,002 | −0,364 ± 0,015 | sim |
 
 Benchmark das otimizações (200 passos do vanilla, RTX 2050): 8.045 → 76.020 tokens/s (9,45×) e
-3,47 → 2,47 GiB de memória de pico (`results/bench.csv`). Extrapolação do RoPE (loss): 4,254 com contexto 256,
+3,47 → 2,47 GiB de memória de pico (`results/bench.csv`). O tokens/s é a média dos passos 31 a 200 (exclui a
+compilação e o aquecimento); a memória é o pico alocado pelo PyTorch (`torch.cuda.max_memory_allocated`). Extrapolação do RoPE (loss): 4,254 com contexto 256,
 4,416 com 512 e 4,697 com 1024 (`results/extrapolacao/`).
 
 ### Amostras (3 prompts fixos)
@@ -167,16 +176,24 @@ Cada treino gera, ao fim, 60 tokens para "Nos últimos anos,", "Este trabalho te
 Cada comando imprime o BPB e o SHA-256 do checkpoint e grava o resultado em `results/teste/<run>.json`
 (versionar esses arquivos: são o log do número que vai para o artigo).
 
+Os 16 checkpoints registrados acima, em sequência (cerca de 20 s cada na RTX 2050; Git Bash):
+
 ```bash
-python evaluate.py --checkpoint checkpoints/vanilla/final_model.pt    --texto corpus/test.txt --saida results/teste/vanilla.json
-python evaluate.py --checkpoint checkpoints/moe_ativos/final_model.pt --texto corpus/test.txt --saida results/teste/moe_ativos.json
-python evaluate.py --checkpoint checkpoints/moe_totais/final_model.pt --texto corpus/test.txt --saida results/teste/moe_totais.json
-python evaluate.py --checkpoint checkpoints/rope/final_model.pt       --texto corpus/test.txt --saida results/teste/rope.json
+for r in vanilla moe_ativos moe_totais rope moe_sem_balanceamento gqa mqa vanilla_pos_init \
+         vanilla_s124 vanilla_s125 moe_ativos_s124 moe_ativos_s125 moe_totais_s124 moe_totais_s125 rope_s124 rope_s125; do
+  python evaluate.py --checkpoint checkpoints/$r/final_model.pt --texto corpus/test.txt --saida results/teste/$r.json
+done
 ```
 
-| Modelo | BPB no teste |
+| Modelo (semente 123) | BPB no teste |
 |---|---|
 | Vanilla | _a preencher_ |
 | MoE, mesmos ativos | _a preencher_ |
 | MoE, mesmos totais | _a preencher_ |
 | RoPE | _a preencher_ |
+| MoE ativos sem loss aux. | _a preencher_ |
+| GQA (2 cabeças de K/V) | _a preencher_ |
+| MQA (1 cabeça de K/V) | _a preencher_ |
+| Vanilla, pos. init 0,01 (diagnóstico) | _a preencher_ |
+
+As sementes 124 e 125 entram como média ± desvio dos quatro modelos principais (`results/teste/*_s12?.json`).

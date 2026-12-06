@@ -192,6 +192,11 @@ def main():
     if retomando:
         estado = carregar_checkpoint(ck_path, model, optimizer, scheduler, scaler, device)
         estado["retomadas"] += 1
+        if estado["passo"] >= total:
+            # Treino já concluído: sai sem regravar summary.json, os CSV nem o final_model.pt (cujo hash está no
+            # README). Para treinar de novo, use --fresh ou outro --run-name.
+            print(f"{run} já terminou ({total} passos); nada foi alterado. Use --fresh ou outro --run-name.")
+            return
         print(f"Retomando {run} do passo {estado['passo']} ({estado['tokens']:,} tokens)")
 
     if tcfg.get("compile", False) and is_moe:
