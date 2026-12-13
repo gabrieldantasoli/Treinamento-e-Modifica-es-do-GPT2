@@ -152,25 +152,37 @@ def escrever_md(res):
 def tabela():
     """BPB de validação dos vanilla do estudo (mesmo orçamento de tokens) -> results/vocabulario.{csv,md,png}."""
     runs = [("vanilla", "referência 16k")] + [(f"vocab_{v // 1000}k", f"próprio {v // 1000}k") for v in VOCABS]
-    fert = {}
+    fert, tok_treino = {}, {}
     caminho = os.path.join(ROOT, "results", "tokenizador.json")
     if os.path.exists(caminho):
-        fert = {t["nome"]: t["fertilidade"]["train"] for t in json.load(open(caminho, encoding="utf-8"))["tokenizadores"]}
+        res = json.load(open(caminho, encoding="utf-8"))
+        n_docs = len(ler_documentos(os.path.join(DATA_DIR, "train.txt")))
+        for t in res["tokenizadores"]:
+            fert[t["nome"]] = t["fertilidade"]["train"]
+            tok_treino[t["nome"]] = t["tokens"]["train"] + n_docs   # + um <|endoftext|> por documento
     linhas, curvas = [], {}
+    t_ref = None   # tempo de treino do vanilla: compara também o BPB no mesmo tempo
     for run, nome in runs:
         p = os.path.join(ROOT, "logs", run, "summary.json")
         if not os.path.exists(p):
             continue
         s = json.load(open(p, encoding="utf-8"))
         v = s["val_final"]
+        with open(os.path.join(ROOT, "logs", run, "train.csv"), encoding="utf-8") as f:
+            tempo = {int(r["passo"]): float(r["tempo_treino_s"]) for r in csv.DictReader(f)}
+        with open(os.path.join(ROOT, "logs", run, "val.csv"), encoding="utf-8") as f:
+            val = [(int(r["passo"]), int(r["tokens"]), float(r["val_bpb"])) for r in csv.DictReader(f)]
+        t_ref = t_ref or s["tempo_treino_s"]
+        no_tempo = [b for passo, _, b in val if passo > 0 and tempo.get(passo, float("inf")) <= t_ref + 1.0]
         linhas.append({"run": run, "tokenizador": nome, "vocab": s["config"]["model"]["vocab_size"],
                        "fertilidade_treino": fert.get(nome), "params_totais": s["params"]["total"],
                        "params_sem_embeddings": s["params"]["total_sem_embeddings"], "tokens_treino": s["tokens_treino"],
+                       "epocas_de_texto": round(s["tokens_treino"] / tok_treino[nome], 3) if nome in tok_treino else None,
                        "tokens_por_s": round(s["tokens_por_s_medio"]), "mem_pico_mb": s["mem_pico_mb"],
-                       "tempo_parede_min": round(s["tempo_parede_s"] / 60, 1),
-                       "val_loss": v["val_loss"], "val_bpb": v["val_bpb"]})
-        with open(os.path.join(ROOT, "logs", run, "val.csv"), encoding="utf-8") as f:
-            curvas[nome] = [(int(r["tokens"]), float(r["val_bpb"])) for r in csv.DictReader(f)]
+                       "tempo_treino_s": s["tempo_treino_s"], "tempo_parede_min": round(s["tempo_parede_s"] / 60, 1),
+                       "val_loss": float(v["val_loss"]), "val_bpb": float(v["val_bpb"]),
+                       "val_bpb_no_tempo_do_vanilla": no_tempo[-1] if no_tempo else None})
+        curvas[nome] = [(tok, b) for _, tok, b in val]
     if not linhas:
         print("nenhum treino do estudo encontrado em logs/")
         return
@@ -181,13 +193,21 @@ def tabela():
     md = ["# Estudo do tamanho do vocabulário", "",
           "Gerado por `python src/tokenizador.py --tabela`. Vanilla com o mesmo orçamento (1.675 passos × 64 × 256 = "
           "27,4M tokens), semente 123; a loss por token não é comparável entre vocabulários, o BPB é.", "",
-          "| Tokenizador | Fertilidade | Parâmetros (totais / sem embeddings) | tokens/s | Memória (GiB) | Tempo de parede | BPB de validação |",
-          "|---|---|---|---|---|---|---|"]
+          "| Tokenizador | Fertilidade | Parâmetros (totais / sem embeddings) | Épocas de texto | tokens/s | Memória (GiB) "
+          "| Tempo de parede | BPB de validação | BPB no tempo de treino do vanilla |",
+          "|---|---|---|---|---|---|---|---|---|"]
     for r in linhas:
         md.append(f"| {r['tokenizador']} | {br(r['fertilidade_treino'], 3) if r['fertilidade_treino'] else '—'} "
                   f"| {br(r['params_totais'] / 1e6, 2)}M / {br(r['params_sem_embeddings'] / 1e6, 2)}M "
+                  f"| {br(r['epocas_de_texto'], 2) if r['epocas_de_texto'] else '—'} "
                   f"| {br(r['tokens_por_s'], 0)} | {br(r['mem_pico_mb'] / 1024, 2)} | {br(r['tempo_parede_min'], 1)} min "
-                  f"| {br(r['val_bpb'], 3)} |")
+                  f"| {br(r['val_bpb'], 3)} | {br(r['val_bpb_no_tempo_do_vanilla'], 3)} |")
+    md += ["", f"Épocas de texto: tokens de treino / tokens de uma época com aquele tokenizador (o mesmo orçamento de tokens "
+           "cobre mais texto com vocabulário maior). BPB no tempo do vanilla: última validação feita até "
+           f"{br(t_ref, 0)} s de treino (o tempo de treino do vanilla). O 32k usa micro-lote de 16 (a GPU de 4 GB não comporta "
+           "32 com logits de 32 mil classes), o que também reduz o tokens/s. Uma semente; o desvio do BPB do vanilla entre "
+           "as sementes 123–125 é 0,004. A contagem de bytes do BPB (`bytes_por_token`) erra menos de 0,05% nos três "
+           "vocabulários (byte solto contado como caractere de substituição), o que muda o BPB em menos de 0,001."]
     with open(os.path.join(ROOT, "results", "vocabulario.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(md) + "\n")
     import matplotlib

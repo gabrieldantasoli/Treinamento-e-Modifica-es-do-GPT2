@@ -1,0 +1,369 @@
+{
+  "palavras": {
+    "train": 19992559,
+    "val": 1146783
+  },
+  "tokenizadores": [
+    {
+      "nome": "referência 16k",
+      "vocab": 16000,
+      "tokens": {
+        "train": 27430769,
+        "val": 1574990
+      },
+      "fertilidade": {
+        "train": 1.372,
+        "val": 1.3734
+      }
+    },
+    {
+      "nome": "próprio 8k",
+      "vocab": 8000,
+      "tokens": {
+        "train": 30217922,
+        "val": 1734026
+      },
+      "fertilidade": {
+        "train": 1.5115,
+        "val": 1.5121
+      },
+      "vocab_em_comum_com_referencia": 0.5
+    },
+    {
+      "nome": "próprio 16k",
+      "vocab": 16000,
+      "tokens": {
+        "train": 27430769,
+        "val": 1574990
+      },
+      "fertilidade": {
+        "train": 1.372,
+        "val": 1.3734
+      },
+      "vocab_em_comum_com_referencia": 1.0
+    },
+    {
+      "nome": "próprio 32k",
+      "vocab": 32000,
+      "tokens": {
+        "train": 25784268,
+        "val": 1481818
+      },
+      "fertilidade": {
+        "train": 1.2897,
+        "val": 1.2922
+      },
+      "vocab_em_comum_com_referencia": 1.0
+    },
+    {
+      "nome": "gpt2 (tiktoken)",
+      "vocab": 50257,
+      "tokens": {
+        "train": 48476254,
+        "val": 2785704
+      },
+      "fertilidade": {
+        "train": 2.4247,
+        "val": 2.4291
+      }
+    }
+  ],
+  "exemplos": {
+    "ação": {
+      "grupo": "acentos",
+      "referência 16k": [
+        "␣ação"
+      ],
+      "próprio 8k": [
+        "␣ação"
+      ],
+      "próprio 16k": [
+        "␣ação"
+      ],
+      "próprio 32k": [
+        "␣ação"
+      ],
+      "gpt2 (tiktoken)": [
+        "␣a",
+        "ç",
+        "ão"
+      ]
+    },
+    "informação": {
+      "grupo": "acentos",
+      "referência 16k": [
+        "␣informação"
+      ],
+      "próprio 8k": [
+        "␣informação"
+      ],
+      "próprio 16k": [
+        "␣informação"
+      ],
+      "próprio 32k": [
+        "␣informação"
+      ],
+      "gpt2 (tiktoken)": [
+        "␣inform",
+        "a",
+        "ç",
+        "ão"
+      ]
+    },
+    "análise": {
+      "grupo": "acentos",
+      "referência 16k": [
+        "␣análise"
+      ],
+      "próprio 8k": [
+        "␣análise"
+      ],
+      "próprio 16k": [
+        "␣análise"
+      ],
+      "próprio 32k": [
+        "␣análise"
+      ],
+      "gpt2 (tiktoken)": [
+        "␣an",
+        "á",
+        "l",
+        "ise"
+      ]
+    },
+    "científico": {
+      "grupo": "acentos",
+      "referência 16k": [
+        "␣científico"
+      ],
+      "próprio 8k": [
+        "␣científico"
+      ],
+      "próprio 16k": [
+        "␣científico"
+      ],
+      "próprio 32k": [
+        "␣científico"
+      ],
+      "gpt2 (tiktoken)": [
+        "␣c",
+        "ient",
+        "í",
+        "f",
+        "ico"
+      ]
+    },
+    "dá-lo": {
+      "grupo": "clíticos",
+      "referência 16k": [
+        "␣dá",
+        "-",
+        "lo"
+      ],
+      "próprio 8k": [
+        "␣dá",
+        "-",
+        "lo"
+      ],
+      "próprio 16k": [
+        "␣dá",
+        "-",
+        "lo"
+      ],
+      "próprio 32k": [
+        "␣dá",
+        "-",
+        "lo"
+      ],
+      "gpt2 (tiktoken)": [
+        "␣d",
+        "á",
+        "-",
+        "lo"
+      ]
+    },
+    "fazê-lo": {
+      "grupo": "clíticos",
+      "referência 16k": [
+        "␣faz",
+        "ê",
+        "-",
+        "lo"
+      ],
+      "próprio 8k": [
+        "␣faz",
+        "ê",
+        "-",
+        "lo"
+      ],
+      "próprio 16k": [
+        "␣faz",
+        "ê",
+        "-",
+        "lo"
+      ],
+      "próprio 32k": [
+        "␣fazê",
+        "-",
+        "lo"
+      ],
+      "gpt2 (tiktoken)": [
+        "␣f",
+        "az",
+        "ê",
+        "-",
+        "lo"
+      ]
+    },
+    "utilizá-la": {
+      "grupo": "clíticos",
+      "referência 16k": [
+        "␣utilizá",
+        "-",
+        "la"
+      ],
+      "próprio 8k": [
+        "␣utiliz",
+        "á",
+        "-",
+        "la"
+      ],
+      "próprio 16k": [
+        "␣utilizá",
+        "-",
+        "la"
+      ],
+      "próprio 32k": [
+        "␣utilizá",
+        "-",
+        "la"
+      ],
+      "gpt2 (tiktoken)": [
+        "␣util",
+        "iz",
+        "á",
+        "-",
+        "la"
+      ]
+    },
+    "encontram-se": {
+      "grupo": "clíticos",
+      "referência 16k": [
+        "␣encontram",
+        "-",
+        "se"
+      ],
+      "próprio 8k": [
+        "␣encontram",
+        "-",
+        "se"
+      ],
+      "próprio 16k": [
+        "␣encontram",
+        "-",
+        "se"
+      ],
+      "próprio 32k": [
+        "␣encontram",
+        "-",
+        "se"
+      ],
+      "gpt2 (tiktoken)": [
+        "␣enc",
+        "ont",
+        "ram",
+        "-",
+        "se"
+      ]
+    },
+    "analisar": {
+      "grupo": "conjugações",
+      "referência 16k": [
+        "␣analisar"
+      ],
+      "próprio 8k": [
+        "␣analisar"
+      ],
+      "próprio 16k": [
+        "␣analisar"
+      ],
+      "próprio 32k": [
+        "␣analisar"
+      ],
+      "gpt2 (tiktoken)": [
+        "␣anal",
+        "is",
+        "ar"
+      ]
+    },
+    "analisamos": {
+      "grupo": "conjugações",
+      "referência 16k": [
+        "␣analisamos"
+      ],
+      "próprio 8k": [
+        "␣analis",
+        "amos"
+      ],
+      "próprio 16k": [
+        "␣analisamos"
+      ],
+      "próprio 32k": [
+        "␣analisamos"
+      ],
+      "gpt2 (tiktoken)": [
+        "␣anal",
+        "is",
+        "am",
+        "os"
+      ]
+    },
+    "analisaram": {
+      "grupo": "conjugações",
+      "referência 16k": [
+        "␣analis",
+        "aram"
+      ],
+      "próprio 8k": [
+        "␣analis",
+        "aram"
+      ],
+      "próprio 16k": [
+        "␣analis",
+        "aram"
+      ],
+      "próprio 32k": [
+        "␣analisaram"
+      ],
+      "gpt2 (tiktoken)": [
+        "␣anal",
+        "is",
+        "aram"
+      ]
+    },
+    "analisaria": {
+      "grupo": "conjugações",
+      "referência 16k": [
+        "␣analis",
+        "aria"
+      ],
+      "próprio 8k": [
+        "␣analis",
+        "aria"
+      ],
+      "próprio 16k": [
+        "␣analis",
+        "aria"
+      ],
+      "próprio 32k": [
+        "␣analis",
+        "aria"
+      ],
+      "gpt2 (tiktoken)": [
+        "␣anal",
+        "is",
+        "aria"
+      ]
+    }
+  }
+}

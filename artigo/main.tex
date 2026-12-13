@@ -93,8 +93,9 @@ consultas.
 
 \textbf{Dados.} Usamos as introduções de 23.026 trabalhos acadêmicos de 11 centros da UFCG, divididas com estratificação
 por centro em treino (20.722 documentos, 27,4M tokens), validação (1.152 documentos, 1,58M tokens) e teste.
-Todos os modelos usam o tokenizador BPE de referência fornecido com o corpus (nível de byte, 16.000 tokens, treinado
-só no treino). Cada documento termina com \texttt{<|endoftext|>}.
+Os modelos usam o BPE de referência (nível de byte, 16.000 tokens, treinado só no treino), como pede a trilha; o
+nosso, treinado igual, saiu idêntico (mesmos tokens, ids e \textit{merges}). Cada documento termina com
+\texttt{<|endoftext|>}.
 
 \textbf{Modelo base e treino.} O modelo base (vanilla) é o GPT-2 de \cite{raschka2024build} reduzido: 4 camadas,
 4 cabeças, $d=256$, contexto de 256 tokens, FFN com dimensão oculta 1.024, \textit{dropout} 0,1, embedding posicional
@@ -144,7 +145,8 @@ Registramos as seguintes hipóteses antes de conhecer qualquer resultado:
 Antes das extensões, registramos:
 \textbf{H7} --- GQA e MQA ficam iguais ou pouco piores que o vanilla, sem ganho de \textit{throughput} no treino; o
 ganho está no cache de K/V. Na mesma ocasião, fixamos o critério: uma diferença só é tratada como real se tiver o
-mesmo sinal nas três sementes e for maior que o desvio entre sementes.
+mesmo sinal nas três sementes e for maior que o desvio entre sementes. Antes do estudo de vocabulário, registramos
+\textbf{H8} --- o gpt2 do tiktoken fragmenta mais o português, e o BPB varia menos de 0,03 entre 8k, 16k e 32k.
 
 %% =====================================================================
 \section{Resultados}\label{sec:resultados}
@@ -158,7 +160,7 @@ com 11M parâmetros e uma atualização a cada dois micro-lotes, o otimizador pe
 \texttt{torch.compile} quase dobra o \textit{throughput} e poupa mais 11\% de memória: com $d=256$, o custo está em
 lançar \textit{kernels} pequenos e ler memória, e fundir operações elimina lançamentos e intermediários. No total, o
 treino ficou 9,45$\times$ mais rápido; uma época do vanilla leva 6,0 min de treino e 8,6 min de parede, com
-compilação, validações e \textit{checkpoints}.
+compilação e validações.
 
 \begin{table}[ht]
 \centering\footnotesize
@@ -251,6 +253,11 @@ essas diferenças (1,8 e 2,6 desvios do vanilla entre sementes) são sugestivas,
 critério, e parte delas pode vir dos parâmetros a menos. O \textit{throughput} de treino não muda, pois a atenção
 custa pouco perto do FFN e da camada de saída. O ganho está na geração: o cache de K/V por sequência de 256 tokens em fp16 cai de 1~MiB para 512~KiB (GQA) e 256~KiB (MQA).
 
+\textbf{Tokenizador e vocabulário.} A fertilidade (tokens por palavra) é 1,51, 1,37 e 1,29 com os BPEs de 8k, 16k e
+32k, e 2,43 com o gpt2 do tiktoken, que parte acentos (\textit{an$\cdot$á$\cdot$l$\cdot$ise}). Com o mesmo orçamento, o BPB é 1,374,
+1,333 e 1,306, nessa ordem em todas as validações (uma semente; desvio do BPB entre sementes: 0,004), mas o 32k cobre mais
+texto (1,06 época), tem 19,6M parâmetros e, 2$\times$ mais lento, perde no mesmo tempo (1,453).
+
 \textbf{Amostras.} Para três prompts fixos, cada modelo gera 60 tokens por decodificação gulosa e por amostragem
 (temperatura 0,8, top-$k$ 50 \cite{fan2018hierarchical}, top-$p$ 0,95 \cite{holtzman2020curious}). Na gulosa, todos
 acabam repetindo trechos, mas o RoPE forma uma frase completa antes: ``Este trabalho tem como objetivo geral
@@ -263,7 +270,7 @@ amostras imitam a estrutura das introduções, com fluência local e sem coerên
 \textbf{Hipóteses.} H1 acerta a direção, mas o ganho (0,107) superou os centésimos previstos. H2 e H4 se
 confirmam; H1 e H2 também passam pelo critério das três sementes. H3 vale após um transiente de cerca de 200 passos. H5 também
 acerta só a direção: o RoPE ganhou 0,36 nat, não ``ligeiramente'', em parte pela inicialização do vanilla, e piorou
-além de 256. H6 e H7 se confirmam, com uma semente.
+além de 256. H6 e H7 se confirmam, com uma semente; H8, só na fertilidade.
 
 \textbf{O que o MoE ganha.} Depende do que se mantém fixo. Com o mesmo custo por token, o MoE tem 4$\times$ mais
 parâmetros no FFN, e o roteamento por tipo de token dá a cada especialista uma parte do vocabulário; a separação entre
@@ -293,9 +300,7 @@ o mesmo custo por token (0,107 $\pm$ 0,014 nat a menos nas três sementes, ao pr
 com o mesmo total, fica pior e mais lento. Os especialistas se dividem por tipo de token, e não por área, e o
 roteamento colapsa em parte sem a loss de balanceamento. A mudança de maior efeito foi o RoPE ($-$0,36 nat, sem
 custo), e numa semente 0,14 desse ganho se obtém só corrigindo a inicialização do embedding posicional. GQA e MQA
-trocam pouca loss por um cache de K/V menor (uma semente). Ficam como próximos passos um orçamento maior de tokens,
-\textit{kernels} agrupados para o MoE e uma comparação entre posição absoluta e relativa a partir do vanilla
-corrigido.
+trocam pouca loss por um cache de K/V menor (uma semente).
 
 \bibliographystyle{sbc}
 \bibliography{refs}

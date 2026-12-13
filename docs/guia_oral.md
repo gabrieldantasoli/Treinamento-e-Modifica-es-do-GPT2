@@ -73,6 +73,40 @@ Este guia segue o código arquivo por arquivo e termina com as perguntas típica
 - **Contas:** 27.451.491 tokens de treino → 107.232 janelas → 1.675 lotes de 64 (sobra descartada:
   `drop_last=True`). 1.675 × 64 × 256 = 27.443.200 tokens por época.
 
+## 2b. Tokenizador próprio e estudo de vocabulário (`src/tokenizador.py`; extensão, H8)
+
+- **Como o BPE treina:** começa com os 256 bytes (o alfabeto do ByteLevel) e repete: conta os pares de tokens
+  vizinhos mais frequentes no treino e funde o par mais frequente num token novo (um *merge*), até o vocabulário
+  chegar ao tamanho pedido. 16.000 = 1 especial (`<|endoftext|>`) + 256 bytes + 15.743 merges.
+  A pré-tokenização ByteLevel do GPT-2 separa palavras, números e pontuação antes (um merge nunca atravessa
+  um espaço), e o espaço fica grudado no início da palavra seguinte (`␣análise`).
+- **O nosso BPE de 16k saiu idêntico ao de referência**: mesmos tokens, mesmos ids e os mesmos 15.743 merges
+  na mesma ordem (o `tokenizer.json` é igual byte a byte). Motivo: mesmo algoritmo, mesma biblioteca e mesmo
+  texto; o BPE é determinístico. Por isso o vanilla já é o ponto de 16k do estudo e o treino `vocab_16k` não foi feito.
+- **Os vocabulários são aninhados:** o de 8k é exatamente o começo do de 16k (os primeiros 8.000 ids) e o de 32k
+  contém o de 16k inteiro com os mesmos ids. Os merges são aprendidos em ordem de frequência; pedir mais tokens
+  só continua a lista.
+- **Fertilidade (tokens por palavra no treino):** 8k = 1,51; 16k = 1,37; 32k = 1,29; gpt2 do tiktoken = 2,43.
+  O gpt2 foi treinado em inglês: parte acentos e sufixos (`␣an · á · l · ise`, `␣inform · a · ç · ão`), enquanto
+  o nosso mantém `␣análise` e `␣informação` inteiros. Clíticos: todos separam o hífen (`␣dá · - · lo`);
+  conjugações: `␣analisamos` é 1 token no 16k e `␣analis · amos` no 8k. Tabela completa em `results/tokenizador.md`.
+- **Por que BPB e não loss para comparar vocabulários:** a loss é por token, e com 8k cada token carrega menos
+  texto (mais tokens por palavra), então a loss por token cai sem o modelo ser melhor. O BPB divide pelo
+  número de bytes do texto, que é o mesmo para todos.
+- **Mesmo orçamento:** 1.675 passos × 64 × 256 = 27,4M tokens para todos (`max_steps` fixo). Com 8k isso cobre
+  91% do texto do treino (30,2M tokens na época); com 32k, 1,06 época (25,8M tokens na época).
+- **Resultado (H8c refutada):** BPB de validação 1,374 (8k), 1,333 (16k = vanilla) e 1,306 (32k), mesma ordem em
+  todas as validações. Diferenças de 7 a 10 vezes o desvio do BPB do vanilla entre sementes (0,004), mas uma semente
+  por vocabulário. Por que o maior ganha: com o mesmo nº de tokens ele vê mais texto (0,91 / 1,00 / 1,06 época) e tem
+  mais parâmetros nos embeddings (7,3M / 11,4M / 19,6M totais; os mesmos 3,16M fora dos embeddings). Por que isso
+  não é "ganho de graça": no mesmo tempo de treino do vanilla (362 s) o 32k estava em 1,453; a saída de 32 mil classes
+  e o micro-lote de 16 (para caber nos 4 GB) o deixam 2× mais lento (38 mil contra 76 mil tokens/s).
+- **Pergunta provável:** "por que a loss do 8k (4,33) é menor que a do vanilla (4,62) se o BPB é pior?" → com 8k
+  cada token é um pedaço menor e mais previsível de texto; a loss por token cai, mas o modelo precisa de mais tokens
+  para o mesmo texto. Por byte, ele é pior.
+- **Segmentar uma palavra ao vivo:** `python src/tokenizador.py --segmentar "dá-lo" "análise"` (mostra a
+  referência, os três próprios e o gpt2).
+
 ## 3. O modelo (`src/model.py`)
 
 Formas: entrada `(b, T)` de ids → embeddings `(b, T, 256)` → blocos mantêm `(b, T, 256)` → logits `(b, T, 16000)`.
@@ -237,8 +271,8 @@ Formas: entrada `(b, T)` de ids → embeddings `(b, T, 256)` → blocos mantêm 
 6. Por que o torch.compile ajudou (ou não) nessa escala? (seção 7)
 7. Diferença entre comparar o MoE por parâmetros ativos e por totais? (seção 4)
 8. Por que `unscale_` antes do clipping? Por que dividir a loss pelo nº de micro-lotes?
-9. Como o tokenizador segmenta uma palavra escolhida na hora? → rode:
-   `python -c "import sys; sys.path.insert(0,'src'); from data import *; t=TokenizadorUFCG(); ids=t.encode(' dá-lo'); print([t.decode([i]) for i in ids])"`
+9. Como o tokenizador segmenta uma palavra escolhida na hora? → rode
+   `python src/tokenizador.py --segmentar "dá-lo"` (referência, BPEs próprios de 8k/16k/32k e gpt2; seção 2b).
 10. O que é salvo no checkpoint e como a retomada sabe de onde continuar?
 11. O que o GQA economiza e por que isso não aparece no tokens/s do treino? (seção 5b)
 12. Por que rodar três sementes? O que significa "a diferença tem o mesmo sinal nas três sementes"?

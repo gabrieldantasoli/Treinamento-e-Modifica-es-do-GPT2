@@ -87,3 +87,16 @@ fragmenta mais o português (fertilidade acima de 1,8), sobretudo palavras com a
 tokens, o BPB de validação muda pouco entre 8k, 16k e 32k (diferenças menores que 0,03), sem vantagem clara do
 maior vocabulário: com 32k cada token cobre mais texto, mas os tokens a mais são raros e recebem poucos exemplos
 num modelo de d = 256. Uma semente: diferenças pequenas não serão tratadas como conclusivas.
+
+**Resultado da H8 (13/12/2026, ~17h10).** (a) **Confirmada, e mais forte que o previsto:** o BPE próprio de 16k saiu
+idêntico ao de referência (mesmos tokens, ids e merges; o `tokenizer.json` é igual byte a byte). Por isso o vanilla já
+é o ponto de 16k e o treino `vocab_16k` não foi feito. Os vocabulários são aninhados: o de 8k é o começo do de 16k, e o
+de 32k contém o de 16k. (b) **Confirmada:** fertilidade de 2,43 tokens por palavra com o gpt2 do tiktoken, contra 1,37
+com o nosso de 16k (1,51 com 8k; 1,29 com 32k); o gpt2 parte palavras acentuadas (`␣an · á · l · ise`).
+(c) **Refutada:** com o mesmo orçamento de tokens, o BPB de validação cai com o vocabulário: 1,374 (8k), 1,333 (16k) e
+1,306 (32k), com a mesma ordem em todas as validações. As diferenças para o 16k (+0,041 e −0,027) valem 10 e 7 vezes o
+desvio do BPB do vanilla entre sementes (0,004), mas cada vocabulário rodou com uma semente. Parte do efeito vem de o
+mesmo número de tokens cobrir mais texto com vocabulário maior (0,91, 1,00 e 1,06 época) e de os embeddings crescerem
+(7,3M, 11,4M e 19,6M parâmetros, com os mesmos 3,16M fora dos embeddings). No mesmo tempo de treino do vanilla (362 s),
+o 32k ainda estava em 1,453: a camada de saída de 32 mil classes e o micro-lote de 16 (exigido pela GPU de 4 GB) o
+deixam 2× mais lento. Números em `results/tokenizador.md` e `results/vocabulario.md`.

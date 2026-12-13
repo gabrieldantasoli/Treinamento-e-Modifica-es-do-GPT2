@@ -22,8 +22,11 @@ de trabalhos acadêmicos da UFCG (~27M tokens, tokenizador BPE de referência de
 | `src/graficos.py` | curvas, tabela de resultados, variação entre sementes e `results/amostras.md` |
 | `src/diagnostico_pos_emb.py` | diagnóstico post hoc do embedding posicional (normas e cossenos) |
 | `src/tabelas_artigo.py` | tabelas LaTeX do artigo (`artigo/tabelas/`) e cópia das figuras (`artigo/figuras/`) |
-| `docs/hipoteses.md` | hipóteses registradas antes dos treinos (ver datas dos commits) |
+| `src/tokenizador.py` | BPEs próprios (8k, 16k, 32k) treinados só no `train.txt`; fertilidade e segmentação contra a referência e o gpt2 do tiktoken; tabela do estudo de vocabulário |
+| `tokenizador/bpe_*k/` | os três BPEs próprios (`tokenizer.json`); o de 16k é idêntico ao de referência |
+| `docs/hipoteses.md` | hipóteses registradas antes dos resultados (ver datas dos commits) |
 | `docs/guia_oral.md` | guia de estudo para a avaliação oral |
+| `apresentacao/` | apresentação de 10 min: `apresentacao.html` (autônomo; setas avançam, N mostra as notas, F tela cheia) e `apresentacao.pdf` |
 | `artigo/` | artigo SBC (`main.tex`, `refs.bib`, tabelas e figuras geradas, `sbc-template.sty` e `sbc.bst` do modelo); compila com pdflatex + bibtex (ex.: no Overleaf) |
 | `evaluate.py` | BPB de um checkpoint num arquivo de texto |
 | `configs/*.json` | uma configuração por experimento |
@@ -78,6 +81,19 @@ python src/train.py --config configs/rope.json       --set train.seed=125 --run-
 
 Todas as extensões em sequência: `bash scripts/rodar_extensoes.sh`.
 
+Estudo de tokenizador e vocabulário (extensão, H8), tudo em sequência com `bash scripts/rodar_vocabulario.sh`:
+
+```bash
+python src/tokenizador.py --treinar 8000 16000 32000 --analisar   # BPEs só no train.txt; fertilidade e segmentação
+python src/train.py --config configs/vocab_8k.json                # vanilla com o BPE próprio de 8k (mesmo orçamento)
+python src/train.py --config configs/vocab_32k.json               # vanilla com o BPE próprio de 32k
+python src/tokenizador.py --tabela                                # BPB dos três vocabulários -> results/vocabulario.*
+python src/tokenizador.py --segmentar "dá-lo" "análise"           # segmentação de qualquer palavra
+```
+
+O BPE próprio de 16k sai idêntico ao de referência (mesmo `tokenizer.json`, byte a byte), então o vanilla já é o
+ponto de 16k do estudo.
+
 ### Análises, tabelas e figuras (depois dos treinos; só leem logs e checkpoints)
 
 ```bash
@@ -103,7 +119,7 @@ python evaluate.py --checkpoint checkpoints/vanilla/final_model.pt --texto corpu
 
 ## Checkpoints finais (SHA-256)
 
-Os pesos ficam fora do git (45–71 MB cada; distribuídos à parte, por exemplo como anexo de uma *release*).
+Os pesos ficam fora do git (29–78 MB cada; distribuídos à parte, por exemplo como anexo de uma *release*).
 Cada `final_model.pt` guarda `{"model", "config", "run", "passo"}`; o hash também está em `logs/<run>/summary.json`.
 Conferir: `sha256sum checkpoints/<run>/final_model.pt`.
 
@@ -125,6 +141,16 @@ Conferir: `sha256sum checkpoints/<run>/final_model.pt`.
 | MoE-totais, semente 125 (variância) | `checkpoints/moe_totais_s125/final_model.pt` | `083dc7a9d07e7d0ac2d4c5908a3f4865fef5b3a48cc31c516d4ca91da7f74269` |
 | RoPE, semente 124 (variância) | `checkpoints/rope_s124/final_model.pt` | `6e508aed8dd4f4d6629067bb5f02908029ef84bad032e08bbfa3530a6be55829` |
 | RoPE, semente 125 (variância) | `checkpoints/rope_s125/final_model.pt` | `f0a1bc2550e2fa324725124aba95bf0a73461fd1d094310f97bd51de5694f669` |
+| Vanilla com BPE próprio de 8k (vocabulário) | `checkpoints/vocab_8k/final_model.pt` | `40d3f5780997d8889e23a1c3670305b9c7d90f35440fa4061552ca406597bd52` |
+| Vanilla com BPE próprio de 32k (vocabulário) | `checkpoints/vocab_32k/final_model.pt` | `7a481aff4e485dbf711e88fd0374d1231295c7bae9f84ecb9d2d9928e582e13d` |
+
+Na release, cada arquivo se chama `<run>.pt` (mesmos bytes, mesmo hash; a lista também está em `SHA256SUMS.txt`).
+Para usar, coloque cada um no lugar esperado pelos comandos (Git Bash, na pasta com os `.pt` baixados):
+
+```bash
+for f in *.pt; do r=${f%.pt}; mkdir -p checkpoints/$r && mv "$f" checkpoints/$r/final_model.pt; done
+sha256sum checkpoints/*/final_model.pt   # deve bater com a tabela acima
+```
 
 ## Resultados
 
@@ -160,6 +186,34 @@ Benchmark das otimizações (200 passos do vanilla, RTX 2050): 8.045 → 76.020 
 compilação e o aquecimento); a memória é o pico alocado pelo PyTorch (`torch.cuda.max_memory_allocated`). Extrapolação do RoPE (loss): 4,254 com contexto 256,
 4,416 com 512 e 4,697 com 1024 (`results/extrapolacao/`).
 
+### Tokenizador e vocabulário (extensão, H8)
+
+BPEs próprios em nível de byte treinados só no `train.txt` (`src/tokenizador.py`). O de 16k saiu **idêntico** ao de
+referência (mesmos tokens, ids e merges); os vocabulários são aninhados (o de 8k é o começo do de 16k, e o de 32k
+contém o de 16k). Fertilidade e segmentação de palavras com acentos, clíticos e conjugações: `results/tokenizador.md`.
+
+| Tokenizador | Fertilidade (tokens/palavra, treino) | `␣análise` | `␣informação` |
+|---|---|---|---|
+| Próprio 8k | 1,512 | 1 token | 1 token |
+| Próprio 16k (= referência) | 1,372 | 1 token | 1 token |
+| Próprio 32k | 1,290 | 1 token | 1 token |
+| gpt2 do tiktoken (inglês, 50k) | 2,425 | `␣an · á · l · ise` | `␣inform · a · ç · ão` |
+
+Efeito na modelagem: um vanilla por vocabulário, com o mesmo orçamento de 27,4M tokens e semente 123, comparado por
+BPB (a loss por token não é comparável entre vocabulários). Tabela completa e curvas: `results/vocabulario.md` e
+`results/vocabulario.png`.
+
+| Vocabulário | Parâmetros (totais / fora dos embeddings) | Épocas de texto | tokens/s | Tempo de parede | BPB de validação |
+|---|---|---|---|---|---|
+| 8k | 7,32M / 3,16M | 0,91 | 117.590 | 6,9 min | 1,374 |
+| 16k (vanilla) | 11,41M / 3,16M | 1,00 | 76.052 | 8,6 min | 1,333 |
+| 32k | 19,61M / 3,16M | 1,06 | 38.004 | 17,1 min | 1,306 |
+
+Com o mesmo número de tokens, o vocabulário maior dá BPB menor em todas as validações (diferenças 7 a 10 vezes o
+desvio do BPB entre sementes do vanilla, 0,004; uma semente por vocabulário), em parte porque cobre mais texto. No
+mesmo tempo de treino do vanilla (362 s), porém, o 32k ainda estava em BPB 1,453: a saída de 32 mil classes e o
+micro-lote de 16 (exigido pelos 4 GB da GPU) o deixam 2× mais lento.
+
 ### Amostras (3 prompts fixos)
 
 Cada treino gera, ao fim, 60 tokens para "Nos últimos anos,", "Este trabalho tem como objetivo" e
@@ -176,10 +230,11 @@ Cada treino gera, ao fim, 60 tokens para "Nos últimos anos,", "Este trabalho te
 Cada comando imprime o BPB e o SHA-256 do checkpoint e grava o resultado em `results/teste/<run>.json`
 (versionar esses arquivos: são o log do número que vai para o artigo).
 
-Os 16 checkpoints registrados acima, em sequência (cerca de 20 s cada na RTX 2050; Git Bash):
+Os 18 checkpoints registrados acima, em sequência (cerca de 20 s cada na RTX 2050; Git Bash). O `evaluate.py` usa o
+tokenizador gravado na config de cada checkpoint (o de referência ou o BPE próprio de 8k/32k):
 
 ```bash
-for r in vanilla moe_ativos moe_totais rope moe_sem_balanceamento gqa mqa vanilla_pos_init \
+for r in vanilla moe_ativos moe_totais rope moe_sem_balanceamento gqa mqa vanilla_pos_init vocab_8k vocab_32k \
          vanilla_s124 vanilla_s125 moe_ativos_s124 moe_ativos_s125 moe_totais_s124 moe_totais_s125 rope_s124 rope_s125; do
   python evaluate.py --checkpoint checkpoints/$r/final_model.pt --texto corpus/test.txt --saida results/teste/$r.json
 done
@@ -195,5 +250,7 @@ done
 | GQA (2 cabeças de K/V) | _a preencher_ |
 | MQA (1 cabeça de K/V) | _a preencher_ |
 | Vanilla, pos. init 0,01 (diagnóstico) | _a preencher_ |
+| Vanilla com BPE próprio de 8k | _a preencher_ |
+| Vanilla com BPE próprio de 32k | _a preencher_ |
 
 As sementes 124 e 125 entram como média ± desvio dos quatro modelos principais (`results/teste/*_s12?.json`).

@@ -1,0 +1,4 @@
+run,tokenizador,vocab,fertilidade_treino,params_totais,params_sem_embeddings,tokens_treino,epocas_de_texto,tokens_por_s,mem_pico_mb,tempo_treino_s,tempo_parede_min,val_loss,val_bpb,val_bpb_no_tempo_do_vanilla
+vanilla,referência 16k,16000,1.372,11414016,3156480,27443200,1.0,76052,2527.6,362.1,8.6,4.62093,1.33255,1.33255
+vocab_8k,próprio 8k,8000,1.5115,7318016,3156480,27443200,0.908,117590,1335.7,278.4,6.9,4.32839,1.37384,1.37384
+vocab_32k,próprio 32k,32000,1.2897,19606016,3156480,27443200,1.063,38004,2249.9,747.9,17.1,4.81341,1.30614,1.4532

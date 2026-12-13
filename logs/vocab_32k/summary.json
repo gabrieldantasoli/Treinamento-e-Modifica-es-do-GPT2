@@ -1,0 +1,79 @@
+{
+  "run": "vocab_32k",
+  "config": {
+    "run_name": "vocab_32k",
+    "descricao": "Extensão (estudo de vocabulário, H8): vanilla com o BPE próprio de 32k (treinado só no train.txt por src/tokenizador.py). Mesmo orçamento do vanilla: 1.675 passos x 64 x 256 = 27,4M tokens (max_steps fixo, porque a mesma época tem outro número de tokens com outro vocabulário). Comparação por BPB. Micro-lote de 16 (4 por lote de 64) para os logits de 32k caberem na GPU de 4 GB; o lote efetivo é o mesmo.",
+    "model": {
+      "vocab_size": 32000,
+      "tokenizer": "tokenizador/bpe_32k/tokenizer.json",
+      "context_length": 256,
+      "emb_dim": 256,
+      "n_heads": 4,
+      "n_layers": 4,
+      "drop_rate": 0.1,
+      "qkv_bias": false,
+      "attn_impl": "sdpa",
+      "pos_emb": "learned",
+      "ffn": "dense"
+    },
+    "train": {
+      "batch_size": 64,
+      "micro_batch_size": 16,
+      "seed": 123,
+      "initial_lr": 0.0001,
+      "peak_lr": 0.001,
+      "min_lr": 1e-05,
+      "warmup_frac": 0.2,
+      "weight_decay": 0.1,
+      "grad_clip": 1.0,
+      "amp": "fp16",
+      "fused_adamw": true,
+      "compile": true,
+      "moe_aux_coef": 0.0,
+      "log_every": 10,
+      "ckpt_every": 250,
+      "max_steps": 1675
+    }
+  },
+  "params": {
+    "total": 19606016,
+    "active": 19606016,
+    "total_sem_embeddings": 3156480,
+    "active_sem_embeddings": 3156480
+  },
+  "passos": 1675,
+  "tokens_treino": 27443200,
+  "tempo_treino_s": 747.9,
+  "tempo_parede_s": 1025.0,
+  "retomadas": 0,
+  "mem_pico_mb": 2249.9,
+  "gpu": "NVIDIA GeForce RTX 2050",
+  "torch": "2.14.1+cu126",
+  "tokens_por_s_medio": 38003.7,
+  "val_final": {
+    "passo": "1675",
+    "tokens": "27443200",
+    "val_loss": "4.81341",
+    "val_ppl": "123.151",
+    "val_bpb": "1.30614"
+  },
+  "final_model": "C:\\Users\\danta\\llm\\trabalho_LLM\\checkpoints\\vocab_32k\\final_model.pt",
+  "final_model_sha256": "7a481aff4e485dbf711e88fd0374d1231295c7bae9f84ecb9d2d9928e582e13d",
+  "amostras": [
+    {
+      "prompt": "Nos últimos anos,",
+      "gulosa": "Nos últimos anos, a partir de uma análise de um sistema de controle de software.\n\n1.2 Objetivos Específicos\n\n• Capítulo 2:\n\n• Capítulo 2:\n\n• Capítulo 2:\n\n• Capítulo 2:\n\n• Capítulo 2:\n\n• Capítulo 2:\n\n• Capítulo",
+      "amostrada_T0.8_k50_p0.95": "Nos últimos anos, a capacidade de realizar a qualidade do solo, por exemplo, a qual um produto de água é de vista econômico que gera uma grande quantidade de energia, por exemplo, em grande maioria, a exemplo da bacia hidrográfica é um indicador que possui uma fonte de energia, com elevado teor de energia eólica, de"
+    },
+    {
+      "prompt": "Este trabalho tem como objetivo",
+      "gulosa": "Este trabalho tem como objetivo analisar a importância de contribuir para a formação de um estudo de estudo.\n\n1.1 Objetivo Geral\n\n1.1.1.1 Objetivo Geral\n\n1.1.1.1.1.1.1.1 Objetivo Geral\n\n1.1.1.1",
+      "amostrada_T0.8_k50_p0.95": "Este trabalho tem como objetivo verificar a importância da percepção do profissional dos alunos com a aprendizagem das organizações públicas, onde será abordado, para o desenvolvimento deste trabalho.\n\n1.1 Objetivos Específicos\n\n Elaborar a relevância da pesquisa, por fim, a análise da análise de uma ferramenta pedagógica.\n\n1.2."
+    },
+    {
+      "prompt": "No contexto brasileiro,",
+      "gulosa": "No contexto brasileiro, a partir da pesquisa, a partir da pesquisa, a pesquisa bibliográfica, a partir da pesquisa, a partir da pesquisa, a pesquisa bibliográfica, a pesquisa, a pesquisa bibliográfica, a pesquisa, a pesquisa bibliográfica, a pesquisa, a pesquisa bibliográfica, a pesquisa, a pesquisa, a pesquisa bibliográfica, a",
+      "amostrada_T0.8_k50_p0.95": "No contexto brasileiro, a educação básica se propõe à questão dos alunos com a educação básica.\n\nO segundo capítulo traz a metodologia de pesquisa, sendo o seguinte trabalho, por fim, em particular, intitulado “O objetivo geral do problema é promover a análise da análise, a partir do contexto social” (SOMES"
+    }
+  ]
+}

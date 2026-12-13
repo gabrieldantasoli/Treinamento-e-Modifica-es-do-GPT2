@@ -1,0 +1,79 @@
+{
+  "run": "vocab_8k",
+  "config": {
+    "run_name": "vocab_8k",
+    "descricao": "Extensão (estudo de vocabulário, H8): vanilla com o BPE próprio de 8k (treinado só no train.txt por src/tokenizador.py). Mesmo orçamento do vanilla: 1.675 passos x 64 x 256 = 27,4M tokens (max_steps fixo, porque a mesma época tem outro número de tokens com outro vocabulário). Comparação por BPB.",
+    "model": {
+      "vocab_size": 8000,
+      "tokenizer": "tokenizador/bpe_8k/tokenizer.json",
+      "context_length": 256,
+      "emb_dim": 256,
+      "n_heads": 4,
+      "n_layers": 4,
+      "drop_rate": 0.1,
+      "qkv_bias": false,
+      "attn_impl": "sdpa",
+      "pos_emb": "learned",
+      "ffn": "dense"
+    },
+    "train": {
+      "batch_size": 64,
+      "micro_batch_size": 32,
+      "seed": 123,
+      "initial_lr": 0.0001,
+      "peak_lr": 0.001,
+      "min_lr": 1e-05,
+      "warmup_frac": 0.2,
+      "weight_decay": 0.1,
+      "grad_clip": 1.0,
+      "amp": "fp16",
+      "fused_adamw": true,
+      "compile": true,
+      "moe_aux_coef": 0.0,
+      "log_every": 10,
+      "ckpt_every": 250,
+      "max_steps": 1675
+    }
+  },
+  "params": {
+    "total": 7318016,
+    "active": 7318016,
+    "total_sem_embeddings": 3156480,
+    "active_sem_embeddings": 3156480
+  },
+  "passos": 1675,
+  "tokens_treino": 27443200,
+  "tempo_treino_s": 278.4,
+  "tempo_parede_s": 415.5,
+  "retomadas": 0,
+  "mem_pico_mb": 1335.7,
+  "gpu": "NVIDIA GeForce RTX 2050",
+  "torch": "2.14.1+cu126",
+  "tokens_por_s_medio": 117590.0,
+  "val_final": {
+    "passo": "1675",
+    "tokens": "27443200",
+    "val_loss": "4.32839",
+    "val_ppl": "75.822",
+    "val_bpb": "1.37384"
+  },
+  "final_model": "C:\\Users\\danta\\llm\\trabalho_LLM\\checkpoints\\vocab_8k\\final_model.pt",
+  "final_model_sha256": "40d3f5780997d8889e23a1c3670305b9c7d90f35440fa4061552ca406597bd52",
+  "amostras": [
+    {
+      "prompt": "Nos últimos anos,",
+      "gulosa": "Nos últimos anos, a partir da pesquisa, a pesquisa foi realizada por meio de uma pesquisa qualitativa, que se refere à pesquisa, a pesquisa, a pesquisa bibliográfica, a pesquisa qualitativa, a pesquisa qualitativa, a pesquisa qualitativa, a pesquisa qualitativa, a pesquisa qualitativa, a pesquisa qualitativa, a pesquisa, a pesquisa qualitativa,",
+      "amostrada_T0.8_k50_p0.95": "Nos últimos anos, a sua origem e a qualidade do conhecimento no processo de manutenção, que vem ocorrendo entre os sistemas de gerenciamento e sustentabilidade, principalmente na gestão da energia, por fim, em grande parte dessa abordagem, na escola, por fim, é necessário que, a escolha da tecnologia.\n\nA pesquisa tem como"
+    },
+    {
+      "prompt": "Este trabalho tem como objetivo",
+      "gulosa": "Este trabalho tem como objetivo geral analisar a análise de uma análise de dados e análise de dados.\n\n1.2 Objetivos específicos\n\n• Capítulo 2.1.1.2.1.1.1 Objetivo Geral\n\n• Capítulo 2.1.1.1.1.1.1.1.",
+      "amostrada_T0.8_k50_p0.95": "Este trabalho tem como objetivo a compreensão sobre o desenvolvimento do estudo dos objetivos propostos.\n\nEvid-se como objetivo geral, o presente trabalho, o método da análise, é dividido em estudo, uma metodologia qualitativa, abordando o percurso metodológico, uma revisão bibliográfica e análise comparativa com o objetivo de descrever as referências bibliográficas."
+    },
+    {
+      "prompt": "No contexto brasileiro,",
+      "gulosa": "No contexto brasileiro, a partir da pesquisa, a partir da pesquisa, a pesquisa, a pesquisa qualitativa, a pesquisa, a pesquisa qualitativa, a pesquisa, a pesquisa qualitativa, a pesquisa, a pesquisa, a pesquisa qualitativa, a pesquisa qualitativa, a pesquisa qualitativa, a pesquisa qualitativa, a pesquisa, a pesquisa qualitativa,",
+      "amostrada_T0.8_k50_p0.95": "No contexto brasileiro, a gestão e a sociedade, e que o aluno é essencial para que os alunos apresentam uma prática de ensino e aprendizagem, e o conhecimento da aprendizagem, por fim, faz-se necessário a aprendizagem na escola, por apresentar-se, pois, a educação inclusiva é uma escola fundamental para o ensino de"
+    }
+  ]
+}
