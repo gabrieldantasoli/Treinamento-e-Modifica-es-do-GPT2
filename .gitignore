@@ -14,3 +14,6 @@ artigo/*.blg
 
 # pacote gerado para subir no Overleaf
 artigo_overleaf.zip
+
+# resumo do enunciado (material da disciplina, fica fora do repositório)
+descrição.md

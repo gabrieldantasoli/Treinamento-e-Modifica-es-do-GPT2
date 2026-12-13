@@ -27,8 +27,9 @@ de trabalhos acadêmicos da UFCG (~27M tokens, tokenizador BPE de referência de
 | `docs/hipoteses.md` | hipóteses registradas antes dos resultados (ver datas dos commits) |
 | `docs/guia_oral.md` | guia de estudo para a avaliação oral |
 | `apresentacao/` | apresentação de 10 min: `apresentacao.html` (autônomo; setas avançam, N mostra as notas, F tela cheia) e `apresentacao.pdf` |
-| `artigo/` | artigo SBC (`main.tex`, `refs.bib`, tabelas e figuras geradas, `sbc-template.sty` e `sbc.bst` do modelo); compila com pdflatex + bibtex (ex.: no Overleaf) |
+| `artigo/` | artigo SBC (`main.tex`, `refs.bib`, tabelas e figuras geradas, `sbc-template.sty` e `sbc.bst` do modelo); compila com pdflatex + bibtex (ex.: no Overleaf); `artigo.pdf` é o artigo compilado |
 | `evaluate.py` | BPB de um checkpoint num arquivo de texto |
+| `modelos/` | checkpoints entregues: `vanilla.pt` e `rope.pt` (o melhor modelo); mesmos bytes e hashes dos `final_model.pt` |
 | `configs/*.json` | uma configuração por experimento |
 | `logs/<run>/` | logs versionados: `train.csv`, `val.csv`, `experts.csv` (MoE), `summary.json` |
 | `results/` | tabelas e figuras usadas no artigo; `amostras.md` (3 prompts fixos); `diagnostico_pos_emb.json` |
@@ -114,13 +115,15 @@ Se o treino já terminou, o comando avisa e sai sem alterar logs nem checkpoints
 ## Avaliação (BPB)
 
 ```bash
-python evaluate.py --checkpoint checkpoints/vanilla/final_model.pt --texto corpus/test.txt
+python evaluate.py --checkpoint modelos/vanilla.pt --texto corpus/test.txt   # vanilla
+python evaluate.py --checkpoint modelos/rope.pt --texto corpus/test.txt      # melhor modelo (RoPE)
 ```
 
 ## Checkpoints finais (SHA-256)
 
-Os pesos ficam fora do git (29–78 MB cada; distribuídos à parte, por exemplo como anexo de uma *release*).
-Cada `final_model.pt` guarda `{"model", "config", "run", "passo"}`; o hash também está em `logs/<run>/summary.json`.
+O vanilla e o melhor modelo (RoPE) estão no repositório, em `modelos/vanilla.pt` e `modelos/rope.pt` (cópias exatas
+dos `final_model.pt`, com o mesmo hash). Os demais (29–78 MB cada) ficam fora do git e podem ser distribuídos à parte,
+por exemplo como anexo de uma *release*. Cada `final_model.pt` guarda `{"model", "config", "run", "passo"}`; o hash também está em `logs/<run>/summary.json`.
 Conferir: `sha256sum checkpoints/<run>/final_model.pt`.
 
 | Modelo | Arquivo | SHA-256 |
