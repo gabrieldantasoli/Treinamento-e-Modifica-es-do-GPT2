@@ -33,7 +33,8 @@ import torch.nn.functional as F
 from torch.optim.lr_scheduler import LambdaLR
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from data import ROOT, TokenizadorUFCG, bytes_por_token, criar_dataloader, pre_tokenizar  # noqa: E402
+from data import (ROOT, TokenizadorUFCG, bytes_por_token, cache_ids, caminho_tokenizador,  # noqa: E402
+                  criar_dataloader, pre_tokenizar)
 from evaluation import avaliar  # noqa: E402
 from generate import amostras  # noqa: E402
 from model import GPTModel, count_params  # noqa: E402
@@ -164,10 +165,12 @@ def main():
     torch.manual_seed(seed); np.random.seed(seed); random.seed(seed)
     amp_dtype = AMP_DTYPES[tcfg.get("amp", "none")] if device.type == "cuda" else None
 
-    # Dados: mesma tokenização e mesmas janelas para todas as rodadas.
-    tokenizer = TokenizadorUFCG()
-    train_ids = pre_tokenizar("train", tokenizer)
-    val_ids = pre_tokenizar("val", tokenizer)
+    # Dados: mesma tokenização e mesmas janelas para todas as rodadas. Só o estudo de vocabulário troca o
+    # tokenizador (chave model.tokenizer); sem ela, vale o de referência da disciplina.
+    tokenizer = TokenizadorUFCG(caminho_tokenizador(mcfg.get("tokenizer")))
+    assert tokenizer.n_vocab == mcfg["vocab_size"], "vocab_size da config difere do tokenizador"
+    train_ids = pre_tokenizar("train", tokenizer, cache_dir=cache_ids(mcfg.get("tokenizer")))
+    val_ids = pre_tokenizar("val", tokenizer, cache_dir=cache_ids(mcfg.get("tokenizer")))
     L, B = mcfg["context_length"], tcfg["batch_size"]
     mb = tcfg.get("micro_batch_size", B)
     assert B % mb == 0, "batch_size precisa ser múltiplo de micro_batch_size"

@@ -70,3 +70,20 @@ critério de três sementes.
 no vanilla ela é 14,8. Os números do diagnóstico agora saem de `results/diagnostico_pos_emb.json`
 (`python src/diagnostico_pos_emb.py`): vanilla com pos_emb de norma 12,91, cosseno 0,014 entre vizinhas e tok_emb 14,82;
 vanilla_pos_init com pos_emb de norma 0,96, cosseno 0,78 e tok_emb 14,66.
+
+## Acréscimo (13/12/2026, antes de treinar os tokenizadores próprios e os modelos do estudo)
+
+**Estudo de tokenizador e de vocabulário (extensão opcional do enunciado).** Objetivo: cumprir "treinar um tokenizador
+subword para português e medir seu efeito na modelagem". BPEs próprios em nível de byte com 8k, 16k e 32k tokens,
+treinados só no `train.txt` com a biblioteca `tokenizers`, na configuração do tokenizador de referência
+(`src/tokenizador.py`). Um vanilla por vocabulário, com o mesmo orçamento de tokens do vanilla (1.675 passos × 64 × 256
+= 27,4M tokens), semente 123 e o mesmo cronograma (`configs/vocab_*.json`). A comparação usa o BPB de validação,
+porque a loss por token não é comparável entre vocabulários. Os modelos principais continuam com o tokenizador de
+referência, como pede a trilha da pós.
+
+**H8 — Tokenizador e vocabulário.** (a) O BPE próprio de 16k reproduz o de referência: fertilidade de cerca de
+1,37 token por palavra no treino e quase todo o vocabulário em comum. (b) O gpt2 do tiktoken, treinado em inglês,
+fragmenta mais o português (fertilidade acima de 1,8), sobretudo palavras com acento. (c) Com o mesmo orçamento de
+tokens, o BPB de validação muda pouco entre 8k, 16k e 32k (diferenças menores que 0,03), sem vantagem clara do
+maior vocabulário: com 32k cada token cobre mais texto, mas os tokens a mais são raros e recebem poucos exemplos
+num modelo de d = 256. Uma semente: diferenças pequenas não serão tratadas como conclusivas.

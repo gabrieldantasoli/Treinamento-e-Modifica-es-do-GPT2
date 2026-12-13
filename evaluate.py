@@ -21,7 +21,8 @@ import sys
 import torch
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "src"))
-from data import TokenizadorUFCG, bytes_por_token, criar_dataloader, ler_documentos, tokenizar_documentos  # noqa: E402
+from data import (TokenizadorUFCG, bytes_por_token, caminho_tokenizador, criar_dataloader,  # noqa: E402
+                  ler_documentos, tokenizar_documentos)
 from evaluation import avaliar  # noqa: E402
 from model import GPTModel  # noqa: E402
 
@@ -51,7 +52,7 @@ def main():
     model.load_state_dict(ck["model"])
     model.to(device).eval()
 
-    tokenizer = TokenizadorUFCG()
+    tokenizer = TokenizadorUFCG(caminho_tokenizador(cfg.get("tokenizer")))   # o do treino (referência ou próprio)
     ids, _ = tokenizar_documentos(ler_documentos(args.texto), tokenizer)
     L = args.contexto or cfg["context_length"]
     loader = criar_dataloader(ids, args.batch_size, L, L, shuffle=False, drop_last=False)

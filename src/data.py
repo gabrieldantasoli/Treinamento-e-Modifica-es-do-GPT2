@@ -18,6 +18,19 @@ TOKENIZER_PATH = os.path.join(DATA_DIR, "tokenizer_16k", "tokenizer.json")
 SEP = "\n<|endoftext|>\n"   # separador de documentos nos arquivos .txt
 
 
+def caminho_tokenizador(tokenizer=None):
+    """Caminho do tokenizer.json de uma config: None = referência da disciplina; senão, relativo à raiz
+    (ex.: "tokenizador/bpe_8k/tokenizer.json", treinado por src/tokenizador.py)."""
+    return TOKENIZER_PATH if not tokenizer else os.path.join(ROOT, tokenizer)
+
+
+def cache_ids(tokenizer=None):
+    """Pasta do cache de ids: corpus/ para a referência; corpus/ids_<nome>/ para os tokenizadores próprios."""
+    if not tokenizer:
+        return DATA_DIR
+    return os.path.join(DATA_DIR, "ids_" + os.path.basename(os.path.dirname(tokenizer)))
+
+
 class TokenizadorUFCG:
     """Envolve o tokenizador BPE (nível de byte, 16k) com a interface do tiktoken usada no livro."""
 
@@ -60,6 +73,7 @@ def pre_tokenizar(nome, tokenizer, caminho_txt=None, cache_dir=DATA_DIR):
     destino_docs = os.path.join(cache_dir, f"{nome}_doc_inicios.npy")
     if os.path.exists(destino) and os.path.exists(destino_docs):
         return np.load(destino)
+    os.makedirs(cache_dir, exist_ok=True)
     caminho_txt = caminho_txt or os.path.join(DATA_DIR, f"{nome}.txt")
     ids, inicios = tokenizar_documentos(ler_documentos(caminho_txt), tokenizer)
     np.save(destino, ids)

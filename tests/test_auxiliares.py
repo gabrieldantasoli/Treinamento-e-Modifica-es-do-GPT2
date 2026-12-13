@@ -74,3 +74,25 @@ def test_gulosa_para_no_endoftext():
     idx = torch.tensor([[2, 2]])
     assert generate(model, idx, 10, 8).tolist() == [[2, 2] + [1] * 10]
     assert generate(model, idx, 10, 8, eos_id=1).tolist() == [[2, 2]]   # para sem anexar o <|endoftext|>
+
+
+def test_bpe_proprio_mesma_configuracao_da_referencia(tmp_path):
+    """BPE em nível de byte treinado como em src/tokenizador.py: <|endoftext|> = id 0, os 256 bytes no alfabeto
+    (nenhuma palavra fica sem token) e codificar + decodificar devolve o texto original, com acentos e clíticos."""
+    from data import TokenizadorUFCG
+    from tokenizador import BYTE_LEVEL, treinar
+    docs = ["A análise da informação foi feita para dá-lo ao público.", "Analisamos e analisaram os dados."] * 20
+    treinar(300, docs, saida=str(tmp_path))
+    tok = TokenizadorUFCG(str(tmp_path / "tokenizer.json"))
+    assert tok.eot_id == 0 and tok.n_vocab == 300
+    texto = "Fazê-lo exigiu ação científica: ü, ç e ã."
+    assert tok.decode(tok.encode(texto)) == texto
+    assert len(BYTE_LEVEL) == 256 and sorted(BYTE_LEVEL.values()) == list(range(256))
+
+
+def test_config_sem_tokenizer_usa_a_referencia():
+    from data import DATA_DIR, ROOT, TOKENIZER_PATH, cache_ids, caminho_tokenizador
+    assert caminho_tokenizador(None) == TOKENIZER_PATH and cache_ids(None) == DATA_DIR
+    proprio = "tokenizador/bpe_8k/tokenizer.json"
+    assert caminho_tokenizador(proprio) == os.path.join(ROOT, proprio)
+    assert cache_ids(proprio) == os.path.join(DATA_DIR, "ids_bpe_8k")   # cache separado: ids de outro vocabulário
