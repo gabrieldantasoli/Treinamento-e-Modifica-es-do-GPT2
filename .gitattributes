@@ -9,6 +9,5 @@
 *.pt binary
 *.pdf binary
 # Estatística de linguagens do GitHub: fora da contagem o que não é código nosso
-apresentacao/apresentacao.html linguist-generated
 atividade1_inicio.ipynb linguist-vendored
 artigo/sbc.bst linguist-vendored

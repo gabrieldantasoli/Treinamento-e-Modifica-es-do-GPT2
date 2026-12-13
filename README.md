@@ -26,7 +26,7 @@ de trabalhos acadêmicos da UFCG (~27M tokens, tokenizador BPE de referência de
 | `tokenizador/bpe_*k/` | os três BPEs próprios (`tokenizer.json`); o de 16k é idêntico ao de referência |
 | `docs/hipoteses.md` | hipóteses registradas antes dos resultados (ver datas dos commits) |
 | `docs/guia_oral.md` | guia de estudo para a avaliação oral |
-| `apresentacao/` | apresentação de 10 min: `apresentacao.html` (autônomo; setas avançam, N mostra as notas, F tela cheia) e `apresentacao.pdf` |
+| `apresentacao/` | apresentação de 10 min: `apresentacao.pdf` |
 | `artigo/` | artigo SBC (`main.tex`, `refs.bib`, tabelas e figuras geradas, `sbc-template.sty` e `sbc.bst` do modelo); compila com pdflatex + bibtex (ex.: no Overleaf); `artigo.pdf` é o artigo compilado |
 | `evaluate.py` | BPB de um checkpoint num arquivo de texto |
 | `modelos/` | checkpoints entregues: `vanilla.pt` e `rope.pt` (o melhor modelo); mesmos bytes e hashes dos `final_model.pt` |
